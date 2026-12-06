@@ -175,6 +175,54 @@
   .valeur{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.16rem;color:var(--encre);line-height:1.35}
   .credo{font-family:var(--serif);font-weight:400;font-size:clamp(1.15rem,2.6vw,1.5rem);color:var(--terminale);line-height:1.45;max-width:40rem;margin:0 auto}
   @media(max-width:640px){.valeurs-grid{grid-template-columns:1fr;gap:.9rem}}
+  /* ===== DÉCOR DE NOËL (décembre 2026) =====
+     Le même que sur les pages des exercices : allumé par le script
+     #decor-noel du 1er au 25 décembre inclus, sous body.noel ; le bouton 🎄 de
+     la barre du haut l'éteint ou le rallume, choix retenu (clé « decor-noel »,
+     la même que les exercices). Fond et couleurs seulement : la neige tombe
+     SOUS la page (z-index:-1), rien ne change de place. */
+  body.noel{
+    background-color:#EAF2FB;
+    background-image:
+      radial-gradient(ellipse 60% 22% at 15% 104%, #fff 0 98%, transparent 100%),
+      radial-gradient(ellipse 55% 18% at 80% 106%, #fff 0 98%, transparent 100%),
+      linear-gradient(rgba(43,80,200,.08) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(43,80,200,.08) 1px,transparent 1px),
+      linear-gradient(180deg,#D7E7F7 0%,#F3F8FD 70%,#FFFFFF 100%);
+    background-size:auto,auto,28px 28px,28px 28px,auto;
+    background-position:0 0,0 0,-1px -1px,-1px -1px,0 0;
+  }
+  body.noel::before{
+    content:"🎄 ⭐ 🎁 ❄️ 🔔 🎄 ⭐ 🎁 ❄️ 🔔 🎄 ⭐ 🎁 ❄️ 🔔 🎄 ⭐ 🎁 ❄️ 🔔 🎄";
+    display:block;text-align:center;white-space:nowrap;overflow:hidden;
+    font-size:22px;letter-spacing:6px;padding:6px 0 4px;
+    background:repeating-linear-gradient(135deg,rgba(214,64,52,.32) 0 10px,rgba(255,255,255,.85) 10px 20px);
+    border-bottom:2px solid rgba(192,57,43,.35);
+  }
+  @media (max-width:480px){ body.noel::before{content:"";height:6px;padding:0} }
+  .noel-neige{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+  .noel-neige span{position:absolute;top:-40px;color:#fff;text-shadow:0 0 2px #5F86BA,0 0 7px rgba(95,134,186,.7);
+    font-size:24px;animation:nl-chute 14s linear infinite}
+  .noel-neige span:nth-child(1){left:4%}
+  .noel-neige span:nth-child(2){left:13%;font-size:17px;animation-duration:18s;animation-delay:-6s}
+  .noel-neige span:nth-child(3){left:22%;font-size:30px;animation-duration:16s;animation-delay:-11s}
+  .noel-neige span:nth-child(4){left:31%;font-size:19px;animation-duration:20s;animation-delay:-3s}
+  .noel-neige span:nth-child(5){left:42%;animation-duration:17s;animation-delay:-9s}
+  .noel-neige span:nth-child(6){left:53%;font-size:16px;animation-duration:22s;animation-delay:-14s}
+  .noel-neige span:nth-child(7){left:62%;font-size:27px;animation-duration:15s;animation-delay:-5s}
+  .noel-neige span:nth-child(8){left:71%;font-size:19px;animation-duration:19s;animation-delay:-12s}
+  .noel-neige span:nth-child(9){left:80%;animation-duration:16s;animation-delay:-2s}
+  .noel-neige span:nth-child(10){left:88%;font-size:17px;animation-duration:21s;animation-delay:-8s}
+  .noel-neige span:nth-child(11){left:95%;font-size:26px;animation-duration:18s;animation-delay:-15s}
+  .noel-neige span:nth-child(12){left:47%;font-size:15px;animation-duration:24s;animation-delay:-18s}
+  @keyframes nl-chute{from{transform:translate(0,0) rotate(0)}25%{transform:translate(14px,27vh) rotate(90deg)}
+    50%{transform:translate(-10px,54vh) rotate(180deg)}75%{transform:translate(12px,81vh) rotate(270deg)}
+    to{transform:translate(0,calc(100vh + 60px)) rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){ .noel-neige{display:none} }
+  body.noel .topbar a.brand::after{content:"🎄";font-size:1.1rem}
+  .noel-bascule{margin-left:auto;font-size:20px;line-height:1;background:none;border:1.5px solid rgba(30,107,67,.6);border-radius:999px;padding:4px 9px;cursor:pointer;flex:none}
+  body:not(.noel) .noel-bascule{filter:grayscale(1);opacity:.6}
+  @media print{ body.noel{background:#fff} body.noel::before,.noel-neige,.noel-bascule{display:none} }
 </style>
 </head>
 <body>
@@ -938,6 +986,26 @@ fetch("fiches.json")
     if(!q || !q.value.trim()) router();
   })
   .catch(()=>{});
+</script>
+<script id="decor-noel">
+/* Le décor de Noël : allumé du 1er au 25 décembre inclus ; hors de ces dates,
+   ce script ne pose rien. Le bouton 🎄 l'éteint ou le rallume, et le choix est
+   retenu (localStorage, enveloppé : une navigation privée le refuse sans bruit). */
+(function(){
+  var d=new Date(), m=d.getMonth()+1, j=d.getDate();
+  if(!(m===12&&j<=25)) return;
+  var choix=null; try{ choix=localStorage.getItem('decor-noel'); }catch(e){}
+  var neige=document.createElement('div'); neige.className='noel-neige'; neige.setAttribute('aria-hidden','true');
+  neige.innerHTML=new Array(13).join('<span>❄</span>');
+  document.body.prepend(neige);
+  function poser(on){ document.body.classList.toggle('noel',on); neige.hidden=!on; }
+  var b=document.createElement('button'); b.type='button'; b.className='noel-bascule';
+  b.title='Décor de Noël'; b.setAttribute('aria-label','Allumer ou éteindre le décor de Noël'); b.textContent='🎄';
+  b.onclick=function(){ var on=!document.body.classList.contains('noel'); poser(on);
+    try{ localStorage.setItem('decor-noel',on?'1':'0'); }catch(e){} };
+  var barre=document.querySelector('.topbar'); if(barre) barre.appendChild(b);
+  poser(choix!=='0');
+})();
 </script>
 </body>
 </html>
