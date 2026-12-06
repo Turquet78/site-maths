@@ -219,6 +219,45 @@
     50%{transform:translate(-10px,54vh) rotate(180deg)}75%{transform:translate(12px,81vh) rotate(270deg)}
     to{transform:translate(0,calc(100vh + 60px)) rotate(360deg)}}
   @media (prefers-reduced-motion:reduce){ .noel-neige{display:none} }
+  /* LES GUIRLANDES DES CÔTÉS (même demande : « clignotantes, mais pas
+     gênantes pour la concentration ») : une de chaque côté de l'écran, SOUS
+     la page (z-index:-1 : elles ne passent jamais sur un exercice), et elles
+     ne CLIGNOTENT pas — chaque moitié des ampoules s'allume et s'adoucit en
+     4 s, de 55 % à 100 %, l'autre moitié à contretemps. Immobiles sous
+     prefers-reduced-motion. */
+  .noel-guirlande{position:fixed;top:0;bottom:0;width:24px;pointer-events:none;z-index:-1;
+    background:linear-gradient(90deg,transparent 11px,#2E5E3A 11px 13px,transparent 13px)}
+  .noel-guirlande.g{left:4px} .noel-guirlande.d{right:4px}
+  .noel-guirlande::before,.noel-guirlande::after{content:"";position:absolute;inset:0;background-size:24px 96px;
+    animation:nl-scintille 4s ease-in-out infinite}
+  .noel-guirlande::before{background-image:
+    radial-gradient(circle at 12px 12px,#E53935 0 5px,rgba(229,57,53,.3) 6px 9px,transparent 10px),
+    radial-gradient(circle at 12px 60px,#2EAD5B 0 5px,rgba(46,173,91,.3) 6px 9px,transparent 10px)}
+  .noel-guirlande::after{animation-delay:-2s;background-image:
+    radial-gradient(circle at 12px 36px,#FFC83C 0 5px,rgba(255,200,60,.35) 6px 9px,transparent 10px),
+    radial-gradient(circle at 12px 84px,#3D8BFD 0 5px,rgba(61,139,253,.3) 6px 9px,transparent 10px)}
+  .noel-guirlande.d::before{animation-delay:-1s} .noel-guirlande.d::after{animation-delay:-3s}
+  @keyframes nl-scintille{0%,100%{opacity:.55}50%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){ .noel-guirlande::before,.noel-guirlande::after{animation:none} }
+  body:not(.noel) .noel-guirlande{display:none}
+  @media print{ .noel-guirlande{display:none} }
+  /* sur un téléphone, la marge est trop étroite : la guirlande toucherait les cadres */
+  @media (max-width:600px){ .noel-guirlande{display:none} }
+  /* L'ÉTOILE FILANTE (demande de Turquet, décembre 2026) : elle traverse le
+     haut de l'écran de gauche à droite, une fois toutes les 12 s (2,4 s de
+     vol). Posée SOUS la page (z-index:-1), comme la neige : elle ne passe
+     jamais sur une écriture ; fixe, elle ne change la place de rien et
+     n'élargit pas la page. */
+  .noel-filante{position:fixed;top:22vh;left:0;width:170px;height:3px;pointer-events:none;z-index:-1;
+    border-radius:3px;background:linear-gradient(90deg,rgba(255,200,60,0),rgba(255,200,60,.95));
+    opacity:0;transform:translateX(-220px);animation:nl-filante 12s linear 1.5s infinite}
+  .noel-filante::after{content:"★";position:absolute;right:-14px;top:50%;transform:translateY(-50%);
+    font-size:24px;line-height:1;color:#FFC83C;text-shadow:0 0 6px #FFE38A,0 0 14px #FFB300}
+  @keyframes nl-filante{0%{transform:translateX(-220px);opacity:0}2%{opacity:1}
+    18%{transform:translateX(calc(100vw + 40px));opacity:1}19%,100%{transform:translateX(calc(100vw + 40px));opacity:0}}
+  body:not(.noel) .noel-filante{display:none}
+  @media (prefers-reduced-motion:reduce){ .noel-filante{display:none} }
+  @media print{ .noel-filante{display:none} }
   body.noel .topbar a.brand::after{content:"🎄";font-size:1.1rem}
   .noel-bascule{margin-left:auto;font-size:20px;line-height:1;background:none;border:1.5px solid rgba(30,107,67,.6);border-radius:999px;padding:4px 9px;cursor:pointer;flex:none}
   body:not(.noel) .noel-bascule{filter:grayscale(1);opacity:.6}
@@ -998,6 +1037,10 @@ fetch("fiches.json")
   var neige=document.createElement('div'); neige.className='noel-neige'; neige.setAttribute('aria-hidden','true');
   neige.innerHTML=new Array(13).join('<span>❄</span>');
   document.body.prepend(neige);
+  var filante=document.createElement('div'); filante.className='noel-filante'; filante.setAttribute('aria-hidden','true');
+  document.body.appendChild(filante);
+  ['g','d'].forEach(function(c){ var g=document.createElement('div'); g.className='noel-guirlande '+c;
+    g.setAttribute('aria-hidden','true'); document.body.prepend(g); });
   function poser(on){ document.body.classList.toggle('noel',on); neige.hidden=!on; }
   var b=document.createElement('button'); b.type='button'; b.className='noel-bascule';
   b.title='Décor de Noël'; b.setAttribute('aria-label','Allumer ou éteindre le décor de Noël'); b.textContent='🎄';
