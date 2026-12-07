@@ -184,13 +184,14 @@
   body.noel{
     background-color:#EAF2FB;
     background-image:
-      radial-gradient(ellipse 60% 22% at 15% 104%, #fff 0 98%, transparent 100%),
-      radial-gradient(ellipse 55% 18% at 80% 106%, #fff 0 98%, transparent 100%),
+      radial-gradient(ellipse 60% 22% at 15% 104%, #fff 0 55%, #F6FAFE 78%, #E4EDF8 92%, #CFDDEE 95.5%, #A8BDD8 97%, rgba(168,189,216,0) 99.5%),
+      radial-gradient(ellipse 55% 18% at 80% 106%, #fff 0 55%, #F6FAFE 78%, #E4EDF8 92%, #CFDDEE 95.5%, #A8BDD8 97%, rgba(168,189,216,0) 99.5%),
+      radial-gradient(ellipse 40% 21% at 48% 110%, #F1F6FC 0 60%, #DDE8F5 90%, #BCCDE3 95.5%, #9FB4D1 97%, rgba(159,180,209,0) 99.5%),
       linear-gradient(rgba(43,80,200,.08) 1px,transparent 1px),
       linear-gradient(90deg,rgba(43,80,200,.08) 1px,transparent 1px),
-      linear-gradient(180deg,#D7E7F7 0%,#F3F8FD 70%,#FFFFFF 100%);
-    background-size:auto,auto,28px 28px,28px 28px,auto;
-    background-position:0 0,0 0,-1px -1px,-1px -1px,0 0;
+      linear-gradient(180deg,#D7E7F7 0%,#EEF4FB 70%,#E7EFF9 100%);
+    background-size:auto,auto,auto,28px 28px,28px 28px,auto;
+    background-position:0 0,0 0,0 0,-1px -1px,-1px -1px,0 0;
   }
   body.noel::before{
     content:"🎄 ⭐ 🎁 ❄️ 🔔 🎄 ⭐ 🎁 ❄️ 🔔 🎄 ⭐ 🎁 ❄️ 🔔 🎄 ⭐ 🎁 ❄️ 🔔 🎄";
@@ -258,17 +259,17 @@
   /* sur un téléphone, la marge est trop étroite : la guirlande toucherait les cadres */
   @media (max-width:600px){ .noel-guirlande{display:none} }
   /* L'ÉTOILE FILANTE (demande de Turquet, décembre 2026) : elle traverse le
-     haut de l'écran de gauche à droite, une fois toutes les 18 s (6 s de vol,
+     haut de l'écran de gauche à droite, une fois toutes les 30 s (16,5 s de vol, en descendant légèrement : « beaucoup plus lentement, et légèrement en diagonale », 7 décembre 2026 ; avant 6 s,
      grosse : « plus grosse et plus lente », même jour). Posée SOUS la page (z-index:-1), comme la neige : elle ne passe
      jamais sur une écriture ; fixe, elle ne change la place de rien et
      n'élargit pas la page. */
   .noel-filante{position:fixed;top:22vh;left:0;width:300px;height:5px;pointer-events:none;z-index:-1;
     border-radius:3px;background:linear-gradient(90deg,rgba(255,200,60,0),rgba(255,200,60,.95));
-    opacity:0;transform:translateX(-360px);animation:nl-filante 18s linear 1.5s infinite}
+    opacity:0;transform:translate(-360px,0) rotate(4deg);animation:nl-filante 30s linear 1.5s infinite}
   .noel-filante::after{content:"★";position:absolute;right:-24px;top:50%;transform:translateY(-50%);
     font-size:40px;line-height:1;color:#FFC83C;text-shadow:0 0 8px #FFE38A,0 0 20px #FFB300}
-  @keyframes nl-filante{0%{transform:translateX(-360px);opacity:0}1%{opacity:1}
-    33%{transform:translateX(calc(100vw + 60px));opacity:1}34%,100%{transform:translateX(calc(100vw + 60px));opacity:0}}
+  @keyframes nl-filante{0%{transform:translate(-360px,0) rotate(4deg);opacity:0}1%{opacity:1}
+    55%{transform:translate(calc(100vw + 60px),18vh) rotate(4deg);opacity:1}56%,100%{transform:translate(calc(100vw + 60px),18vh) rotate(4deg);opacity:0}}
   body:not(.noel) .noel-filante{display:none}
   @media (prefers-reduced-motion:reduce){ .noel-filante{display:none} }
   @media print{ .noel-filante{display:none} }
