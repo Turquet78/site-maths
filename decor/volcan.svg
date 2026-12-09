@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 0 240 200">
+  <defs>
+    <radialGradient id="r" cx="120" cy="70" r="125" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFD200" stop-opacity=".85"/>
+      <stop offset=".55" stop-color="#FFD200" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#FFD200" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="v" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#EE4A3A"/><stop offset=".5" stop-color="#E1261C"/><stop offset="1" stop-color="#A8180F"/>
+    </linearGradient>
+    <radialGradient id="n" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#F1F6FC"/><stop offset="1" stop-color="#C9D8EA"/>
+    </radialGradient>
+  </defs>
+  <!-- les cinq rayons du drapeau, en lumière qui s'éteint vers le ciel -->
+  <g fill="url(#r)">
+    <polygon points="120,70 0,10 0,34"/>
+    <polygon points="120,70 46,0 72,0"/>
+    <polygon points="120,70 109,0 131,0"/>
+    <polygon points="120,70 168,0 194,0"/>
+    <polygon points="120,70 240,10 240,34"/>
+  </g>
+  <!-- le volcan -->
+  <polygon points="120,70 30,200 210,200" fill="url(#v)"/>
+  <!-- la neige du sommet -->
+  <path d="M120,70 L95,106 Q101,103 105,109 Q110,116 115,108 Q119,101 123,111 Q127,119 132,110 Q136,103 141,109 Q145,113 147,108 Z"
+        fill="url(#n)" stroke="#9FB4D1" stroke-width=".8" stroke-linejoin="round"/>
+  <!-- la congère devant le pied du volcan -->
+  <path d="M0,200 Q20,168 70,172 Q110,160 150,174 Q200,164 240,186 L240,200 Z" fill="url(#n)" stroke="#A8BDD8" stroke-width="1"/>
+</svg>

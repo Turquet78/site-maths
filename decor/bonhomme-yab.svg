@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="146" viewBox="0 0 118 146">
+  <defs>
+    <radialGradient id="n" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#F1F6FC"/><stop offset="1" stop-color="#B9CCE4"/></radialGradient>
+    <linearGradient id="p" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F0D08A"/><stop offset="1" stop-color="#C79A4A"/></linearGradient>
+    <linearGradient id="pim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F23A2A"/><stop offset="1" stop-color="#B3170C"/></linearGradient>
+    <pattern id="mad" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#F2B705"/><rect width="8" height="3" fill="#D7261E" fill-opacity=".85"/><rect width="3" height="8" fill="#D7261E" fill-opacity=".6"/><rect y="5" width="8" height="1" fill="#2E8B3E"/>
+    </pattern>
+  </defs>
+  <!-- bras en branches -->
+  <g stroke="#6B4423" stroke-width="2.2" stroke-linecap="round" fill="none">
+    <path d="M37 76 L15 62 M21 66 L17 57 M21 67 L11 67"/>
+    <path d="M73 76 L92 66"/>
+  </g>
+  <!-- le coupe-coupe (sabre à cannes) tenu dans la main droite : manche en bois, lame d'acier, bout carré -->
+  <defs><linearGradient id="acier" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EEF3"/><stop offset=".5" stop-color="#AEB8C2"/><stop offset="1" stop-color="#7D8893"/></linearGradient></defs>
+  <g transform="translate(92 66) rotate(-58)">
+    <rect x="-3" y="-2.6" width="13" height="5.2" rx="2.4" fill="#7A4A22" stroke="#4E2E14" stroke-width=".7"/>
+    <g stroke="#4E2E14" stroke-width=".5"><path d="M2 -2.4v4.8M6 -2.4v4.8"/></g>
+    <circle cx="0" cy="0" r="2.6" fill="#6B4423"/>
+    <path d="M10 -2.2 L36 -3.6 Q41 -3.6 41.5 0.5 L41 4.8 Q30 5.6 10 2.6Z" fill="url(#acier)" stroke="#5E6872" stroke-width=".7" stroke-linejoin="round"/>
+    <path d="M12 2.1 Q28 4.4 40.6 4.2" stroke="#FFFFFF" stroke-width=".7" fill="none" stroke-opacity=".9"/>
+  </g>
+  <!-- les trois boules -->
+  <g stroke="#9FB4D1" stroke-width=".8">
+    <ellipse cx="55" cy="113" rx="27" ry="24" fill="url(#n)"/>
+    <ellipse cx="55" cy="76" rx="20" ry="18" fill="url(#n)"/>
+    <circle cx="55" cy="46" r="14" fill="url(#n)"/>
+  </g>
+  <!-- le short de yab : toile kaki délavée, ceinture en ficelle, deux jambes, un ourlet -->
+  <defs><clipPath id="bas"><ellipse cx="55" cy="113" rx="27" ry="24"/></clipPath>
+    <linearGradient id="kaki" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9A672"/><stop offset=".45" stop-color="#A28F5A"/><stop offset="1" stop-color="#7A6A3E"/></linearGradient></defs>
+  <g clip-path="url(#bas)">
+    <path d="M20 91 H90 V119 H58 L55 110 L52 119 H20Z" fill="url(#kaki)" stroke="#5E5230" stroke-width=".8"/>
+    <path d="M20 116.5 H52.8 M57.2 116.5 H90" stroke="#6E6038" stroke-width=".7" stroke-dasharray="1.6 1.2"/>
+    <path d="M55 95 V109" stroke="#6E6038" stroke-width=".7"/>
+    <path d="M36 98 Q41 101 46 98 M64 98 Q69 101 74 98" stroke="#6E6038" stroke-width=".7" fill="none"/>
+    <rect x="66" y="104" width="7" height="5" rx="1" fill="#C7B784" fill-opacity=".9" stroke="#6E6038" stroke-width=".5"/>
+    <path d="M29 93.5 Q55 97 81 93.5" stroke="#E8D9A8" stroke-width="1.6" fill="none"/>
+  </g>
+  <path d="M55 96 q-3 3 -5 6 M55 96 q2 3 4 6" stroke="#E8D9A8" stroke-width="1" fill="none" stroke-linecap="round"/>
+  <!-- le chapeau la paille du yab : paille tressée claire, calotte ronde, bord large effiloché -->
+  <defs>
+    <pattern id="tresse" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="4" height="4" fill="#EBCB7E"/><rect width="2" height="4" fill="#F5DC98"/><rect y="2" width="4" height=".6" fill="#C9A052" fill-opacity=".7"/>
+    </pattern>
+  </defs>
+  <g stroke="#C9A052" stroke-width=".7" stroke-linecap="round"><path d="M24.0 36.7 l-0.8 2.0"/><path d="M27.7 36.7 l-0.7 2.2"/><path d="M31.4 37.6 l-0.2 1.7"/><path d="M35.1 37.6 l0.6 3.1"/><path d="M38.8 37.6 l-0.6 2.8"/><path d="M42.5 37.6 l-0.4 2.5"/><path d="M46.2 37.6 l-0.8 1.9"/><path d="M49.9 37.6 l0.9 1.9"/><path d="M53.6 37.6 l0.6 2.9"/><path d="M57.3 37.6 l-0.6 2.9"/><path d="M61.0 37.6 l0.3 2.1"/><path d="M64.7 37.6 l0.7 2.8"/><path d="M68.4 37.6 l-0.8 3.0"/><path d="M72.1 37.6 l0.3 2.6"/><path d="M75.8 37.6 l-0.6 2.4"/><path d="M79.5 37.6 l-0.8 2.4"/><path d="M83.2 36.7 l0.7 3.1"/></g>
+  <path d="M20 37 Q30 29.5 55 29.5 Q80 29.5 90 37 Q86 40.5 79 38.6 Q55 34.2 31 38.6 Q24 40.5 20 37Z" fill="url(#tresse)" stroke="#A9803A" stroke-width=".9"/>
+  <path d="M39 33 Q37.5 15 55 14 Q72.5 15 71 33 Q55 30 39 33Z" fill="url(#tresse)" stroke="#A9803A" stroke-width=".9"/>
+  <path d="M46 15.8 Q55 20.5 64 15.8" stroke="#A9803A" stroke-width=".8" fill="none"/>
+  <path d="M39.3 29.4 Q55 26.4 70.7 29.4 L70.9 32.6 Q55 29.6 39.1 32.6Z" fill="#EFD48E" stroke="#A9803A" stroke-width=".6"/>
+  <g stroke="#C9A052" stroke-width=".5"><path d="M43 28.6v3M47 28v3M51 27.6v3M55 27.4v3M59 27.6v3M63 28v3M67 28.6v3"/></g>
+  <path d="M84 36 l5 -3 M86 37 l4 1" stroke="#C9A052" stroke-width=".7" stroke-linecap="round"/>
+  <!-- les pieds en savates deux doigts : la semelle bleue, la bride en V qui part d'entre les orteils -->
+  <g>
+    <ellipse cx="42" cy="140.5" rx="11" ry="3.8" fill="#2E7DD7" stroke="#1C4F8C" stroke-width=".8"/>
+    <ellipse cx="68" cy="140.5" rx="11" ry="3.8" fill="#2E7DD7" stroke="#1C4F8C" stroke-width=".8"/>
+    <ellipse cx="42" cy="136.8" rx="8" ry="4.2" fill="url(#n)" stroke="#9FB4D1" stroke-width=".7"/>
+    <ellipse cx="68" cy="136.8" rx="8" ry="4.2" fill="url(#n)" stroke="#9FB4D1" stroke-width=".7"/>
+    <g fill="#F7FAFE" stroke="#9FB4D1" stroke-width=".5">
+      <circle cx="38.6" cy="140" r="1.7"/><circle cx="45.4" cy="140" r="1.7"/>
+      <circle cx="64.6" cy="140" r="1.7"/><circle cx="71.4" cy="140" r="1.7"/>
+    </g>
+    <path d="M34.5 136 L42 140.6 L49.5 136 M60.5 136 L68 140.6 L75.5 136" stroke="#F2C230" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- yeux, sourire, boutons en grains de café -->
+  <g fill="#222">
+    <circle cx="50" cy="44" r="2"/><circle cx="60" cy="44" r="2"/>
+    <circle cx="48" cy="51" r="1"/><circle cx="51.5" cy="52.6" r="1"/><circle cx="55" cy="53.2" r="1"/><circle cx="58.5" cy="52.6" r="1"/><circle cx="62" cy="51" r="1"/>
+  </g>
+  <g fill="#4A2A14"><ellipse cx="55" cy="72" rx="2" ry="2.6"/><ellipse cx="55" cy="80" rx="2" ry="2.6"/><ellipse cx="55" cy="88" rx="2" ry="2.6"/></g>
+  <g stroke="#C08A5A" stroke-width=".6"><path d="M55 69.6V74.4M55 77.6V82.4M55 85.6V90.4"/></g>
+  <circle cx="49.4" cy="43.4" r=".6" fill="#fff"/><circle cx="59.4" cy="43.4" r=".6" fill="#fff"/>
+  <!-- le nez : un piment -->
+  <path d="M55 46 Q63 46 71 51 Q63 49.5 55 49.5Z" fill="url(#pim)"/>
+  <path d="M54 45.5 L56 47.6 M53.5 46.2 Q52 44 53.6 43" stroke="#2E8B3E" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+</svg>
