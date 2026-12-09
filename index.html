@@ -287,13 +287,14 @@
      les cinq rayons en lumière qui s'efface, le pied caché par la neige
      (decor/volcan.svg). Des fichiers, jamais une donnée embarquée ; SOUS la
      page (z-index:-1) comme la neige : ils ne passent sur aucun exercice. */
-  .noel-bonhomme{position:fixed;left:max(8px,calc(10% - 76px));bottom:3vh;width:152px;height:188px;pointer-events:none;z-index:-1;
+  .noel-bonhomme{position:fixed;left:max(8px,calc(10% - 101px));bottom:3vh;width:202px;height:234px;pointer-events:none;z-index:-1;
     background:url("decor/bonhomme-yab.svg") no-repeat center/contain}
   .noel-volcan{position:fixed;right:max(8px,calc(10% - 170px));bottom:0;width:340px;height:283px;pointer-events:none;z-index:-1;
     background:url("decor/volcan.svg") no-repeat center bottom/contain}
   @media (max-width:600px){ .noel-volcan{width:200px;height:167px} }
   body:not(.noel) .noel-volcan{display:none}
   @media print{ .noel-volcan{display:none} }
+  @media (max-width:600px){ .noel-bonhomme{width:130px;height:151px} }
   body:not(.noel) .noel-bonhomme{display:none}
   @media print{ .noel-bonhomme{display:none} }
   /* LES GUIRLANDES DES CÔTÉS (même demande, puis « la guirlande doit
