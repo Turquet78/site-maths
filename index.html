@@ -289,11 +289,18 @@
      page (z-index:-1) comme la neige : ils ne passent sur aucun exercice. */
   .noel-bonhomme{position:fixed;left:max(8px,calc(10% - 101px));bottom:3vh;width:202px;height:234px;pointer-events:none;z-index:-1;
     background:url("decor/bonhomme-yab.svg") no-repeat center/contain}
-  .noel-volcan{position:fixed;right:max(8px,calc(10% - 170px));bottom:0;width:340px;height:283px;pointer-events:none;z-index:-1;
-    background:url("decor/volcan.svg") no-repeat center bottom/contain}
-  @media (max-width:600px){ .noel-volcan{width:200px;height:167px} }
-  body:not(.noel) .noel-volcan{display:none}
-  @media print{ .noel-volcan{display:none} }
+  /* L'ÎLE ENNEIGÉE (14 décembre 2026, « mets-la en ligne », à la place du
+     volcan du drapeau) : La Réunion en 3D d'après son vrai relief (altitudes
+     SRTM), la neige au-dessus de ~1 500 m, et les cinq rayons du drapeau
+     posés sur le cratère de la Fournaise — un seul fichier,
+     decor/ile-neige.webp (110 Ko, fond transparent). En bas, au centre,
+     SOUS la page (z-index:-1) comme la neige : elle ne passe sur aucun bouton. */
+  .noel-ile{position:fixed;left:50%;bottom:-2vh;transform:translateX(-50%);width:min(1000px,78vw);aspect-ratio:2396/864;
+    pointer-events:none;z-index:-1;background:url("decor/ile-neige.webp") no-repeat center bottom/contain;
+    filter:drop-shadow(0 6px 10px rgba(40,70,120,.25))}
+  @media (max-width:600px){ .noel-ile{width:118vw} }
+  body:not(.noel) .noel-ile{display:none}
+  @media print{ .noel-ile{display:none} }
   @media (max-width:600px){ .noel-bonhomme{width:130px;height:151px} }
   body:not(.noel) .noel-bonhomme{display:none}
   @media print{ .noel-bonhomme{display:none} }
@@ -1133,8 +1140,8 @@ fetch("fiches.json")
   document.body.appendChild(filante);
   var bonhomme=document.createElement('div'); bonhomme.className='noel-bonhomme'; bonhomme.setAttribute('aria-hidden','true');
   document.body.prepend(bonhomme);
-  var volcan=document.createElement('div'); volcan.className='noel-volcan'; volcan.setAttribute('aria-hidden','true');
-  document.body.prepend(volcan);
+  var ile=document.createElement('div'); ile.className='noel-ile'; ile.setAttribute('aria-hidden','true');
+  document.body.prepend(ile);
   ['g','d'].forEach(function(c){ var g=document.createElement('div'); g.className='noel-guirlande '+c;
     g.setAttribute('aria-hidden','true'); document.body.prepend(g); });
   function poser(on){ document.body.classList.toggle('noel',on); neige.hidden=!on; }
