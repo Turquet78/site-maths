@@ -1107,51 +1107,5 @@ fetch("fiches.json")
   })
   .catch(()=>{});
 </script>
-<script id="decor-noel">
-/* Le décor de Noël : allumé du 1er au 25 décembre inclus ; hors de ces dates,
-   ce script ne pose rien. Le bouton 🎄 l'éteint ou le rallume, et le choix est
-   retenu (localStorage, enveloppé : une navigation privée le refuse sans bruit). */
-(function(){
-  var d=new Date(), m=d.getMonth()+1, j=d.getDate();
-  if(!(m===12&&j<=25)) return;
-  var choix=null; try{ choix=localStorage.getItem('decor-noel'); }catch(e){}
-  var neige=document.createElement('div'); neige.className='noel-neige'; neige.setAttribute('aria-hidden','true');
-  neige.innerHTML=new Array(13).join('<span>❄</span>');
-  document.body.prepend(neige);
-  /* il tombe DEVANT la page, bien rouge, dans une marge assez large pour lui
-     (gauche ou droite du contenu, tirée à chaque chute) ; sans marge (un
-     téléphone), il tombe SOUS la page et ne passe sur aucun exercice */
-  /* TROIS letchis (« avec deux autres », décembre 2026), chacun sa vitesse et
-     son décalage (CSS .l2, .l3), chacun replacé à chaque chute */
-  function placerLetchi(letchi){
-    var zone=document.querySelector('.wrap')||document.getElementById('app');
-    var W=window.innerWidth, r=zone?zone.getBoundingClientRect():null, g=r?r.left:0, d=r?W-r.right:0, cotes=[];
-    if(g>=150) cotes.push([50,g-80]); if(d>=150) cotes.push([W-d+30,W-d+30+(d-150)]);
-    if(cotes.length){ var c=cotes[Math.floor(Math.random()*cotes.length)];
-      letchi.style.left=Math.round(c[0]+Math.random()*(c[1]-c[0]))+'px'; letchi.classList.add('devant'); }
-    else { letchi.style.left=(5+Math.random()*85).toFixed(1)+'%'; letchi.classList.remove('devant'); }
-  }
-  ['','l2','l3'].forEach(function(k){
-    var letchi=document.createElement('div'); letchi.className='noel-letchi'+(k?' '+k:''); letchi.setAttribute('aria-hidden','true');
-    placerLetchi(letchi); letchi.addEventListener('animationiteration',function(){ placerLetchi(letchi); });
-    document.body.prepend(letchi);
-  });
-  var filante=document.createElement('div'); filante.className='noel-filante'; filante.setAttribute('aria-hidden','true');
-  document.body.appendChild(filante);
-  var bonhomme=document.createElement('div'); bonhomme.className='noel-bonhomme'; bonhomme.setAttribute('aria-hidden','true');
-  document.body.prepend(bonhomme);
-  var ile=document.createElement('div'); ile.className='noel-ile'; ile.setAttribute('aria-hidden','true');
-  document.body.prepend(ile);
-  ['g','d'].forEach(function(c){ var g=document.createElement('div'); g.className='noel-guirlande '+c;
-    g.setAttribute('aria-hidden','true'); document.body.prepend(g); });
-  function poser(on){ document.body.classList.toggle('noel',on); neige.hidden=!on; }
-  var b=document.createElement('button'); b.type='button'; b.className='noel-bascule';
-  b.title='Décor de Noël'; b.setAttribute('aria-label','Allumer ou éteindre le décor de Noël'); b.textContent='🎄';
-  b.onclick=function(){ var on=!document.body.classList.contains('noel'); poser(on);
-    try{ localStorage.setItem('decor-noel',on?'1':'0'); }catch(e){} };
-  var barre=document.querySelector('.topbar'); if(barre) barre.appendChild(b);
-  poser(choix!=='0');
-})();
-</script>
 </body>
 </html>
