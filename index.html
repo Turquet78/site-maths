@@ -72,28 +72,23 @@
      tracerCadres() (fin du script) : quatre coups de gros marqueur à l'encre
      translucide, qui dépassent aux coins. Ni bordure, ni ombre : le trait
      seul fait le cadre. Le SVG du trait est posé dans le cadre (.marqueur). */
-  .level-card,.door,.card,.dm-home-inner,.dm-banner{position:relative}
+  .door,.card,.dm-home-inner,.dm-banner{position:relative}
   .marqueur{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;mix-blend-mode:multiply}
-  /* Accueil : titre et niveaux à gauche, figures à la craie à droite */
-  .accueil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:2.5rem;align-items:start;padding-top:1.5rem}
+  /* Accueil : une carte colorée par classe, avec son image et ses deux boutons */
   .hero{padding:1rem 0 1.5rem}
   .eyebrow{font-size:.76rem;letter-spacing:.28em;text-transform:uppercase;color:var(--encre-douce);margin-bottom:1rem}
   .hero h1{font-family:var(--craie);font-weight:700;font-size:clamp(2.4rem,5.5vw,3.8rem);line-height:1.05;color:var(--encre)}
-  .hero .sub{font-size:1.1rem;line-height:1.55;color:var(--encre-douce);margin-top:.9rem;max-width:34rem}
-  .prompt{margin-top:1.6rem;color:var(--encre-douce);font-size:.95rem;letter-spacing:.02em}
-  .figures{display:flex;justify-content:flex-end;padding-top:.5rem}
-  .figures svg{width:100%;max-width:520px;height:auto;overflow:visible}
-  .figures text{font-family:var(--craie)}
+  .hero .sub{font-size:1.1rem;line-height:1.55;color:var(--encre-douce);margin-top:.9rem;max-width:46rem}
 
-  .levels{display:flex;flex-direction:column;gap:1.1rem;margin-top:.5rem;max-width:34rem}
-  .level-card{position:relative;background:var(--carte);border:2px solid transparent;border-radius:10px;padding:1rem 1.25rem;text-decoration:none;color:inherit;display:flex;align-items:center;gap:1rem;transition:transform .15s ease,box-shadow .15s ease;min-height:0;}
-  .level-card:hover{transform:translate(-2px,-2px)}
-  .level-card .sym{font-family:var(--craie);font-size:1.9rem;line-height:1;color:var(--c);width:3.4rem;flex:none}
-  .level-card .lname{font-family:var(--sans);font-weight:600;font-size:1.32rem;color:var(--encre);flex:1}
-  .level-card .meta{color:var(--encre-douce);font-size:.86rem;white-space:nowrap}
-  .level-card .go{font-size:.9rem;font-weight:600;color:var(--c);display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
-  .level-card .go svg{width:.95rem;height:.95rem;transition:transform .2s}
-  .level-card:hover .go svg{transform:translateX(4px)}
+  .levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1.6rem}
+  .classe{border:3px solid var(--c);background:var(--fond);border-radius:18px;padding:10px 10px 16px;display:flex;flex-direction:column}
+  .classe img{display:block;width:100%;height:auto;border-radius:10px}   /* l'image entière, jamais recadrée */
+  .classe h2{font-family:var(--craie);font-weight:700;font-size:1.75rem;line-height:1.2;color:var(--c);margin:.7rem .4rem .6rem}
+  .classe a{display:block;margin:0 .4rem .55rem;padding:.65rem .5rem;border:2px solid var(--c);border-radius:12px;background:#fff;color:var(--c);font-weight:600;font-size:1.1rem;line-height:1.3;text-align:center;text-decoration:none;transition:transform .15s ease}
+  .classe a:last-child{margin-bottom:0}
+  .classe a:hover{transform:translateY(-2px)}
+  .classe a:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+  .classe .principal{background:var(--c);color:var(--sur-couleur)}
 
   /* Lien retour */
   .back{display:inline-flex;align-items:center;gap:.45rem;background:none;border:none;font-family:var(--sans);font-size:.9rem;color:var(--encre-douce);cursor:pointer;padding:.3rem 0;margin-bottom:1.6rem;text-decoration:none}
@@ -135,14 +130,13 @@
   footer{text-align:center;padding:2.5rem 1.5rem;border-top:1px solid var(--trait);color:var(--encre-douce);font-size:.84rem}
 
   @media (max-width:900px){
-    .accueil{grid-template-columns:1fr}
-    .figures{justify-content:center;padding-top:0}
-    .figures svg{max-width:380px}
   }
   @media (max-width:640px){
     .doors{grid-template-columns:1fr}
-    .level-card{flex-wrap:wrap}
-    .level-card .meta{display:none}
+    .levels{grid-template-columns:1fr}
+    .classe{display:grid;grid-template-columns:42% minmax(0,1fr);gap:.7rem;align-items:center;padding:12px}
+    .classe h2{margin:0;font-size:1.6rem}
+    .classe a{margin:0;padding:.65rem .3rem;font-size:1.02rem}
   }
 
   /* Devoir à la maison (page niveau) */
@@ -373,9 +367,9 @@ const CONFIG = {
 /* ▲ Fin des réglages ▲ — le reste s'occupe de tout automatiquement. */
 
 const NIVEAUX = [
-  { key:"seconde",   nom:"Seconde",   couleur:"var(--seconde)",   symbole:"√x" },
-  { key:"premiere",  nom:"Première",  couleur:"var(--premiere)",  symbole:"f'(x)" },
-  { key:"terminale", nom:"Terminale", couleur:"var(--terminale)", symbole:"∫" }
+  { key:"seconde",   nom:"Seconde",   couleur:"var(--seconde)",   fond:"#E4F2EC", image:"decor/classe-seconde.webp" },
+  { key:"premiere",  nom:"Première",  couleur:"var(--premiere)",  fond:"#E6EAF9", image:"decor/classe-premiere.webp" },
+  { key:"terminale", nom:"Terminale", couleur:"var(--terminale)", fond:"#F9E9E3", image:"decor/classe-terminale.webp" }
 ];
 const parNom = Object.fromEntries(NIVEAUX.map(n=>[n.nom,n]));
 const parKey = Object.fromEntries(NIVEAUX.map(n=>[n.key,n]));
@@ -389,57 +383,27 @@ const search = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 
 let FICHES = [];
 
-/* Figures tracées « à la craie » sur l'accueil : cercle trigonométrique,
-   triangle rectangle et vecteur. Purement décoratif (aria-hidden). */
-const figures = `<svg viewBox="0 0 520 560" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="170" cy="150" r="110" fill="none" stroke="#1e2a4a" stroke-width="2.2"/>
-  <line x1="40" y1="150" x2="300" y2="150" stroke="#1e2a4a" stroke-opacity=".8" stroke-width="1.6"/>
-  <line x1="170" y1="20" x2="170" y2="280" stroke="#1e2a4a" stroke-opacity=".8" stroke-width="1.6"/>
-  <line x1="170" y1="150" x2="265" y2="95" stroke="#1e3ca0" stroke-width="3" stroke-linecap="round"/>
-  <path d="M 210 150 A 40 40 0 0 0 204 130" fill="none" stroke="#1e3ca0" stroke-width="2"/>
-  <line x1="265" y1="95" x2="265" y2="150" stroke="#125c48" stroke-width="2" stroke-dasharray="5 5"/>
-  <text x="222" y="146" font-size="22" fill="#1e3ca0">θ</text>
-  <text x="272" y="122" font-size="20" fill="#125c48">sin θ</text>
-  <text x="200" y="172" font-size="20" fill="#1e2a4a">cos θ</text>
-  <path d="M 60 520 L 300 520 L 300 360 Z" fill="none" stroke="#9a3520" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M 284 520 L 284 504 L 300 504" fill="none" stroke="#9a3520" stroke-width="2"/>
-  <text x="170" y="548" font-size="22" fill="#1e2a4a">b</text>
-  <text x="310" y="446" font-size="22" fill="#1e2a4a">a</text>
-  <text x="150" y="430" font-size="22" fill="#9a3520">c</text>
-  <text x="330" y="380" font-size="26" fill="#1e2a4a">a² + b² = c²</text>
-  <line x1="360" y1="250" x2="480" y2="200" stroke="#125c48" stroke-width="3" stroke-linecap="round"/>
-  <path d="M 466 192 L 480 200 L 470 212" fill="none" stroke="#125c48" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="400" y="200" font-size="24" fill="#125c48">u</text>
-  <path d="M 399 180 L 415 180 M 410 176 L 415 180 L 410 184" fill="none" stroke="#125c48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>`;
-
 function compterFiches(nom){ return FICHES.filter(f=>f.niveau===nom).length; }
 
 /* ---------- Vues ---------- */
+/* Une carte par classe : « Mes exercices » ouvre l'application sans passer par
+   la page de la classe ; « Cours et devoirs » mène à cette page. */
 function vueAccueil(){
-  const cards = NIVEAUX.map(n=>{
-    const c = compterFiches(n.nom);
-    const meta = c>0 ? `${c} fiche${c>1?'s':''}` : 'à venir';
-    return `<a class="level-card" style="--c:${n.couleur}" href="#/${n.key}">
-      <span class="sym" aria-hidden="true">${n.symbole}</span>
-      <span class="lname">${n.nom}</span>
-      <span class="meta">${meta}</span>
-      <span class="go">Voir ${arrow}</span>
-    </a>`;
+  const cartes = NIVEAUX.map(n=>{
+    const lien = (CONFIG.exercicesInteractifs[n.nom] || "").trim();
+    return `<div class="classe" style="--c:${n.couleur};--fond:${n.fond}">
+      <img src="${n.image}" alt="" width="720" height="405">
+      <h2>${n.nom}</h2>
+      ${lien ? `<a class="principal" href="${lien}" target="_blank" rel="noopener" aria-label="Mes exercices de ${n.nom}">Mes exercices</a>` : ""}
+      <a href="#/${n.key}" aria-label="Cours et devoirs de ${n.nom}">Cours et devoirs</a>
+    </div>`;
   }).join("");
   return `<section class="view">
-    <div class="accueil">
-      <div>
-        <div class="hero">
-          <p class="eyebrow">Lycée · Mathématiques</p>
-          <h1>Cours, fiches et exercices</h1>
-          <p class="sub">Ressources mises à disposition gratuitement pour les élèves, de la Seconde à la Terminale.</p>
-          <p class="prompt">Choisis ton niveau pour commencer</p>
-        </div>
-        <div class="levels">${cards}</div>
-      </div>
-      <div class="figures" aria-hidden="true">${figures}</div>
+    <div class="hero">
+      <h1>Les maths au lycée</h1>
+      <p class="sub">Choisis ta classe : des exercices corrigés tout de suite, tes devoirs et les fiches de cours.</p>
     </div>
+    <div class="levels">${cartes}</div>
     <section class="valeurs">
       <p class="eyebrow">Ma façon d'enseigner</p>
       <div class="valeurs-grid">
@@ -942,7 +906,7 @@ window.addEventListener("hashchange", router);
    cadre garde son trait et ses coins d'un affichage à l'autre. Le tracé
    suit les changements de taille (fenêtre, téléphone tourné) et les vues
    que le routeur redessine. */
-const CADRES = ".level-card,.door,.card,.dm-home-inner,.dm-banner";
+const CADRES = ".door,.card,.dm-home-inner,.dm-banner";
 const MARQUEUR = { epaisseur:10, encre:.55, depasse:12 };
 /* L'encre striée (feTurbulence) est un filtre propre à CHAQUE cadre, posé
    dans son SVG et taillé à sa mesure (le cadre et une marge de 40 px). Un
