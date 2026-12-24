@@ -367,9 +367,9 @@ const CONFIG = {
 /* ▲ Fin des réglages ▲ — le reste s'occupe de tout automatiquement. */
 
 const NIVEAUX = [
-  { key:"seconde",   nom:"Seconde",   couleur:"var(--seconde)",   fond:"#E4F2EC", image:"decor/classe-seconde.webp" },
-  { key:"premiere",  nom:"Première",  couleur:"var(--premiere)",  fond:"#E6EAF9", image:"decor/classe-premiere.webp" },
-  { key:"terminale", nom:"Terminale", couleur:"var(--terminale)", fond:"#F9E9E3", image:"decor/classe-terminale.webp" }
+  { key:"seconde",   nom:"Seconde",   couleur:"var(--seconde)",   fond:"#E4F2EC", image:"decor/classe-seconde-2.webp" },
+  { key:"premiere",  nom:"Première",  couleur:"var(--premiere)",  fond:"#E6EAF9", image:"decor/classe-premiere-2.webp" },
+  { key:"terminale", nom:"Terminale", couleur:"var(--terminale)", fond:"#F9E9E3", image:"decor/classe-terminale-2.webp" }
 ];
 const parNom = Object.fromEntries(NIVEAUX.map(n=>[n.nom,n]));
 const parKey = Object.fromEntries(NIVEAUX.map(n=>[n.key,n]));
@@ -392,7 +392,7 @@ function vueAccueil(){
   const cartes = NIVEAUX.map(n=>{
     const lien = (CONFIG.exercicesInteractifs[n.nom] || "").trim();
     return `<div class="classe" style="--c:${n.couleur};--fond:${n.fond}">
-      <img src="${n.image}" alt="" width="720" height="405">
+      <img src="${n.image}" alt="" width="960" height="540">
       <h2>${n.nom}</h2>
       ${lien ? `<a class="principal" href="${lien}" target="_blank" rel="noopener" aria-label="Mes exercices de ${n.nom}">Mes exercices</a>` : ""}
       <a href="#/${n.key}" aria-label="Cours et devoirs de ${n.nom}">Cours et devoirs</a>
