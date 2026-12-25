@@ -74,7 +74,8 @@
      seul fait le cadre. Le SVG du trait est posé dans le cadre (.marqueur). */
   .door,.card,.dm-home-inner,.dm-banner{position:relative}
   .marqueur{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;mix-blend-mode:multiply}
-  /* Accueil : une carte colorée par classe, avec son image et ses deux boutons */
+  /* Accueil : une carte par classe, en pastel (Turquet, décembre 2026), avec son
+     image et ses deux boutons : --c le texte, --bord les cadres, --plein le bouton */
   .hero{padding:1rem 0 1.5rem}
   /* Les figures de maths : à droite du titre ; sous les cartes quand l'écran est étroit */
   .accueil{display:grid;grid-template-columns:minmax(0,1fr) 25rem;column-gap:1.5rem;align-items:center}
@@ -86,16 +87,16 @@
   .hero .sub{font-size:1.1rem;line-height:1.55;color:var(--encre-douce);margin-top:.9rem;max-width:46rem;text-wrap:balance}
 
   .levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1.6rem}
-  .classe{border:3px solid var(--c);background:var(--fond);border-radius:18px;padding:10px 10px 16px;display:flex;flex-direction:column}
+  .classe{border:3px solid var(--bord);background:var(--fond);border-radius:18px;padding:10px 10px 16px;display:flex;flex-direction:column}
   .classe img{display:block;width:100%;height:auto;border-radius:10px}   /* l'image entière, jamais recadrée */
   .classe h2{font-family:var(--craie);font-weight:700;font-size:1.75rem;line-height:1.2;color:var(--c);margin:.7rem .4rem .6rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
   .classe .sym{flex:none;height:1.2em;width:auto;overflow:visible}   /* le symbole de la classe, à droite de son nom */
   .classe .sym text{font-family:var(--craie);font-weight:400}
-  .classe a{display:block;margin:0 .4rem .55rem;padding:.65rem .5rem;border:2px solid var(--c);border-radius:12px;background:#fff;color:var(--c);font-weight:600;font-size:1.1rem;line-height:1.3;text-align:center;text-decoration:none;transition:transform .15s ease}
+  .classe a{display:block;margin:0 .4rem .55rem;padding:.65rem .5rem;border:2px solid var(--bord);border-radius:12px;background:#fff;color:var(--c);font-weight:600;font-size:1.1rem;line-height:1.3;text-align:center;text-decoration:none;transition:transform .15s ease}
   .classe a:last-child{margin-bottom:0}
   .classe a:hover{transform:translateY(-2px)}
   .classe a:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
-  .classe .principal{background:var(--c);color:var(--sur-couleur)}
+  .classe .principal{background:var(--plein)}
 
   /* Lien retour */
   .back{display:inline-flex;align-items:center;gap:.45rem;background:none;border:none;font-family:var(--sans);font-size:.9rem;color:var(--encre-douce);cursor:pointer;padding:.3rem 0;margin-bottom:1.6rem;text-decoration:none}
@@ -381,9 +382,9 @@ const CONFIG = {
 /* ▲ Fin des réglages ▲ — le reste s'occupe de tout automatiquement. */
 
 const NIVEAUX = [
-  { key:"seconde",   nom:"Seconde",   couleur:"var(--seconde)",   fond:"#E4F2EC", image:"decor/classe-seconde-6.webp", symbole:"racine" },
-  { key:"premiere",  nom:"Première",  couleur:"var(--premiere)",  fond:"#E6EAF9", image:"decor/classe-premiere-6.webp", symbole:"derivee" },
-  { key:"terminale", nom:"Terminale", couleur:"var(--terminale)", fond:"#F9E9E3", image:"decor/classe-terminale-6.webp", symbole:"integrale" }
+  { key:"seconde",   nom:"Seconde",   couleur:"var(--seconde)",   fond:"#EEF6F2", encre:"#2F6353", bord:"#9CC8B8", plein:"#CBE4DA", image:"decor/classe-seconde-6.webp", symbole:"racine" },
+  { key:"premiere",  nom:"Première",  couleur:"var(--premiere)",  fond:"#EFF2F9", encre:"#3A5189", bord:"#A9BAE0", plein:"#D3DDF3", image:"decor/classe-premiere-6.webp", symbole:"derivee" },
+  { key:"terminale", nom:"Terminale", couleur:"var(--terminale)", fond:"#FBF2EE", encre:"#8A4A35", bord:"#E0B3A3", plein:"#F3D8CE", image:"decor/classe-terminale-6.webp", symbole:"integrale" }
 ];
 const parNom = Object.fromEntries(NIVEAUX.map(n=>[n.nom,n]));
 const parKey = Object.fromEntries(NIVEAUX.map(n=>[n.key,n]));
@@ -439,7 +440,7 @@ function compterFiches(nom){ return FICHES.filter(f=>f.niveau===nom).length; }
 function vueAccueil(){
   const cartes = NIVEAUX.map(n=>{
     const lien = (CONFIG.exercicesInteractifs[n.nom] || "").trim();
-    return `<div class="classe" style="--c:${n.couleur};--fond:${n.fond}">
+    return `<div class="classe" style="--c:${n.encre};--fond:${n.fond};--bord:${n.bord};--plein:${n.plein}">
       <img src="${n.image}" alt="" width="710" height="630">
       <h2>${n.nom}${SYMBOLES[n.symbole]}</h2>
       ${lien ? `<a class="principal" href="${lien}" target="_blank" rel="noopener" aria-label="Mes exercices de ${n.nom}">Mes exercices</a>` : ""}
