@@ -75,7 +75,8 @@
   .door,.card,.dm-home-inner,.dm-banner{position:relative}
   .marqueur{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;mix-blend-mode:multiply}
   /* Accueil : une carte par classe, en pastel (Turquet, décembre 2026), avec son
-     image et ses deux boutons : --c le texte, --bord les cadres, --plein le bouton */
+     image ; la carte entière est le lien : --c le texte, --bord le cadre,
+     --plein le fond au survol */
   .hero{padding:1rem 0 1.5rem}
   /* Les figures de maths : à droite du titre ; sous les cartes quand l'écran est étroit */
   .accueil{display:grid;grid-template-columns:minmax(0,1fr) 25rem;column-gap:1.5rem;align-items:center}
@@ -89,14 +90,12 @@
   .levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:1.6rem}
   .classe{border:3px solid var(--bord);background:var(--fond);border-radius:18px;padding:10px 10px 16px;display:flex;flex-direction:column}
   .classe img{display:block;width:100%;height:auto;border-radius:10px}   /* l'image entière, jamais recadrée */
-  .classe h2{font-family:var(--craie);font-weight:700;font-size:1.75rem;line-height:1.2;color:var(--c);margin:.7rem .4rem .6rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+  .classe h2{font-family:var(--craie);font-weight:700;font-size:1.75rem;line-height:1.2;color:var(--c);margin:.7rem .4rem 0;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
   .classe .sym{flex:none;height:1.2em;width:auto;overflow:visible}   /* le symbole de la classe, à droite de son nom */
   .classe .sym text{font-family:var(--craie);font-weight:400}
-  .classe a{display:block;margin:0 .4rem .55rem;padding:.65rem .5rem;border:2px solid var(--bord);border-radius:12px;background:#fff;color:var(--c);font-weight:600;font-size:1.1rem;line-height:1.3;text-align:center;text-decoration:none;transition:transform .15s ease}
-  .classe a:last-child{margin-bottom:0}
-  .classe a:hover{transform:translateY(-2px)}
-  .classe a:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
-  .classe .principal{background:var(--plein)}
+  a.classe{text-decoration:none;transition:transform .15s ease}
+  a.classe:hover{transform:translateY(-3px);background:var(--plein)}
+  a.classe:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
 
   /* Lien retour */
   .back{display:inline-flex;align-items:center;gap:.45rem;background:none;border:none;font-family:var(--sans);font-size:.9rem;color:var(--encre-douce);cursor:pointer;padding:.3rem 0;margin-bottom:1.6rem;text-decoration:none}
@@ -146,7 +145,6 @@
     .levels{grid-template-columns:1fr}
     .classe{display:grid;grid-template-columns:42% minmax(0,1fr);gap:.7rem;align-items:center;padding:12px}
     .classe h2{margin:0;font-size:1.6rem}
-    .classe a{margin:0;padding:.65rem .3rem;font-size:1.02rem}
   }
 
   @media (max-width:380px){   /* petit téléphone : le nom et son symbole tiennent dans la carte */
@@ -461,23 +459,22 @@ let FICHES = [];
 function compterFiches(nom){ return FICHES.filter(f=>f.niveau===nom).length; }
 
 /* ---------- Vues ---------- */
-/* Une carte par classe : « Mes exercices » ouvre l'application sans passer par
-   la page de la classe ; « Cours et devoirs » mène à cette page. */
+/* L'accueil ne fait que choisir sa classe (Turquet, décembre 2026) : la carte
+   entière est un lien vers la page des prénoms, dans le même onglet. Les
+   devoirs et les cours en PDF s'ouvrent depuis l'accueil de l'élève. */
 function vueAccueil(){
   const cartes = NIVEAUX.map(n=>{
     const lien = (CONFIG.exercicesInteractifs[n.nom] || "").trim();
-    return `<div class="classe" style="--c:${n.encre};--fond:${n.fond};--bord:${n.bord};--plein:${n.plein}">
+    return `<a class="classe" href="${lien || "#/"+n.key}" style="--c:${n.encre};--fond:${n.fond};--bord:${n.bord};--plein:${n.plein}">
       <img src="${imageClasse(n.key)}" alt="" width="710" height="630">
       <h2>${n.nom}${SYMBOLES[n.symbole]}</h2>
-      ${lien ? `<a class="principal" href="${lien}" target="_blank" rel="noopener" aria-label="Mes exercices de ${n.nom}">Mes exercices</a>` : ""}
-      <a href="#/${n.key}" aria-label="Cours et devoirs de ${n.nom}">Cours et devoirs</a>
-    </div>`;
+    </a>`;
   }).join("");
   return `<section class="view">
     <div class="accueil">
     <div class="hero">
       <h1>Les maths au lycée</h1>
-      <p class="sub">Choisis ta classe : des exercices corrigés tout de suite, tes devoirs et les fiches de cours.</p>
+      <p class="sub">Choisis ta classe, puis ton prénom : tu retrouves tes exercices, tes devoirs et tes cours.</p>
     </div>
     <div class="figures" aria-hidden="true">${figures}</div>
     <div class="levels">${cartes}</div>
@@ -528,9 +525,14 @@ function vueNiveau(n){
   </section>`;
 }
 
+/* Ouverte par la carte « Cours en PDF » des exercices, la page est un onglet de
+   plus : le retour le referme, et l'élève retrouve l'autre, resté connecté. */
 function vueFiches(n){
+  const retour = window.opener
+    ? `<a class="back" href="#/${n.key}" onclick="window.close();return false">${back} Retour à mes exercices</a>`
+    : `<a class="back" href="#/${n.key}">${back} Retour à ${n.nom}</a>`;
   return `<section class="view">
-    <a class="back" href="#/${n.key}">${back} Retour à ${n.nom}</a>
+    ${retour}
     <h2 class="level-title" style="--c:${n.couleur}">${n.nom}</h2>
     <p class="level-intro">Fiches de cours et exercices vus en classe.</p>
     <div class="search">${search}<input type="text" id="q" placeholder="Rechercher une fiche, un chapitre…"></div>
