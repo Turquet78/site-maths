@@ -382,10 +382,36 @@ const CONFIG = {
 /* ▲ Fin des réglages ▲ — le reste s'occupe de tout automatiquement. */
 
 const NIVEAUX = [
-  { key:"seconde",   nom:"Seconde",   couleur:"var(--seconde)",   fond:"#EEF6F2", encre:"#2F6353", bord:"#9CC8B8", plein:"#CBE4DA", image:"decor/classe-seconde-6.webp", symbole:"racine" },
-  { key:"premiere",  nom:"Première",  couleur:"var(--premiere)",  fond:"#EFF2F9", encre:"#3A5189", bord:"#A9BAE0", plein:"#D3DDF3", image:"decor/classe-premiere-6.webp", symbole:"derivee" },
-  { key:"terminale", nom:"Terminale", couleur:"var(--terminale)", fond:"#FBF2EE", encre:"#8A4A35", bord:"#E0B3A3", plein:"#F3D8CE", image:"decor/classe-terminale-6.webp", symbole:"integrale" }
+  { key:"seconde",   nom:"Seconde",   couleur:"var(--seconde)",   fond:"#EEF6F2", encre:"#2F6353", bord:"#9CC8B8", plein:"#CBE4DA", symbole:"racine" },
+  { key:"premiere",  nom:"Première",  couleur:"var(--premiere)",  fond:"#EFF2F9", encre:"#3A5189", bord:"#A9BAE0", plein:"#D3DDF3", symbole:"derivee" },
+  { key:"terminale", nom:"Terminale", couleur:"var(--terminale)", fond:"#FBF2EE", encre:"#8A4A35", bord:"#E0B3A3", plein:"#F3D8CE", symbole:"integrale" }
 ];
+/* ---------- Les images des trois classes ----------
+   Une série de trois images est tirée au hasard à chaque ouverture du site,
+   jamais deux fois de suite la même ; seules ces trois images se chargent.
+   La série 1 est celle des fichiers classe-…-6.webp, les suivantes sont
+   classe-…-serie-2.webp, -serie-3.webp, etc. Le tirage est rangé dans le
+   navigateur : la page de connexion des exercices (dépôt
+   exercices-interactifs) montre alors la même série. Pour en ajouter une :
+   trois images de 710 × 630, le nombre ci-dessous, et la même chose là-bas. */
+const NB_SERIES = 14;
+const SERIE = (()=>{
+  let avant = -1;
+  try{ const m = JSON.parse(localStorage.getItem("serieImagesPortail")); if(m && m.n>=0 && m.n<NB_SERIES) avant = m.n; }catch(e){}
+  let n = Math.floor(Math.random()*(avant<0 ? NB_SERIES : NB_SERIES-1));
+  if(avant>=0 && n>=avant) n++;
+  return n;
+})();
+function imageClasse(cle){
+  return `decor/classe-${cle}-${SERIE ? "serie-"+(SERIE+1) : "6"}.webp`;
+}
+/* L'heure est celle du clic : un accueil resté ouvert longtemps mène encore à la même série. */
+function rangerSerie(){
+  try{ localStorage.setItem("serieImagesPortail", JSON.stringify({ n:SERIE, t:Date.now() })); }catch(e){}
+}
+rangerSerie();
+document.addEventListener("click", e=>{ if(e.target.closest && e.target.closest("a")) rangerSerie(); }, true);
+
 const parNom = Object.fromEntries(NIVEAUX.map(n=>[n.nom,n]));
 const parKey = Object.fromEntries(NIVEAUX.map(n=>[n.key,n]));
 
@@ -441,7 +467,7 @@ function vueAccueil(){
   const cartes = NIVEAUX.map(n=>{
     const lien = (CONFIG.exercicesInteractifs[n.nom] || "").trim();
     return `<div class="classe" style="--c:${n.encre};--fond:${n.fond};--bord:${n.bord};--plein:${n.plein}">
-      <img src="${n.image}" alt="" width="710" height="630">
+      <img src="${imageClasse(n.key)}" alt="" width="710" height="630">
       <h2>${n.nom}${SYMBOLES[n.symbole]}</h2>
       ${lien ? `<a class="principal" href="${lien}" target="_blank" rel="noopener" aria-label="Mes exercices de ${n.nom}">Mes exercices</a>` : ""}
       <a href="#/${n.key}" aria-label="Cours et devoirs de ${n.nom}">Cours et devoirs</a>
