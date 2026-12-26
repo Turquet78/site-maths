@@ -1107,7 +1107,7 @@ async function dessiner(){
   const moi=jeu=performance.now(),accueil=racine.querySelector('.accueil'),A=accueil.getBoundingClientRect(),px=parseFloat(getComputedStyle(h1).fontSize);
   let t=150;const lettres=[...h1.querySelectorAll('.l')].map(el=>{
     const r=el.getBoundingClientRect(),dur=Math.max(45,r.width/px*165);
-    joue(el,[{clipPath:'inset(-30% 100% -30% -5%)'},{clipPath:'inset(-30% -8% -30% -5%)'}],{delay:t,duration:dur,easing:'linear'});
+    joue(el,[{clipPath:'inset(-30% 106% -30% -5%)'},{clipPath:'inset(-30% -8% -30% -5%)'}],{delay:t,duration:dur,easing:'linear'});
     const o={t,dur,x:r.left-A.left,w:r.width,base:r.top-A.top+r.height*.5+px*.33,e:encre(el.textContent,px)};
     t+=dur+(el.nextSibling?8:70);return o});
   const finTitre=t;
@@ -1226,6 +1226,9 @@ function router(){
   const [levelKey, sub] = h.split("/");
   const n = parKey[levelKey];
 
+  /* L'accueil ne montre aucune fiche : l'arrivée des cours, qui rappelle le routeur,
+     ne le redessine pas — elle couperait le dessin d'ouverture en plein trait. */
+  if(!n && app.querySelector(".vue-accueil")) return;
   if(!n){ app.innerHTML = vueAccueil(); window.scrollTo(0,0);
     /* une figure en panne n'empêche jamais de choisir sa classe */
     try{ animerAccueil(app.querySelector(".vue-accueil")); }catch(e){ console.error(e); }
