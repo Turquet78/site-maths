@@ -105,6 +105,29 @@
   .vue-accueil :is(button,input):focus-visible{outline:3px solid var(--encre);outline-offset:3px}
   .vue-accueil #ac-pause{padding:0;width:44px;display:grid;place-items:center} #ac-pause svg{width:20px;height:20px}
   #ac-feutre{position:absolute;left:0;top:0;width:64px;height:64px;pointer-events:none;display:none;z-index:5;overflow:visible}
+  /* Le récif (Turquet, décembre 2026) : fond de l'ACCUEIL seul, posé par router() et peint par
+     decor/recif.js ; .lagon = le même, dessiné, sur un appareil sans 3D. Ailleurs, le papier quadrillé. */
+  #fond{display:none;position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(#a9e2e6,#2f8ea8 60%,#1f6f8a)}
+  html:is(.recif,.lagon){background:#2f8ea8;--barre:rgba(255,255,255,.84)}
+  :is(.recif,.lagon) body{background:none}
+  :is(.recif,.lagon) #fond{display:block}
+  #fond svg,.toile{position:absolute;inset:0;width:100%;height:100%}
+  .mer{opacity:0;transition:opacity 1s}.mer.prete{opacity:1}
+  :is(.recif,.lagon) .figures{--papier:#fff;background:rgba(255,255,255,.86);border-radius:18px;padding:.6rem .8rem 0}
+  :is(.recif,.lagon) .valeurs{background:rgba(255,255,255,.93);border:0;border-radius:18px;padding:1.4rem 1.5rem 1.6rem;margin-top:1.6rem}
+  :is(.recif,.lagon) .cercles{border:0;margin-top:1.6rem;padding:1.4rem 1.5rem 1.6rem}
+  :is(.recif,.lagon) footer{background:var(--barre)}
+  .recif :is(.hero h1,.hero .sub,.cercles h2,.cercles .bas p,.cercles label){color:#fff;text-shadow:0 1px 2px rgba(3,38,58,.95),0 0 6px rgba(3,48,72,.8),0 0 16px rgba(3,56,84,.7)}
+  .recif :is(.hero .sub,.cercles .bas p){font-weight:700}
+  .recif #ac-feutre{filter:drop-shadow(0 0 2px #fff)}
+  .recif .cercles canvas{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9))}
+  .lagon :is(.hero .sub,.cercles .bas p){color:#22304f}
+  .rayon{animation:rayon 9s ease-in-out infinite alternate}@keyframes rayon{from{opacity:.35;transform:translateX(-18px)}to{opacity:.95;transform:translateX(24px)}}
+  .algue{transform-box:fill-box;transform-origin:50% 100%;animation:algue 5s ease-in-out infinite alternate}@keyframes algue{from{transform:skewX(-7deg)}to{transform:skewX(7deg)}}
+  .tortue{animation:tortue 48s -9s linear infinite}@keyframes tortue{from{transform:translate(-160px,20px)}50%{transform:translate(50vw,-25px)}to{transform:translate(calc(100vw + 160px),20px)}}
+  .nageoire{transform-origin:28px 10px;animation:nageoire 1.8s ease-in-out infinite alternate}@keyframes nageoire{from{transform:rotate(-16deg)}to{transform:rotate(26deg)}}
+  .bulles i{position:absolute;bottom:12%;aspect-ratio:1;border-radius:50%;border:1.6px solid rgba(255,255,255,.9);animation:bulle linear infinite}@keyframes bulle{from{transform:none;opacity:0}10%{opacity:.9}to{transform:translate(8px,-90vh);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.rayon,.algue,.tortue,.nageoire,.bulles i{animation:none}.mer{transition:none}}
   /* La Réunion et le tangue, dessinés par des cercles */
   .cercles{margin-top:2.6rem;border-top:1px solid var(--trait);padding-top:1.6rem}
   .cercles h2{font:700 clamp(1.6rem,4vw,2.2rem)/1.2 var(--craie);margin-right:auto}
@@ -386,6 +409,7 @@
 </style>
 </head>
 <body>
+<div id="fond" aria-hidden="true"></div>
 
 <div class="topbar">
   <a class="brand" href="#/">M. Turquet <small>Mathématiques au lycée</small></a>
@@ -1219,6 +1243,17 @@ if(premiere&&!calme.matches)dessiner().catch(e=>{h1.style.visibility='';console.
 else if(!calme.matches)tourne=true;
 }
 
+/* Le récif de l'accueil : son fichier ne se charge que là, et un raté laisse le papier quadrillé. */
+let surAccueil=false;
+function fondAccueil(oui){
+  surAccueil=oui;
+  if(window.RECIF){ RECIF[oui?"ouvrir":"fermer"](); return; }
+  if(!oui || document.getElementById("recif-js")) return;
+  const s=document.createElement("script"); s.id="recif-js"; s.src="decor/recif.js";
+  s.onload=()=>{ if(surAccueil) RECIF.ouvrir(); };
+  document.head.append(s);
+}
+
 /* ---------- Routeur ---------- */
 function router(){
   const app = document.getElementById("app");
@@ -1226,6 +1261,7 @@ function router(){
   const [levelKey, sub] = h.split("/");
   const n = parKey[levelKey];
 
+  fondAccueil(!n);
   /* L'accueil ne montre aucune fiche : l'arrivée des cours, qui rappelle le routeur,
      ne le redessine pas — elle couperait le dessin d'ouverture en plein trait. */
   if(!n && app.querySelector(".vue-accueil")) return;
