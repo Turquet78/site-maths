@@ -15,13 +15,13 @@
   :root{--encre:#1e2a4a;--douce:#4f5b78;--bleu:#3a5189;--bord:#a9bae0;--craie:'Kalam',cursive;color-scheme:light}
   *{box-sizing:border-box;margin:0;padding:0}
   body{height:100vh;height:100dvh;background:#fff;color:var(--encre);font:1.1rem/1.35 'Patrick Hand',cursive;
-    display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);-webkit-font-smoothing:antialiased}
+    display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);-webkit-font-smoothing:antialiased}
   header{display:flex;align-items:center;gap:.4rem 1rem;padding:.5rem 1rem}
   h1{font:700 clamp(1.25rem,4vw,1.9rem)/1.2 var(--craie);margin-right:auto}
   header a{color:var(--douce);min-height:44px;display:flex;align-items:center;text-underline-offset:3px}
-  #dessin{min-width:0;min-height:0;position:relative}
+  #dessin{grid-row:3;min-width:0;min-height:0;position:relative}
   canvas{position:absolute;inset:0;width:100%;height:100%}
-  #reglages{padding:.3rem 1rem max(.8rem,env(safe-area-inset-bottom));display:grid;gap:.6rem;justify-items:center}
+  #reglages{grid-row:4;padding:.3rem 1rem max(.8rem,env(safe-area-inset-bottom));display:grid;gap:.6rem;justify-items:center}
   button{font:700 1.1rem var(--craie);color:var(--encre);background:#fff;border:2px solid var(--bord);border-radius:12px;
     min-height:44px;min-width:44px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
   button:hover:enabled{background:#eff2f9}
@@ -37,13 +37,38 @@
   .pas>div{display:flex;align-items:center;gap:.5rem}
   .pas span{font:700 1.15rem var(--craie);min-width:7.2rem;text-align:center;white-space:nowrap}
   .pas button{font-size:1.6rem;line-height:1;width:52px;height:48px}
+  header>*{flex:none} header h1{flex:0 1 auto}
+  #mode{padding:0 .9rem} #mode[aria-pressed=true]{background:#d3ddf3;border-color:var(--bleu)}
+  /* Les défis : le modèle en vert, à côté du dessin de l'élève */
+  #defi{grid-row:2;display:grid;grid-template:'m r' 'm t' 'm i'/auto minmax(0,1fr);align-items:center;justify-items:start;gap:.2rem .9rem;margin:0 1rem;padding:.5rem .7rem;border:2px solid var(--bord);border-radius:16px;justify-self:center;width:min(100% - 2rem,44rem)}
+  #defi[hidden]{display:none}
+  #modele{grid-area:m;width:clamp(96px,17vh,150px);aspect-ratio:1}
+  #modele path{fill:none;stroke:#125c48;stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  .rang{grid-area:r;width:100%;display:flex;align-items:center;gap:.5rem}
+  .rang h2{font:700 1.15rem/1.2 var(--craie);flex:1;text-align:center}
+  .rang button{font-size:1.7rem;line-height:1;padding:0}
+  #indice{grid-area:i;padding:0 .8rem}
+  #mot{grid-area:t;min-height:2.7em;margin:.3rem 0;text-wrap:balance}
+  #mot.gagne{color:#125c48;font-weight:700}
   .note{color:var(--douce);text-align:center;text-wrap:balance}
-  @media (max-width:559px) and (max-height:700px){.note{display:none} #reglages{gap:.35rem} .pas{gap:.3rem}}
+  @media (max-width:559px){
+    header{gap:.6rem;padding:.4rem .7rem}
+    #defi{grid-template:'m r' 'm i' 't t'/auto minmax(0,1fr);width:calc(100% - 1.4rem);padding:.4rem .6rem}
+    #modele{width:96px} #indice{justify-self:center} #mot{min-height:2.5em;line-height:1.25;margin:.2rem 0 0}
+    /* le nom au-dessus de − et +, les trois réglages sur une rangée : la place va au dessin */
+    .pas{flex-wrap:nowrap;gap:.8rem}
+    .pas>div{display:grid;grid-template-columns:auto auto;gap:.1rem .3rem}
+    .pas span{grid-column:1/-1;grid-row:1;min-width:0;font-size:1.05rem}
+    .pas button{width:44px;height:46px}
+    #defi:not([hidden])~#reglages .note{display:none}
+  }
+  @media (max-width:559px) and (max-height:700px){.note{display:none}}
   /* Téléphone couché : les réglages passent à droite du dessin */
   @media (max-height:520px) and (min-width:560px){
-    body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 19rem}
+    body{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 19rem}
+    #modele{width:84px} #defi{padding:.2rem .5rem} #mot{margin:0;line-height:1.2;font-size:1rem}
     header{grid-column:1/-1;padding:.1rem 1rem}
-    #reglages{align-content:center;overflow:auto;padding:.2rem 1rem}
+    #reglages{grid-row:2/4;grid-column:2;align-content:center;overflow:auto;padding:.2rem 1rem}
     .note{display:none}
     #choix button{min-width:31px}
   }
@@ -52,9 +77,16 @@
 <body>
 <header>
   <h1>Dessiner avec des cercles</h1>
+  <button id="mode" aria-pressed="false">Défis</button>
   <button id="pause"></button>
   <a href="./">Accueil</a>
 </header>
+<section id="defi" aria-label="Défi" hidden>
+  <svg id="modele" viewBox="-1.06 -1.06 2.12 2.12" role="img" aria-label="Figure à obtenir"><path/></svg>
+  <div class="rang"><button id="avant" aria-label="Défi précédent">‹</button><h2 id="titre"></h2><button id="apres" aria-label="Défi suivant">›</button></div>
+  <p id="mot" role="status"></p>
+  <button id="indice">Indice</button>
+</section>
 <div id="dessin"><canvas id="scene" role="img"></canvas></div>
 <div id="reglages">
   <div class="regle"><span>Cercle à régler</span><div id="choix" role="group" aria-label="Cercle à régler"></div></div>
@@ -72,7 +104,7 @@ const calme=matchMedia('(prefers-reduced-motion:reduce)');
 const N=2400, DUREE=9000, MAXC=8, RMAX=20, VMAX=20;
 const NEUFS=[[10,1],[5,4],[3,-5],[2,9],[2,-11],[1,14],[1,-16],[1,19]];   /* rayon et vitesse d'un cercle qu'on ajoute */
 const cercles=[{r:10,v:1}];
-let choisi=0, pas=0, trace=[], essai=0, enPause=calme.matches, dernier=0, vueR=16;
+let defi=-1, attente=0, choisi=0, pas=0, trace=[], essai=0, enPause=calme.matches, dernier=0, vueR=16;
 
 /* La place du feutre après p pas ; angles comptés dans le sens trigonométrique (y vers le haut).
    Mêmes réglages, même dessin : rien ne dépend du moment du clic. */
@@ -86,7 +118,8 @@ function toutTracer(){trace=[];for(let i=Math.ceil(pas-N);i<=pas;i++)trace.push(
 
 /* Un réglage a changé : le feutre repart sur un trait neuf, l'ancien pâlit et s'efface
    derrière lui. En pause, la nouvelle courbe se montre tout de suite, entière. */
-function change(){essai++;if(enPause)toutTracer();else trace.push(point(pas));ecrire()}
+function change(){essai++;if(enPause)toutTracer();else trace.push(point(pas));ecrire();
+  clearTimeout(attente);if(defi>=0){dire(consigne());attente=setTimeout(juger,500)}}
 
 const nb=v=>String(v).replace('-','−');
 function ecrire(){
@@ -115,6 +148,63 @@ function ecrirePause(){
   $('pause').innerHTML=`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${enPause?'M5 3l12 7l-12 7z':'M4 3h4v14h-4zM12 3h4v14h-4z'}" fill="currentColor"/></svg>`;
   $('pause').title=enPause?'Faire tourner':'Pause';$('pause').setAttribute('aria-label',$('pause').title)}
 $('pause').onclick=()=>{enPause=!enPause;ecrirePause()};
+
+/* ---------- Les défis (Turquet, décembre 2026) ----------
+   Retrouver la figure du modèle, à une homothétie près, et de près suffit. Pas de défi à un
+   cercle : tous les cercles sont homothétiques. On compare les FIGURES, jamais les réglages :
+   deux cercles échangés, ou des vitesses toutes doublées, donnent la même et sont justes.
+   Avec trois cercles, les vitesses valent 1, 1 + n et 1 − n : le motif se répète n fois. */
+const consigne=()=>`Dessine ${DEFIS[defi].nom} avec ${DEFIS[defi].m.length} cercles. La taille ne compte pas.`;
+const TROIS=n=>`Le motif se répète ${n} fois : une vitesse vaut ${n} de plus que celle du cercle 1, l’autre ${n} de moins.`;
+/* nom, modèle [rayon, vitesse], d : cercles déjà posés au départ, i : indice */
+const DEFIS=[
+  {nom:'l’ovale',m:[[10,1],[5,-1]],d:1,i:'Le cercle 2 tourne aussi vite que le cercle 1, mais dans l’autre sens.'},
+  {nom:'le cœur couché',m:[[10,1],[5,2]],d:1,i:'Un seul creux : il n’y a qu’un tour d’écart entre les deux vitesses.'},
+  {nom:'la couronne à 5 boucles',m:[[10,1],[4,6]],d:1,i:'Compte les boucles : c’est l’écart entre les deux vitesses.'},
+  {nom:'le triangle pointu',m:[[10,1],[5,-2]],d:1,i:'Des pointes : le cercle 2 tourne dans l’autre sens. Leur nombre est l’écart entre les deux vitesses.'},
+  {nom:'l’étoile à 4 branches',m:[[9,1],[3,-3]],d:1,i:'Quatre pointes : 4 d’écart entre les deux vitesses, dans l’autre sens. Le cercle 2 est trois fois plus petit.'},
+  {nom:'l’étoile à 5 branches',m:[[10,2],[7,-3]],d:1,i:'Laisse la vitesse 2 au cercle 1. Cinq pointes : 5 d’écart entre les vitesses, dans l’autre sens. Le cercle 2 est assez grand.'},
+  {nom:'le trèfle',m:[[10,1],[5,4],[3,-2]],d:2,i:'Les cercles 1 et 2 sont déjà bons. De la vitesse 1 à la vitesse 4, il y a 3 de plus : essaie 3 de moins.'},
+  {nom:'la fleur à 4 pétales',m:[[10,1],[5,-3],[4,5]],d:2,i:'Les cercles 1 et 2 sont déjà bons. De la vitesse 1 à la vitesse −3, il y a 4 de moins : essaie 4 de plus.'},
+  {nom:'le nœud papillon',m:[[10,1],[6,-1],[5,3]],d:1,i:TROIS(2)},
+  {nom:'la fleur à 5 pétales',m:[[10,1],[4,6],[3,-4]],d:1,i:TROIS(5)}];
+const enCercles=m=>m.map(([r,v])=>({r,v}));
+const figure=(cs,n)=>Array.from({length:n},(_,i)=>{let x=0,y=0;for(const c of cs){const a=T*((c.v*i)%n)/n;x+=c.r*Math.cos(a);y+=c.r*Math.sin(a)}return[x,y]});
+const taille=f=>Math.sqrt(f.reduce((s,[x,y])=>s+x*x+y*y,0)/f.length);
+/* le plus grand écart (au carré) d'un point de A, multiplié par k, à la figure B */
+function ecartVers(A,B,k){let m=0;for(const[a,b]of A){let d=1e9;for(const[u,v]of B){const e=(a*k-u)**2+(b*k-v)**2;if(e<d)d=e}if(d>m)m=d}return m}
+/* Le rapport d'homothétie qui rapproche le plus le modèle du dessin (négatif : un demi-tour),
+   et l'écart qui reste, rapporté à la taille du dessin. */
+function comparer(modele,essai){
+  const un=(f,p)=>f.filter((_,i)=>i%p===0),m=figure(modele,1200),e=figure(essai,1200),
+    dist=(p,q,k)=>Math.max(ecartVers(un(m,p),un(e,q),k),ecartVers(un(e,p),un(m,q),1/k)*k*k),k0=taille(e)/taille(m);
+  let k=k0,min=Infinity;
+  for(const s of[1,-1])for(let j=-4;j<=4;j++){const c=s*k0*(1+j*.02),d=dist(12,3,c);if(d<min*.98){min=d;k=c}}
+  return{k,ecart:Math.sqrt(dist(5,1,k))/Math.max(...e.map(p=>Math.hypot(...p)))};
+}
+const PROCHE=.09;   /* un rayon faux d'un cran passe ; une vitesse fausse non, sauf si la figure est vraiment proche (fleur à 4 pétales) */
+let faits=[];try{faits=JSON.parse(localStorage.getItem('cercles-defis'))||[]}catch(e){}
+function dire(t,gagne){$('mot').textContent=t;$('mot').classList.toggle('gagne',!!gagne)}
+function titrer(){$('titre').textContent=`Défi ${defi+1}/${DEFIS.length}`+(faits.includes(defi)?' ✓':'');$('avant').disabled=!defi;$('apres').disabled=defi===DEFIS.length-1}
+function juger(){
+  const{k,ecart}=comparer(enCercles(DEFIS[defi].m),cercles);
+  if(ecart>PROCHE)return;
+  const a=Math.abs(k),r=nb(k.toFixed(1)).replace('.',',');
+  if(!faits.includes(defi)){faits.push(defi);try{localStorage.setItem('cercles-defis',JSON.stringify(faits))}catch(e){}}
+  titrer();
+  dire('Bravo ! '+(ecart>.02?'Ta figure est très proche du modèle, c’est accepté.':a>.95&&a<1.05&&k>0?'C’est exactement la même figure.':`C’est la même figure, à une homothétie près (rapport ${r}).`)
+    +(faits.length===DEFIS.length?' Tu as réussi tous les défis !':''),true);
+}
+function recommencer(cs){cercles.splice(0,cercles.length,...cs);choisi=cercles.length-1;trace=[];change()}
+function ouvrirDefi(i){defi=i;const d=DEFIS[i],f=figure(enCercles(d.m),1200),R=Math.max(...f.map(p=>Math.hypot(...p)));
+  $('modele').firstElementChild.setAttribute('d','M'+f.map(([x,y])=>(x/R).toFixed(3)+' '+(-y/R).toFixed(3)).join('L')+'Z');
+  titrer();recommencer(enCercles(d.m.slice(0,d.d)))}
+let libre=null;
+$('mode').onclick=()=>{const on=defi<0;$('defi').hidden=!on;$('mode').setAttribute('aria-pressed',on);
+  if(on){libre=cercles.map(c=>({...c}));const i=DEFIS.findIndex((_,j)=>!faits.includes(j));ouvrirDefi(Math.max(0,i))}
+  else{defi=-1;recommencer(libre)}};
+$('avant').onclick=()=>ouvrirDefi(defi-1);$('apres').onclick=()=>ouvrirDefi(defi+1);
+$('indice').onclick=()=>dire(DEFIS[defi].i);
 
 const FEUTRE=[['M1 63L6 51L13 58Z','#1e2a4a'],['M6 51L14 41L23 50L13 58Z','#fff'],['M14 41L46 9Q51 4 56 9Q61 14 56 19L23 50Z','#b23c20']].map(([d,k])=>[new Path2D(d),k]);
 const cv=$('scene'),g=cv.getContext('2d');
