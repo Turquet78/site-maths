@@ -178,6 +178,9 @@ if(!location.hash.replace(/^#\/?/,"")){
   .cercles h2{font:700 clamp(1.6rem,4vw,2.2rem)/1.2 var(--craie);margin-right:auto}
   .cercles canvas{display:block;width:100%;height:min(66vh,35rem,92vw);margin:.8rem 0}
   .cercles .haut,.cercles .bas{display:flex;gap:.6rem 1rem;align-items:center;flex-wrap:wrap}
+  .cercles .essai{display:inline-flex;align-items:center;min-height:44px;padding:.3rem 1rem;border-radius:12px;background:#b23c20;color:#fff;font:700 1.1rem var(--craie);text-decoration:none}
+  .cercles .essai:hover{background:#97311a}
+  .cercles .essai:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
   .cercles .bas{justify-content:center}
   .cercles label{display:flex;align-items:center;gap:.8rem;font:700 1.1rem var(--craie);width:min(100%,34rem)}
   .cercles input{flex:1;height:44px;accent-color:#b23c20;min-width:0}
@@ -429,7 +432,8 @@ const CERCLES = `<section class="cercles" id="ac-boite">
   <div class="haut"><h2 id="ac-tboite">La Réunion, dessinée par des cercles</h2><button data-f="ile">L’île</button><button data-f="tangue">Le tangue</button></div>
   <canvas id="ac-scene" role="img"></canvas>
   <div class="bas"><label for="ac-n"><span id="ac-nb"></span><input id="ac-n" type="range" min="0" max="100" value="100"></label>
-  <p id="ac-mot"></p></div>
+  <p id="ac-mot"></p>
+  <a class="essai" href="cercles.html">À toi de dessiner →</a></div>
 </section>`;
 
 let FICHES = [];
