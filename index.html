@@ -10,6 +10,16 @@
 <meta property="og:title" content="M. Turquet — Mathématiques au lycée">
 <meta property="og:description" content="Cours, fiches d'exercices, devoirs et exercices interactifs de mathématiques pour la Seconde, la Première et la Terminale.">
 <meta property="og:url" content="https://turquet78.github.io/site-maths/">
+<script>
+/* L'eau en premier (Turquet, décembre 2026) : sur l'accueil, le bleu du lagon est là dès le
+   premier affichage, jamais le papier quadrillé d'abord ; et recif.js part avant les photos.
+   router() prend la suite ; si le fichier manque, l'accueil garde ce bleu. */
+if(!location.hash.replace(/^#\/?/,"")){
+  document.documentElement.classList.add("recif");
+  const l=document.createElement("link"); l.rel="preload"; l.as="script"; l.href="decor/recif.js"; l.fetchPriority="high";
+  document.head.append(l);
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -1237,14 +1247,17 @@ nomPause();peindre();requestAnimationFrame(boucle);
 if(!calme.matches)tourne=true;
 }
 
-/* Le récif de l'accueil : son fichier ne se charge que là, et un raté laisse le papier quadrillé. */
+/* Le récif de l'accueil : son fichier ne se charge que là. L'eau est là tout de suite, la
+   scène quand elle est prête ; un raté laisse le bleu, jamais le papier quadrillé. */
 let surAccueil=false;
 function fondAccueil(oui){
   surAccueil=oui;
-  if(window.RECIF){ RECIF[oui?"ouvrir":"fermer"](); return; }
-  if(!oui || document.getElementById("recif-js")) return;
+  const c=document.documentElement.classList;
+  if(window.RECIF) RECIF[oui?"ouvrir":"fermer"]();
+  if(!oui) c.remove("recif"); else if(!c.contains("lagon")) c.add("recif");
+  if(window.RECIF || !oui || document.getElementById("recif-js")) return;
   const s=document.createElement("script"); s.id="recif-js"; s.src="decor/recif.js";
-  s.onload=()=>{ if(surAccueil) RECIF.ouvrir(); };
+  s.onload=()=>{ if(surAccueil) fondAccueil(true); };
   document.head.append(s);
 }
 
