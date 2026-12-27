@@ -189,7 +189,8 @@
     .classe h2{margin-bottom:.7rem}
   }
   a.classe.eau-ok{transition:none}
-  a.classe.eau-ok:hover{transform:none;background:var(--fond)}
+  a.classe.eau-ok:hover{transform:none}
+  a.classe.eau-ok:not(.dessous):hover{background:var(--fond)}   /* sous la toile, jamais : un cadre blanc l'entourait (au doigt, le survol reste après le toucher) */
   .eau{position:absolute;pointer-events:none}
   .eau canvas{display:block;width:100%;height:100%}
   .dessous.dessous.dessous{z-index:0;background:none;border-color:transparent}
