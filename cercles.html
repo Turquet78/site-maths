@@ -157,11 +157,13 @@ $('pause').onclick=()=>{enPause=!enPause;ecrirePause()};
 const consigne=()=>`Dessine ${DEFIS[defi].nom} avec ${DEFIS[defi].m.length} cercles. La taille ne compte pas.`;
 const TROIS=n=>`Le motif se répète ${n} fois : une vitesse vaut ${n} de plus que celle du cercle 1, l’autre ${n} de moins.`;
 /* nom, modèle [rayon, vitesse], d : cercles déjà posés au départ, i : indice,
-   p : tolérance plus fine (le carré : un simple cercle en est déjà proche) */
+   p : tolérance plus fine (le carré est proche d'un
+   simple cercle, le triangle proche du triangle pointu) */
 const DEFIS=[
   {nom:'l’ovale',m:[[10,1],[5,-1]],d:1,i:'Le cercle 2 tourne aussi vite que le cercle 1, mais dans l’autre sens.'},
   {nom:'le cœur couché',m:[[10,1],[5,2]],d:1,i:'Un seul creux : il n’y a qu’un tour d’écart entre les deux vitesses.'},
   {nom:'la couronne à 5 boucles',m:[[10,1],[4,6]],d:1,i:'Compte les boucles : c’est l’écart entre les deux vitesses.'},
+  {nom:'le triangle',m:[[12,1],[4,-2]],d:1,p:.07,i:'Trois coins : 3 d’écart entre les deux vitesses, dans l’autre sens. Le cercle 2 est 3 fois plus petit que le cercle 1.'},
   {nom:'le triangle pointu',m:[[10,1],[5,-2]],d:1,i:'Des pointes : le cercle 2 tourne dans l’autre sens. Leur nombre est l’écart entre les deux vitesses.'},
   {nom:'le carré arrondi',m:[[18,1],[2,-3]],d:1,p:.04,i:'Quatre coins : 4 d’écart entre les deux vitesses, dans l’autre sens. Le cercle 2 est tout petit : 9 fois plus petit que le cercle 1.'},
   {nom:'l’étoile à 4 branches',m:[[9,1],[3,-3]],d:1,i:'Quatre pointes : 4 d’écart entre les deux vitesses, dans l’autre sens. Le cercle 2 est trois fois plus petit.'},
