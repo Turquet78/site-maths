@@ -123,12 +123,17 @@
   .bulles i{position:absolute;bottom:12%;aspect-ratio:1;border-radius:50%;border:1.6px solid rgba(255,255,255,.9);animation:bulle linear infinite}@keyframes bulle{from{transform:none;opacity:0}10%{opacity:.9}to{transform:translate(8px,-90vh);opacity:0}}
   @media (prefers-reduced-motion:reduce){.rayon,.algue,.tortue,.nageoire,.bulles i{animation:none}.mer{transition:none}}
   /* L'énigme du jour (decor/enigmes.js) */
-  .enigme{margin-top:1.6rem;background:rgba(255,255,255,.95);border-radius:18px;padding:1.4rem 1.5rem 1.5rem;font-size:1.25rem;line-height:1.45}
+  .enigme{margin-top:1.6rem;background:rgba(255,255,255,.95);border-radius:18px;font-size:1.25rem;line-height:1.45}
   .enigme[hidden],.enigme [hidden]{display:none}
-  .en-tete{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.1rem 1rem}
-  .en-tete h2{font:700 clamp(1.6rem,4vw,2.2rem)/1.2 var(--craie)}
-  .en-tete p{color:var(--encre-douce);font-size:1.05rem}
-  .en-genre{font:700 1.2rem var(--craie);color:#b23c20;margin:.2rem 0 .7rem}
+  .vue-accueil .enigme .en-tete{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem 1rem;position:relative;width:100%;text-align:left;background:none;border:0;border-radius:18px;padding:1rem 3.6rem 1rem 1.5rem}
+  .vue-accueil .enigme .en-tete:hover{background:#eff2f9}
+  .en-nom{font:700 clamp(1.5rem,4vw,2.1rem)/1.2 var(--craie)}
+  .en-genre{font:700 1.2rem var(--craie);color:#b23c20}
+  .en-date{color:var(--encre-douce);font-size:1.05rem;margin-left:auto}
+  .en-fleche{position:absolute;right:1.3rem;top:50%;width:26px;height:26px;margin-top:-13px;transition:transform .2s}
+  [aria-expanded=true]>.en-fleche{transform:rotate(180deg)}
+  #en-dedans{padding:.4rem 1.5rem 1.2rem}
+  @media(max-width:640px){.en-date{margin-left:0}.en-nom{width:100%}}
   .en-corps{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:center}
   .en-q{flex:1 1 20rem;max-width:46rem}
   .en-grand{display:block;font-size:1.5rem;line-height:1.6;margin:.3rem 0}

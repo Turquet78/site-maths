@@ -186,15 +186,15 @@ const garder=j=>{const m=lire();if(m.jour===j)return m.serie;const serie=m.jour=
 function ouvrir(hote){
   const j=jourReunion(),e=enigmeDu(j),h=enigmeDu(j-1),rh=reponse(h);
   const date=new Date(j*864e5).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
-  hote.innerHTML=`<div class="en-tete"><h2>L’énigme du jour</h2><p>${date}</p></div>
-  <p class="en-genre">${e.genre}</p>
+  hote.innerHTML=`<h2 class="en-titre"><button type="button" class="en-tete" aria-expanded="false" aria-controls="en-dedans"><span class="en-nom">L’énigme du jour</span><span class="en-genre">${e.genre}</span><span class="en-date">${date}</span><svg class="en-fleche" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6l6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+  <div id="en-dedans" hidden>
   <div class="en-corps"><div class="en-q">${e.q}</div>${e.fig||''}</div>
   <form class="en-rep" autocomplete="off">${e.choix?`<div class="en-choix">${e.choix.map((c,k)=>`<button type="button" data-k="${k}">${c}</button>`).join('')}</div>`
     :`${e.nombres?`<div class="en-touches">${[...e.nombres,'+','−','×','÷','(',')','⌫'].map(t=>`<button type="button" data-t="${t}"${t==='⌫'?' aria-label="Effacer"':''}${typeof t==='number'?' class="en-n"':''}>${t}</button>`).join('')}</div>`:''}
     <div class="en-ligne"><input type="text" aria-label="${e.nombres?'Ton calcul':'Ta réponse'}" placeholder="${e.nombres?'Ton calcul':'Ta réponse'}" inputmode="${e.nombres?'none':'decimal'}" maxlength="40"><button class="en-ok">Vérifier</button></div>`}</form>
   <p class="en-msg" role="status" aria-live="polite"></p>
   <div class="en-bas"><button type="button" class="en-ind" aria-expanded="false">Indice</button><p class="en-indice" hidden>${e.i}</p></div>
-  <details class="en-hier"><summary>La solution d’hier</summary><div>${h.q}${h.fig||''}</div><p><b>${rh?'Réponse : '+rh+'.':''}</b> ${h.s}</p></details>`;
+  <details class="en-hier"><summary>La solution d’hier</summary><div>${h.q}${h.fig||''}</div><p><b>${rh?'Réponse : '+rh+'.':''}</b> ${h.s}</p></details></div>`;
   const $=s=>hote.querySelector(s),champ=$('input'),msg=$('.en-msg');
   const gagne=(serie)=>{
     msg.className='en-msg juste';
@@ -208,6 +208,8 @@ function ouvrir(hote){
     if(!m){ gagne(garder(j)); return; }
     msg.className='en-msg faux'; msg.textContent=m; if(b){b.classList.add('faux');b.disabled=true;}
   };
+  /* fermée à l'arrivée ; un clic sur son titre l'ouvre, un autre la referme (la réponse commencée reste) */
+  $('.en-tete').onclick=()=>{const d=$('#en-dedans');d.hidden=!d.hidden;$('.en-tete').setAttribute('aria-expanded',!d.hidden);};
   $('form').addEventListener('submit',ev=>{ev.preventDefault(); if(!champ)return; if(!champ.value.trim()){msg.className='en-msg';msg.textContent='Écris d’abord ta réponse.';champ.focus();return;} essai(champ.value);});
   hote.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>essai(b.dataset.k,b));
   hote.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
