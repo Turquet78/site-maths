@@ -1,8 +1,11 @@
 /* =====================================================================
-   Les trois classes de l'accueil sont SOUS L'EAU ; celle qu'on survole en ressort
+   Les trois classes de l'accueil, la figure du sinus et l'énigme du jour sont SOUS
+   L'EAU ; ce qu'on survole en ressort
    (Turquet, décembre 2026). Chargé par router() (index.html) sur l'accueil SEUL.
-   - la carte entière (cadre, photo, nom, symbole) est recopiée sur une toile, qu'un
-     nuanceur WebGL fait onduler ; dessous, le vrai lien reste en place et se clique ;
+   - le bloc entier (cadre, photo, textes, dessins) est recopié sur une toile, qu'un
+     nuanceur WebGL fait onduler ; dessous, les vrais éléments restent en place et se
+     cliquent. La figure du sinus tourne : elle se recopie à chaque image ;
+   - l'énigme OUVERTE reste hors de l'eau, même quand la souris s'en va ;
    - au survol, l'eau s'ouvre du centre vers les bords ; quand la souris s'en va, elle
      rentre par les bords, se referme au centre et une onde en repart ;
    - sans WebGL, les cartes ordinaires ; « moins d'animations » : l'eau est immobile.
@@ -57,26 +60,69 @@ void main(){
  float A=c.a;col=col*(1.-s)+vec3(.9,1.,1.)*l*(1.-.4*A);A=min(1.,A+(l+s)*(1.-A));
  gl_FragColor=vec4(min(col,vec3(A)),A);}`;
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,M=64;
-function equiper(a){
+/* Recopie un élément de la page, et tout ce qu'il contient, sur la toile g (déjà à l'échelle d) ;
+   R est le coin haut gauche de la toile dans la fenêtre. Ne sait faire que ce que l'accueil montre. */
+function recopier(g,racine,R,d){
+  const visible=c=>c&&c!=='transparent'&&c!=='none'&&!/,\s*0\)$/.test(c);
+  const encre=(c,s)=>c==='currentcolor'?s.color:c;
+  const police=s=>`${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+  const mots=(n,s)=>{const k=document.createRange();g.fillStyle=s.color;g.font=police(s);g.textAlign='left';const m=g.measureText('x'),h=m.fontBoundingBoxAscent+m.fontBoundingBoxDescent;
+    for(const w of n.data.matchAll(/\S+/g)){k.setStart(n,w.index);k.setEnd(n,w.index+w[0].length);const q=k.getBoundingClientRect();if(q.width)g.fillText(w[0],q.left-R.left,q.top-R.top+(q.height-h)/2+m.fontBoundingBoxAscent)}};
+  function trait(e,s,o){
+    const m=e.getScreenCTM();if(!m)return;const N=k=>e[k].baseVal.value,t=e.tagName;let p=null;
+    if(t==='path')p=new Path2D(e.getAttribute('d')||'');
+    else if(t==='circle'){p=new Path2D();p.arc(N('cx'),N('cy'),N('r'),0,7)}
+    else if(t==='ellipse'){p=new Path2D();p.ellipse(N('cx'),N('cy'),N('rx'),N('ry'),0,0,7)}
+    else if(t==='line'){p=new Path2D();p.moveTo(N('x1'),N('y1'));p.lineTo(N('x2'),N('y2'))}
+    else if(t==='rect'){p=new Path2D();p.rect(N('x'),N('y'),N('width'),N('height'))}
+    else if(t!=='text')return;
+    g.save();g.setTransform(d*m.a,d*m.b,d*m.c,d*m.d,d*(m.e-R.left),d*(m.f-R.top));
+    const F=visible(s.fill),S=visible(s.stroke)&&parseFloat(s.strokeWidth)>0;
+    g.fillStyle=encre(s.fill,s);g.strokeStyle=encre(s.stroke,s);g.lineWidth=parseFloat(s.strokeWidth);g.lineCap=s.strokeLinecap;g.lineJoin=s.strokeLinejoin;
+    if(s.strokeDasharray!=='none'){g.setLineDash(s.strokeDasharray.split(/[ ,]+/).map(parseFloat));g.lineDashOffset=parseFloat(s.strokeDashoffset)||0}
+    let remplir,tracer;
+    if(p){remplir=()=>g.fill(p);tracer=()=>g.stroke(p)}
+    else{g.font=police(s);g.textAlign={middle:'center',end:'right'}[s.textAnchor]||'left';const x=+e.getAttribute('x')||0,y=+e.getAttribute('y')||0;remplir=()=>g.fillText(e.textContent,x,y);tracer=()=>g.strokeText(e.textContent,x,y)}
+    const f=()=>{if(F){g.globalAlpha=o*s.fillOpacity;remplir()}},c=()=>{if(S){g.globalAlpha=o*s.strokeOpacity;tracer()}};
+    if(/^stroke/.test(s.paintOrder)){c();f()}else{f();c()}
+    g.restore();
+  }
+  function cadre(e,s,q){
+    const x=q.left-R.left,y=q.top-R.top,b=parseFloat(s.borderTopWidth)||0,r=Math.min(parseFloat(s.borderTopLeftRadius)||0,q.height/2);
+    if(visible(s.backgroundColor)){g.fillStyle=s.backgroundColor;g.beginPath();g.roundRect(x+b/2,y+b/2,q.width-b,q.height-b,Math.max(0,r-b/2));g.fill()}
+    if(b&&visible(s.borderTopColor)&&parseFloat(s.borderLeftWidth)){g.strokeStyle=s.borderTopColor;g.lineWidth=b;g.beginPath();g.roundRect(x+b/2,y+b/2,q.width-b,q.height-b,Math.max(0,r-b/2));g.stroke()}
+    else for(const[k,Y]of[['Top',y],['Bottom',y+q.height]]){const l=parseFloat(s[`border${k}Width`]);if(l){g.fillStyle=s[`border${k}Color`];g.fillRect(x,k==='Top'?Y:Y-l,q.width,l)}}
+  }
+  function pas(e,o,s=getComputedStyle(e)){
+    if(s.display==='none')return;if(e!==racine)o*=s.opacity;   /* l'opacité du bloc entier s'applique déjà à la toile */
+    if(o<=.003)return;
+    const vu=s.visibility==='visible';g.globalAlpha=o;
+    if(e instanceof SVGElement){if(vu)trait(e,s,o);if(e.tagName!=='text')for(const f of e.children)pas(f,o);return}
+    const q=e.getBoundingClientRect();
+    if(vu)cadre(e,s,q);
+    if(e.tagName==='IMG'){g.save();g.beginPath();g.roundRect(q.left-R.left,q.top-R.top,q.width,q.height,parseFloat(s.borderTopLeftRadius)||0);g.clip();g.drawImage(e,q.left-R.left,q.top-R.top,q.width,q.height);g.restore();return}
+    if(e.tagName==='INPUT'){g.fillStyle=s.color;g.font=police(s);g.textBaseline='middle';g.fillText(e.value,q.left-R.left+parseFloat(s.paddingLeft)+2,q.top-R.top+q.height/2);g.textBaseline='alphabetic';return}
+    for(const f of e.childNodes)if(f.nodeType===3){if(vu&&f.data.trim()){g.globalAlpha=o;mots(f,s)}}else if(f.nodeType===1&&!f.classList.contains('eau'))pas(f,o);
+  }
+  return pas(racine,1);
+}
+/* vif : 0, le bloc ne change pas (les classes) ; 1, il change quand on s'en sert (l'énigme) ;
+   2, il bouge tout le temps (le sinus) */
+function equiper(a,vif){
   if(a.dataset.eau)return;a.dataset.eau=1;
-  const img=a.querySelector('img'),h2=a.querySelector('h2'),boite=document.createElement('span');boite.className='eau';boite.setAttribute('aria-hidden','true');a.appendChild(boite);
-  let gl=null,U={},c=null,taille='',vise=1,v=1,z=1,ouv=0,fil=1,vit=.85,ferme=-1e9,id=0,av=0,choc=-1e9,vu=true,lent=0,allege=0,P=[-999,-999];
-  /* la carte telle qu'elle est à l'écran, recopiée sur une toile */
+  const boite=document.createElement('span'),fin=new AbortController(),ecoute={signal:fin.signal};boite.className='eau';boite.setAttribute('aria-hidden','true');
+  boite.style.inset=-(M+(parseFloat(getComputedStyle(a).borderTopWidth)||0))+'px';a.appendChild(boite);
+  const photo=a.querySelector('img');
+  let gl=null,U={},c=null,k=null,taille='',vise=1,v=1,z=1,ouv=0,fil=1,vit=.85,ferme=-1e9,id=0,av=0,choc=-1e9,vu=true,lent=0,allege=0,P=[-999,-999];
+  /* le bloc tel qu'il est à l'écran ; .dessous, qui le cache, est ôté le temps de lire son cadre */
   function copie(d){
-    const W=boite.clientWidth,H=boite.clientHeight,k=document.createElement('canvas');k.width=Math.round(W*d);k.height=Math.round(H*d);
-    const g=k.getContext('2d'),s=getComputedStyle(a),w=n=>s.getPropertyValue(n).trim(),R=(a.style.setProperty('transform','none','important'),boite.getBoundingClientRect());g.scale(d,d);
-    const rr=(x,y,l,h,r)=>{g.beginPath();g.roundRect(x,y,l,h,r)};
-    g.fillStyle=w('--bord');rr(M,M,W-2*M,H-2*M,18);g.fill();g.fillStyle=w('--fond');rr(M+3,M+3,W-2*M-6,H-2*M-6,15);g.fill();
-    const ou=e=>{const q=e.getBoundingClientRect();return[q.left-R.left,q.top-R.top,q.width,q.height]};
-    const i=ou(img);g.save();rr(...i,10);g.clip();g.drawImage(img,...i);g.restore();
-    const sh=getComputedStyle(h2);g.fillStyle=g.strokeStyle=w('--c');g.font=`700 ${sh.fontSize} Kalam`;
-    const rg=document.createRange();rg.selectNodeContents(h2.firstChild);const z=rg.getBoundingClientRect(),mt=g.measureText('x');
-    const asc=mt.fontBoundingBoxAscent,desc=mt.fontBoundingBoxDescent;
-    g.fillText(h2.firstChild.data,z.left-R.left,z.top-R.top+(z.height-asc-desc)/2+asc);
-    const y=h2.querySelector('svg');if(y){const q=ou(y),vb=y.viewBox.baseVal;g.save();g.translate(q[0],q[1]);g.scale(q[2]/vb.width,q[3]/vb.height);g.lineCap=g.lineJoin='round';
-      y.querySelectorAll('path').forEach(e=>{g.lineWidth=+e.getAttribute('stroke-width');g.stroke(new Path2D(e.getAttribute('d')))});
-      y.querySelectorAll('text').forEach(e=>{g.font=`400 ${e.getAttribute('font-size')}px Kalam`;g.textAlign=e.getAttribute('text-anchor')==='end'?'right':'left';g.fillText(e.textContent,+e.getAttribute('x'),+e.getAttribute('y'))});g.restore()}
-    a.style.removeProperty('transform');return k;
+    const W=c.width,H=c.height;k=k||document.createElement('canvas');if(k.width!==W||k.height!==H){k.width=W;k.height=H}
+    const g=k.getContext('2d'),cache=a.classList.contains('dessous');
+    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.scale(d,d);
+    if(cache)a.classList.remove('dessous');
+    recopier(g,a,boite.getBoundingClientRect(),d);
+    if(cache)a.classList.add('dessous');
+    return k;
   }
   function ouvrir(){
     c=document.createElement('canvas');const g=gl=c.getContext('webgl',{premultipliedAlpha:true,antialias:false});
@@ -91,7 +137,7 @@ function equiper(a){
     for(const[k,w]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,w);
     c.addEventListener('webglcontextlost',finir);boite.appendChild(c);a.classList.add('eau-ok');return true;
   }
-  function finir(){cancelAnimationFrame(id);id=0;oeil.disconnect();gl=null;a.classList.remove('eau-ok','dessous');boite.remove()}
+  function finir(){fin.abort();cancelAnimationFrame(id);id=0;oeil.disconnect();gl=null;a.classList.remove('eau-ok','dessous');boite.remove()}
   function trace(t){
     id=0;if(!a.isConnected){const g=gl;finir();g.getExtension('WEBGL_lose_context')?.loseContext();return}   /* l'accueil a été quitté */
     if(!vu)return;                                       /* hors de l'écran : rien ne se calcule */
@@ -113,9 +159,11 @@ function equiper(a){
       const presque=1-Math.pow(1-26/(mi+106),1/1.35);if(vise&&avant>presque&&ouv<=presque)ferme=t;
       if(!vise&&ouv>=1)v=ouv=0;                            /* plus d'eau */
     }
-    const g=gl,W=boite.clientWidth,H=boite.clientHeight,d=allege?1:Math.min(2,devicePixelRatio||1),age=calme||!vise?9:(t-choc)/1000;
-    if(taille!==W+'/'+H+'/'+d){taille=W+'/'+H+'/'+d;c.width=Math.round(W*d);c.height=Math.round(H*d);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,copie(d))}
-    const fini=!vise&&v<=0;
+    const g=gl,W=boite.clientWidth,H=boite.clientHeight,d=allege?1:Math.min(vif?1.5:2,devicePixelRatio||1),age=calme||!vise?9:(t-choc)/1000;
+    const fini=!vise&&v<=0,neuf=taille!==W+'/'+H+'/'+d;
+    if(neuf){taille=W+'/'+H+'/'+d;c.width=Math.round(W*d);c.height=Math.round(H*d)}
+    if(!fini&&(neuf||vif>1||(vif&&!repos)))g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,copie(d));
+    else if(neuf)taille='';
     a.classList.toggle('dessous',!fini);
     g.viewport(0,0,c.width,c.height);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);
     if(fini)return;
@@ -127,17 +175,29 @@ function equiper(a){
   const plonge=o=>{o=o?1:0;if(vise===o)return;vise=o;choc=performance.now();lance()};
   const oeil=new IntersectionObserver(l=>{vu=l[l.length-1].isIntersecting;if(vu)lance()});
   /* dès que la photo et l'écriture sont là, la carte est sous l'eau */
-  Promise.all([img.complete?0:new Promise(r=>{img.onload=img.onerror=r}),Promise.race([Promise.all([document.fonts.load('700 28px Kalam','Seconde'),document.fonts.load('400 28px Kalam','f′(x)')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{})])
-    .then(()=>{if(!a.isConnected)return;if(!ouvrir()){gl=null;boite.remove();return}
-      addEventListener('resize',function suite(){if(!gl){removeEventListener('resize',suite);return}lance()});oeil.observe(a);lance()});
-  a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')plonge(0)});
-  a.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){P=[-999,-999];plonge(1)}});
-  a.addEventListener('pointermove',e=>{const r=boite.getBoundingClientRect();P=[e.clientX-r.left,e.clientY-r.top]});
-  a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))plonge(0)});
-  a.addEventListener('blur',()=>plonge(1));
-  /* au doigt, la carte ressort pendant que la page s'ouvre ; au retour en arrière, elle est sous l'eau */
-  a.addEventListener('click',()=>plonge(0));
-  addEventListener('pageshow',function retour(e){if(!a.isConnected){removeEventListener('pageshow',retour);return}if(e.persisted&&!a.matches(':hover'))plonge(1)});
+  Promise.all([!photo||photo.complete?0:new Promise(r=>{photo.onload=photo.onerror=r}),Promise.race([Promise.all(['700 28px Kalam','400 28px Kalam','400 18px "Patrick Hand"'].map(p=>document.fonts.load(p,'Seconde f′(x) θ'))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{})])
+    .then(()=>{if(!a.isConnected)return;if(!ouvrir()){gl=null;fin.abort();boite.remove();return}
+      addEventListener('resize',lance,ecoute);oeil.observe(a);lance()});
+  /* hors de l'eau : sous la souris, touché du doigt, atteint au clavier, ou ouvert (l'énigme) */
+  let souris=false,doigt=false,clavier=false;
+  const juger=()=>plonge(!(souris||doigt||clavier||a.querySelector('.en-tete[aria-expanded=true]')));
+  const sur=(n,f,o=a)=>o.addEventListener(n,f,ecoute);
+  sur('pointerenter',e=>{if(e.pointerType==='mouse'){souris=true;juger()}});
+  sur('pointerleave',e=>{if(e.pointerType==='mouse'){P=[-999,-999];souris=false;juger()}});
+  sur('pointermove',e=>{const r=boite.getBoundingClientRect();P=[e.clientX-r.left,e.clientY-r.top]});
+  sur('focusin',e=>{clavier=e.target.matches(':focus-visible');juger()});
+  sur('focusout',()=>{clavier=false;juger()});
+  /* au doigt : la classe ressort pendant que sa page s'ouvre ; la figure et l'énigme, jusqu'à ce qu'on touche ailleurs */
+  let tactile=false;
+  sur('pointerdown',e=>{tactile=e.pointerType!=='mouse';if(tactile&&vif>1){doigt=true;juger()}});
+  sur('click',()=>{if(tactile||!vif)doigt=true;juger()});
+  sur('pointerdown',e=>{if(!a.isConnected)return finir();if(doigt&&!a.contains(e.target)){doigt=false;juger()}},document);
+  /* au retour en arrière, la classe est de nouveau sous l'eau */
+  sur('pageshow',e=>{if(e.persisted){doigt=false;souris=a.matches(':hover');juger()}},window);
 }
-window.CLASSES_EAU={ouvrir(racine){racine.querySelectorAll('a.classe').forEach(equiper)}};
+window.CLASSES_EAU={ouvrir(racine){
+  racine.querySelectorAll('a.classe').forEach(a=>equiper(a,0));
+  const f=racine.querySelector('.figures'),e=racine.querySelector('.enigme:not([hidden])');   /* l'énigme arrive par son propre fichier */
+  if(f)equiper(f,2);if(e)equiper(e,1);
+}};
 })();
