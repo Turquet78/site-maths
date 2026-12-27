@@ -122,6 +122,43 @@
   .nageoire{transform-origin:28px 10px;animation:nageoire 1.8s ease-in-out infinite alternate}@keyframes nageoire{from{transform:rotate(-16deg)}to{transform:rotate(26deg)}}
   .bulles i{position:absolute;bottom:12%;aspect-ratio:1;border-radius:50%;border:1.6px solid rgba(255,255,255,.9);animation:bulle linear infinite}@keyframes bulle{from{transform:none;opacity:0}10%{opacity:.9}to{transform:translate(8px,-90vh);opacity:0}}
   @media (prefers-reduced-motion:reduce){.rayon,.algue,.tortue,.nageoire,.bulles i{animation:none}.mer{transition:none}}
+  /* L'énigme du jour (decor/enigmes.js) */
+  .enigme{margin-top:1.6rem;background:rgba(255,255,255,.95);border-radius:18px;font-size:1.25rem;line-height:1.45}
+  .enigme[hidden],.enigme [hidden]{display:none}
+  .vue-accueil .enigme .en-tete{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem 1rem;position:relative;width:100%;text-align:left;background:none;border:0;border-radius:18px;padding:1rem 3.6rem 1rem 1.5rem}
+  .vue-accueil .enigme .en-tete:hover{background:#eff2f9}
+  .en-nom{font:700 clamp(1.5rem,4vw,2.1rem)/1.2 var(--craie)}
+  .en-genre{font:700 1.2rem var(--craie);color:#b23c20}
+  .en-date{color:var(--encre-douce);font-size:1.05rem;margin-left:auto}
+  .en-fleche{position:absolute;right:1.3rem;top:50%;width:26px;height:26px;margin-top:-13px;transition:transform .2s}
+  [aria-expanded=true]>.en-fleche{transform:rotate(180deg)}
+  #en-dedans{padding:.4rem 1.5rem 1.2rem}
+  @media(max-width:640px){.en-date{margin-left:0}.en-nom{width:100%}}
+  .en-corps{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:center}
+  .en-q{flex:1 1 20rem;max-width:46rem}
+  .en-grand{display:block;font-size:1.5rem;line-height:1.6;margin:.3rem 0}
+  .en-nw{white-space:nowrap}
+  .en-fig{display:block;height:auto;max-width:100%}
+  .en-rep{margin-top:1rem}
+  .en-choix,.en-touches{display:flex;flex-wrap:wrap;gap:.6rem}
+  .en-touches{margin-bottom:.7rem;gap:.45rem}
+  .vue-accueil .enigme button{font-size:1.15rem}
+  .vue-accueil .en-touches button{min-width:46px;padding:.3rem .6rem}
+  .vue-accueil .en-touches .en-n{background:#eff2f9;font-weight:700}
+  .en-ligne{display:flex;gap:.6rem}
+  .en-ligne input{font:1.3rem var(--sans);color:var(--encre);background:#fff;border:2px solid #a9bae0;border-radius:12px;min-height:46px;padding:.2rem .8rem;width:9rem;flex:0 1 16rem;min-width:0}
+  .vue-accueil .enigme .en-ok{background:#d3ddf3;border-color:#3a5189;font-weight:700}
+  .vue-accueil .enigme button:disabled{cursor:default;opacity:.6}
+  .vue-accueil .en-choix button.juste{opacity:1;background:#dfe8fb;border-color:#1d4ed8;color:#1d4ed8;font-weight:700}
+  .vue-accueil .en-choix button.faux{border-color:#c0282c;color:#c0282c}
+  .en-msg{margin-top:.7rem}
+  .en-msg:empty{display:none}
+  .en-msg.juste{color:#1d4ed8} .en-msg.faux{color:#c0282c}
+  .en-bas{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin-top:.9rem}
+  .en-indice{flex:1 1 16rem}
+  .en-hier{margin-top:1rem;padding-top:.6rem;border-top:1px solid var(--trait);font-size:1.1rem}
+  .en-hier summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--encre-douce);text-decoration:underline;text-underline-offset:3px}
+  .en-hier>div{margin-bottom:.5rem;max-width:46rem}
   /* La Réunion et le tangue, dessinés par des cercles */
   .cercles{margin-top:2.6rem;border-top:1px solid var(--trait);padding-top:1.6rem}
   .cercles h2{font:700 clamp(1.6rem,4vw,2.2rem)/1.2 var(--craie);margin-right:auto}
@@ -551,6 +588,7 @@ function vueAccueil(){
     <div class="levels">${cartes}</div>
     ${FEUTRE_SVG}
     </div>
+    <section class="enigme" id="enigme" hidden></section>
     ${CERCLES}
     <section class="valeurs">
       <p class="eyebrow">Ma façon d'enseigner</p>
@@ -1253,6 +1291,16 @@ function fondAccueil(oui){
   document.head.append(s);
 }
 
+/* L'énigme du jour : son fichier ne se charge que sur l'accueil, après les classes ;
+   un raté laisse la carte cachée. */
+function enigmeAccueil(){
+  const poser=()=>{ const h=document.getElementById("enigme"); if(h && window.ENIGMES) try{ ENIGMES.ouvrir(h); }catch(e){ console.error(e); } };
+  if(window.ENIGMES){ poser(); return; }
+  if(document.getElementById("enigmes-js")) return;
+  const s=document.createElement("script"); s.id="enigmes-js"; s.src="decor/enigmes.js"; s.onload=poser;
+  document.head.append(s);
+}
+
 /* ---------- Routeur ---------- */
 function router(){
   const app = document.getElementById("app");
@@ -1267,6 +1315,7 @@ function router(){
   if(!n){ app.innerHTML = vueAccueil(); window.scrollTo(0,0);
     /* une figure en panne n'empêche jamais de choisir sa classe */
     try{ animerAccueil(app.querySelector(".vue-accueil")); }catch(e){ console.error(e); }
+    enigmeAccueil();
     return; }
   if(sub==="fiches"){
     app.innerHTML = vueFiches(n);
