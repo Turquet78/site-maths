@@ -535,6 +535,10 @@ const SYMBOLES = {
   integrale:`<svg class="sym" viewBox="0 0 24 34" aria-hidden="true"><path d="M21 5c-1-4-7-4-8 2l-3 20c-1 6-6 6-8 2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`
 };
 
+/* Le θ de la figure, centré en (0 ; 0). Dessiné : Kalam n'a pas de lettre grecque, et
+   chaque appareil y mettait le sien (Turquet, décembre 2026 : droit, rond, barré net). */
+const THETA = 'M0-7.6C3.6-7.6 5.3-4.6 5.3 0S3.6 7.6 0 7.6S-5.3 4.6-5.3 0S-3.6-7.6 0-7.6Z'
+  +'M-3-1.3H3C2.8-3.9 1.8-5.3 0-5.3S-2.8-3.9-3-1.3Z'+'M3 1.3H-3C-2.8 3.9-1.8 5.3 0 5.3S2.8 3.9 3 1.3Z';
 /* La figure de l'accueil : le cercle trigonométrique, dont le point s'attrape,
    et la courbe du sinus qu'il trace. Animée par animerAccueil(), plus bas. */
 const FIGURE = `<svg id="ac-svg" viewBox="0 0 500 222">
@@ -559,8 +563,8 @@ const FIGURE = `<svg id="ac-svg" viewBox="0 0 500 222">
       </g>
       <g class="vif" id="ac-grad" font-size="14" fill="#1e2a4a" text-anchor="middle"></g>
       <g class="vif" font-size="17" text-anchor="middle">
-        <text id="ac-tth" fill="#1e3ca0">θ</text>
-        <text x="236" y="20" fill="#125c48" text-anchor="start">sin θ</text>
+        <path id="ac-tth" fill="#1e3ca0" d="${THETA}"/>
+        <text x="236" y="20" fill="#125c48" text-anchor="start">sin</text><path transform="translate(267 13)" fill="#125c48" d="${THETA}"/>
         <circle id="ac-pt2" r="5.5" fill="#125c48"/>
       </g>
       <g id="ac-invite" font-size="16" fill="#b23c20"><text x="222" y="219" id="ac-tinv">Attrape le point !</text>
@@ -1119,7 +1123,7 @@ function peindre(){
   D('rayon',`M${CX} ${CY}L${F(x,y)}`);D('lcos',`M${CX} ${CY}H${x.toFixed(1)}`);D('lsin',`M${F(x,y)}V${CY}`);
   D('hsin',`M${F(gx,CY)}V${y.toFixed(1)}`);D('lien',`M${F(x,y)}H${gx.toFixed(1)}`);D('courbe',courbe(th));
   D('arc',`M${CX+24} ${CY}A24 24 0 ${th>Math.PI?1:0} 0 ${F(CX+24*c,CY-24*s)}`);
-  $('tth').setAttribute('x',CX+38*Math.cos(th/2));$('tth').setAttribute('y',CY+6-38*Math.sin(th/2));
+  $('tth').setAttribute('transform',`translate(${F(CX+38*Math.cos(th/2),CY-38*Math.sin(th/2))})`);
   $('pt2').setAttribute('cx',gx);$('pt2').setAttribute('cy',y);
   $('prise').setAttribute('transform',`translate(${F(x,y)})`);
   $('prise').setAttribute('aria-valuenow',rd);
