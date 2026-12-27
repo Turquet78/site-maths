@@ -75,9 +75,7 @@
   /* La figure : à droite du titre ; sous les cartes quand l'écran est étroit */
   .accueil{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.5rem;align-items:center}
   .accueil .levels{grid-column:1/-1}
-  main:has(.vue-accueil){overflow-x:clip}   /* le feutre ne fait pas défiler la page de côté */
-  .accueil .mot{white-space:nowrap}
-  .accueil .l{display:inline-block}
+  main:has(.vue-accueil){overflow-x:clip}   /* l'eau autour des blocs ne fait pas défiler la page de côté */
   .figures>svg{display:block;width:100%;height:auto;overflow:visible}
   .figures text{font-family:var(--craie);user-select:none;-webkit-user-select:none}
   #ac-svg *{pointer-events:none}
@@ -98,7 +96,6 @@
   .vue-accueil button[aria-pressed=true]{background:#d3ddf3;border-color:#3a5189}
   .vue-accueil :is(button,input):focus-visible{outline:3px solid var(--encre);outline-offset:3px}
   .vue-accueil #ac-pause{padding:0;width:44px;display:grid;place-items:center} #ac-pause svg{width:20px;height:20px}
-  #ac-feutre{position:absolute;left:0;top:0;width:64px;height:64px;pointer-events:none;display:none;z-index:5;overflow:visible}
   /* Le récif (Turquet, décembre 2026) : fond de l'ACCUEIL seul, posé par router() et peint par
      decor/recif.js ; .lagon = le même, dessiné, sur un appareil sans 3D. Ailleurs, le papier quadrillé. */
   #fond{display:none;position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(#a9e2e6,#2f8ea8 60%,#1f6f8a)}
@@ -113,7 +110,6 @@
   :is(.recif,.lagon) footer{background:var(--barre)}
   .recif :is(.hero h1,.hero .sub,.cercles h2,.cercles .bas p,.cercles label){color:#fff;text-shadow:0 1px 2px rgba(3,38,58,.95),0 0 6px rgba(3,48,72,.8),0 0 16px rgba(3,56,84,.7)}
   .recif :is(.hero .sub,.cercles .bas p){font-weight:700}
-  .recif #ac-feutre{filter:drop-shadow(0 0 2px #fff)}
   .recif .cercles canvas{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9))}
   .lagon :is(.hero .sub,.cercles .bas p){color:#22304f}
   .rayon{animation:rayon 9s ease-in-out infinite alternate}@keyframes rayon{from{opacity:.35;transform:translateX(-18px)}to{opacity:.95;transform:translateX(24px)}}
@@ -182,14 +178,15 @@
   a.classe{text-decoration:none;transition:transform .15s ease}
   a.classe:hover{transform:translateY(-3px);background:var(--plein)}
   a.classe:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
-  /* Les classes sous l'eau (decor/classes-eau.js pose .eau-ok s'il a pu démarrer) : la toile
-     dépasse la carte de 64 px ; .dessous, c'est elle qui montre la carte entière */
-  a.classe.eau-ok{position:relative;z-index:1;transition:none}
+  /* Les classes, la figure et l'énigme sous l'eau (decor/classes-eau.js pose .eau-ok s'il a pu démarrer) : la toile
+     dépasse le bloc de 64 px ; .dessous, c'est elle qui le montre en entier */
+  .eau-ok{position:relative;z-index:1}
+  a.classe.eau-ok{transition:none}
   a.classe.eau-ok:hover{transform:none;background:var(--fond)}
-  .classe .eau{position:absolute;inset:-67px;pointer-events:none}
-  .classe .eau canvas{display:block;width:100%;height:100%}
-  a.classe.dessous,a.classe.dessous:hover{z-index:0;background:none;border-color:transparent}
-  .classe.dessous>:is(img,h2){opacity:0}
+  .eau{position:absolute;pointer-events:none}
+  .eau canvas{display:block;width:100%;height:100%}
+  .dessous.dessous.dessous{z-index:0;background:none;border-color:transparent}
+  .dessous>:not(.eau){filter:opacity(0)}
 
   /* Lien retour */
   .back{display:inline-flex;align-items:center;gap:.45rem;background:none;border:none;font-family:var(--sans);font-size:.9rem;color:var(--encre-douce);cursor:pointer;padding:.3rem 0;margin-bottom:1.6rem;text-decoration:none}
@@ -559,9 +556,6 @@ const FIGURE = `<svg id="ac-svg" viewBox="0 0 500 222">
       </g>
     </svg>
     <div class="val" id="ac-val"><span id="ac-vt"></span><span id="ac-vc"></span><span id="ac-vs"></span><button id="ac-pause"></button></div>`;
-/* Le feutre qui écrit le titre, puis trace le cercle et la courbe. */
-const FEUTRE_SVG = `<svg id="ac-feutre" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1e2a4a" stroke-width="2" stroke-linejoin="round">
-    <path d="M1 63L6 51L13 58Z" fill="#1e2a4a"/><path d="M6 51L14 41L23 50L13 58Z" fill="#fff"/><path d="M14 41L46 9Q51 4 56 9Q61 14 56 19L23 50Z" fill="#b23c20"/><path d="M38 17L47 26" fill="none"/></g></svg>`;
 /* La Réunion, ou un tangue, dessinés par une chaîne de cercles. */
 const CERCLES = `<section class="cercles" id="ac-boite">
   <div class="haut"><h2 id="ac-tboite">La Réunion, dessinée par des cercles</h2><button data-f="ile">L’île</button><button data-f="tangue">Le tangue</button></div>
@@ -594,7 +588,6 @@ function vueAccueil(){
     </div>
     <div class="figures">${FIGURE}</div>
     <div class="levels">${cartes}</div>
-    ${FEUTRE_SVG}
     </div>
     <section class="enigme" id="enigme" hidden></section>
     ${CERCLES}
@@ -1077,8 +1070,7 @@ function renderDevoirHome(dev, lien, exosMap){
 }
 
 /* ---------- L'accueil animé (Turquet, décembre 2026) ----------
-   Le titre s'écrit au feutre et la figure se trace à la première ouverture du
-   jour ; le point du cercle s'attrape ; plus bas, des cercles dessinent l'île.
+   Le point du cercle s'attrape et trace le sinus ; plus bas, des cercles dessinent l'île.
    Tout est décor : sans ce script, le titre et les cartes sont là, et les cartes
    se cliquent dès la première demi-seconde. Rien ne bouge sous « moins
    d'animations ». Les identifiants de la vue portent « ac- ». */
@@ -1142,75 +1134,15 @@ function poser(a,aimant){
 }
 const angle=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('svg').getScreenCTM().inverse());return Math.atan2(CY-p.y,p.x-CX)};
 const P=$('prise');
-P.addEventListener('pointerdown',e=>{passer();tenue=true;P.classList.add('tenue');P.setPointerCapture(e.pointerId);poser(th,true);e.preventDefault();P.focus({preventScroll:true})});
+P.addEventListener('pointerdown',e=>{tenue=true;P.classList.add('tenue');P.setPointerCapture(e.pointerId);poser(th,true);e.preventDefault();P.focus({preventScroll:true})});
 P.addEventListener('pointermove',e=>{if(tenue)poser(angle(e),true)});
 for(const n of['pointerup','pointercancel'])P.addEventListener(n,()=>{tenue=false;P.classList.remove('tenue');reprise=performance.now()+6000});
-$('disque').addEventListener('click',e=>{passer();poser(angle(e),true)});
-P.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!k)return;e.preventDefault();passer();
+$('disque').addEventListener('click',e=>{poser(angle(e),true)});
+P.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!k)return;e.preventDefault();
   poser((Math.round(th*180/Math.PI/5)*5+5*k)*Math.PI/180)});
 const nomPause=()=>{$('pause').innerHTML=`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${enPause?'M5 3l12 7l-12 7z':'M4 3h4v14h-4zM12 3h4v14h-4z'}" fill="currentColor"/></svg>`;$('pause').title=enPause?'Faire tourner':'Pause';$('pause').setAttribute('aria-label',$('pause').title)};
-$('pause').onclick=()=>{passer();enPause=!enPause;if(!enPause){tourne=true;reprise=0}else tourne=false;nomPause();peindre()};
+$('pause').onclick=()=>{enPause=!enPause;if(!enPause){tourne=true;reprise=0}else tourne=false;nomPause();peindre()};
 
-/* ---------- Le dessin à la main ---------- */
-const h1=racine.querySelector('h1'),TXT='Les maths au lycée';
-h1.innerHTML=TXT.split(' ').map(m=>`<span class="mot" aria-hidden="true">${[...m].map(c=>`<span class="l">${c}</span>`).join('')}</span>`).join(' ');
-let anims=[],jeu=0;
-const joue=(el,k,o)=>{const a=el.animate(k,{fill:'backwards',easing:'ease-out',...o});anims.push(a);return a};
-function passer(){ if(!jeu)return; jeu=0; anims.forEach(a=>a.finish()); anims=[]; $('feutre').style.display='none'; if(!enPause)tourne=true; }
-/* Le haut et le bas de l'encre d'une lettre, colonne par colonne : le feutre les suit. */
-function encre(ch,px){
-  const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});g.font=`700 ${px}px Kalam`;
-  const w=Math.max(4,Math.ceil(g.measureText(ch).width)),h=Math.ceil(px*2);c.width=w;c.height=h;
-  g.font=`700 ${px}px Kalam`;g.fillText(ch,0,px*1.4);
-  const d=g.getImageData(0,0,w,h).data,r=[];
-  for(let x=0;x<w;x++){let a=-1,b=-1;for(let y=0;y<h;y++)if(d[(y*w+x)*4+3]>90){if(a<0)a=y;b=y}r.push(a<0?null:[(a-px*1.4)/px,(b-px*1.4)/px])}
-  return r;
-}
-async function dessiner(){
-  racine.style.animation='none';
-  h1.style.visibility='hidden';
-  await Promise.race([document.fonts.load('700 60px Kalam',TXT),new Promise(r=>setTimeout(r,1500))]);
-  h1.style.visibility='';
-  if(!racine.isConnected)return;
-  th=40*Math.PI/180;tourne=false;reprise=0;fantome=0;tenue=false;$('invite').style.display='';peindre();
-  const moi=jeu=performance.now(),accueil=racine.querySelector('.accueil'),A=accueil.getBoundingClientRect(),px=parseFloat(getComputedStyle(h1).fontSize);
-  let t=150;const lettres=[...h1.querySelectorAll('.l')].map(el=>{
-    const r=el.getBoundingClientRect(),dur=Math.max(45,r.width/px*165);
-    joue(el,[{clipPath:'inset(-30% 106% -30% -5%)'},{clipPath:'inset(-30% -8% -30% -5%)'}],{delay:t,duration:dur,easing:'linear'});
-    const o={t,dur,x:r.left-A.left,w:r.width,base:r.top-A.top+r.height*.5+px*.33,e:encre(el.textContent,px)};
-    t+=dur+(el.nextSibling?8:70);return o});
-  const finTitre=t;
-  joue(racine.querySelector('.sub'),[{opacity:0},{opacity:1}],{delay:finTitre-300,duration:500});
-  /* les cartes sont là, et se cliquent, dès la première demi-seconde */
-  [...racine.querySelectorAll('.classe')].forEach((c,i)=>joue(c,[{opacity:0,transform:`translateY(36px) rotate(${[-3,2,3][i]}deg)`},{opacity:1,transform:`translateY(-4px) rotate(${[.6,-.5,-.6][i]}deg)`,offset:.75},{opacity:1,transform:'none'}],{delay:100+i*110,duration:480}));
-  const tc=finTitre+60;
-  const trait=(el,d,dur)=>{const n=el.getTotalLength()+2;joue(el,[{strokeDasharray:n+' '+n,strokeDashoffset:n,opacity:1},{strokeDasharray:n+' '+n,strokeDashoffset:0,opacity:1}],{delay:d,duration:dur,easing:'linear'});
-    joue(el,[{visibility:'hidden'},{visibility:'hidden'}],{duration:d,easing:'linear'})};
-  const C=$('cercle'),W=$('pale'),axes=[...racine.querySelectorAll('.t')].filter(e=>e!==C&&e!==W);
-  trait(C,tc,480);axes.forEach((e,i)=>trait(e,tc+420+i*70,200));trait(W,tc+760,520);
-  const tf=tc+1240;
-  racine.querySelectorAll('.vif').forEach(e=>joue(e,[{opacity:0},{opacity:1}],{delay:tf-120,duration:320}));
-  joue($('val'),[{opacity:0},{opacity:1}],{delay:tf-120,duration:320});
-  joue($('invite'),[{opacity:0},{opacity:1}],{delay:tf+300,duration:400});
-  const f=$('feutre');f.style.display='block';
-  let t0=0;   /* l'heure de la première image : celle où les tracés partent aussi */
-  const suivre=t=>{
-    if(!t0)t0=t;
-    if(jeu!==moi||!racine.isConnected)return;
-    const n=t-t0;let x,y;
-    const k=lettres.filter(l=>n>=l.t).pop()||lettres[0];
-    const surTrait=(el,u)=>{const p=el.getPointAtLength(el.getTotalLength()*Math.min(1,Math.max(0,u))).matrixTransform(el.getScreenCTM()),B=accueil.getBoundingClientRect();return[p.x-B.left,p.y-B.top]};
-    if(n<finTitre){const u=Math.min(1,Math.max(0,(n-k.t)/k.dur)),e=k.e[Math.min(k.e.length-1,Math.floor(u*k.e.length))]||[-.4,0],m=.5+.5*Math.sin(u*9);
-      x=k.x+u*k.w;y=k.base+px*(e[0]+(e[1]-e[0])*m)}
-    else if(n<tc+760)[x,y]=surTrait(C,(n-tc)/480);
-    else [x,y]=surTrait(W,(n-tc-760)/520);
-    f.style.opacity=n<100?0:n>tf?0:1;f.style.transition='opacity .2s';
-    f.style.transform=`translate(${x-1}px,${y-63}px)`;
-    if(n>tf+100){jeu=0;anims=[];f.style.display='none';if(!enPause)tourne=true;return}
-    requestAnimationFrame(suivre);
-  };
-  requestAnimationFrame(suivre);
-}
 /* ---------- Le dessin par des cercles ---------- */
 const MAXC=200,M=1500,cv=$('scene'),g=cv.getContext('2d');
 /* Calculé au premier dessin de chaque forme, pas à l'ouverture de la page. */
@@ -1282,10 +1214,7 @@ $('n').oninput=()=>{preparer(FORMES[nom]);nc=Math.max(1,Math.round(MAXC**($('n')
   else{if(etat!=='libre'){etat='libre';debut=performance.now()}if(!vue)vue=requestAnimationFrame(scene)}};
 addEventListener('resize',function suite(){if(!racine.isConnected){removeEventListener('resize',suite);return}if(visible&&!vue)vue=requestAnimationFrame(scene)});
 nomPause();peindre();requestAnimationFrame(boucle);
-let premiere=true;
-try{const jour=new Date().toDateString();premiere=localStorage.getItem('dessinAccueil')!==jour;localStorage.setItem('dessinAccueil',jour)}catch(e){}
-if(premiere&&!calme.matches)dessiner().catch(e=>{h1.style.visibility='';console.error(e)});
-else if(!calme.matches)tourne=true;
+if(!calme.matches)tourne=true;
 }
 
 /* Le récif de l'accueil : son fichier ne se charge que là, et un raté laisse le papier quadrillé. */
@@ -1312,7 +1241,7 @@ function classesAccueil(){
 /* L'énigme du jour : son fichier ne se charge que sur l'accueil, après les classes ;
    un raté laisse la carte cachée. */
 function enigmeAccueil(){
-  const poser=()=>{ const h=document.getElementById("enigme"); if(h && window.ENIGMES) try{ ENIGMES.ouvrir(h); }catch(e){ console.error(e); } };
+  const poser=()=>{ const h=document.getElementById("enigme"); if(h && window.ENIGMES) try{ ENIGMES.ouvrir(h); classesAccueil(); }catch(e){ console.error(e); } };
   if(window.ENIGMES){ poser(); return; }
   if(document.getElementById("enigmes-js")) return;
   const s=document.createElement("script"); s.id="enigmes-js"; s.src="decor/enigmes.js"; s.onload=poser;
@@ -1328,7 +1257,7 @@ function router(){
 
   fondAccueil(!n);
   /* L'accueil ne montre aucune fiche : l'arrivée des cours, qui rappelle le routeur,
-     ne le redessine pas — elle couperait le dessin d'ouverture en plein trait. */
+     ne le redessine pas — elle remettrait la figure et l'énigme à zéro. */
   if(!n && app.querySelector(".vue-accueil")) return;
   if(!n){ app.innerHTML = vueAccueil(); window.scrollTo(0,0);
     /* une figure en panne n'empêche jamais de choisir sa classe */
