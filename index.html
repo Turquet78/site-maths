@@ -13,12 +13,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
-<!-- supabase-js ne sert ici qu'aux devoirs et aux cours déposés, lus APRÈS
-     l'affichage : chargé en « defer », il ne retarde plus l'apparition de la
-     page, et dmClient() l'attend. Version EXACTE : servie immuable par le CDN,
-     gardée un an par le navigateur (« @2 » était revalidé chaque semaine). -->
-<link rel="preconnect" href="https://rcxenttecucvcebjlmcw.supabase.co" crossorigin>
-<script id="supabase-js" defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3"></script>
 <style>
   :root{
     /* Le papier des exercices interactifs, écriture foncée : un seul thème,
@@ -945,19 +939,24 @@ const DM_CFG = {
   }
 };
 const _dmClients = {};
-/* supabase-js arrive en « defer » : il peut manquer encore quand fiches.json
-   répond. On l'attend (au plus 10 s) ; s'il ne vient pas, les devoirs et les
-   cours déposés se taisent, et les fiches du dépôt restent affichées. */
-const supabasePret = new Promise(fini => {
-  if(window.supabase) return fini();
-  const el = document.getElementById("supabase-js");
-  if(!el) return fini();
-  el.addEventListener("load", fini); el.addEventListener("error", fini);
-  setTimeout(fini, 10000);
-});
+/* supabase-js ne sert qu'aux devoirs et aux cours déposés : il se charge à la
+   première demande, jamais sur l'accueil, qui ne fait que choisir sa classe.
+   On l'attend (au plus 10 s) ; s'il ne vient pas, les devoirs et les cours
+   déposés se taisent, et les fiches du dépôt restent affichées. Version
+   EXACTE : servie immuable par le CDN, gardée un an par le navigateur. */
+let _supabasePret = null;
+function chargerSupabase(){
+  return _supabasePret || (_supabasePret = new Promise(fini => {
+    const s = document.createElement("script"); s.id = "supabase-js";
+    s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3";
+    s.onload = s.onerror = fini;
+    document.head.append(s);
+    setTimeout(fini, 10000);
+  }));
+}
 async function dmClient(url, key){
   if(_dmClients[url]) return _dmClients[url];
-  await supabasePret;
+  await chargerSupabase();
   if(!window.supabase || !window.supabase.createClient) return null;
   try{ _dmClients[url] = window.supabase.createClient(url, key); }
   catch(e){ _dmClients[url] = null; }
@@ -1284,7 +1283,6 @@ function router(){
   window.scrollTo(0,0);
 }
 
-window.addEventListener("hashchange", router);
 
 /* ---------- Cadres au marqueur ----------
    Chaque cadre est tracé en quatre coups de marqueur, à la couleur de son
@@ -1440,11 +1438,19 @@ function trierFiches(){
     a.titre.localeCompare(b.titre, "fr"));
 }
 
+/* L'accueil s'affiche tout de suite, sans fiches ni cours, qu'il ne montre pas.
+   Les autres pages les demandent une seule fois, et s'affichent quand
+   fiches.json a répondu : jamais une liste vide à la place des fiches. */
+let fichesDemandees = false, fichesPretes = false;
+function chargerFiches(){
+if(fichesDemandees) return;
+fichesDemandees = true;
 fetch("fiches.json")
   .then(r=> r.ok ? r.json() : [])
   .catch(()=> [])
   .then(d=>{
     FICHES = Array.isArray(d) ? d : [];
+    fichesPretes = true;
     router();
     return Promise.all(NIVEAUX.map(coursDuNiveau)).catch(()=> []);
   })
@@ -1459,6 +1465,13 @@ fetch("fiches.json")
     if(!q || !q.value.trim()) router();
   })
   .catch(()=>{});
+}
+function naviguer(){
+  const accueil = !parKey[location.hash.replace(/^#\/?/,"").split("/")[0]];
+  if(accueil || fichesPretes) router(); else chargerFiches();
+}
+window.addEventListener("hashchange", naviguer);
+naviguer();
 </script>
 </body>
 </html>
