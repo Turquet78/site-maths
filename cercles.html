@@ -73,6 +73,9 @@
     .note{display:none}
     #choix button{min-width:31px}
   }
+  /* « Défi 20/20 ✓ » tient sur une ligne, même sur un petit téléphone */
+  @media(min-width:350px){#titre{white-space:nowrap}}
+  @media(max-width:380px){#defi .rang{gap:.2rem}}
 </style>
 </head>
 <body>
@@ -183,7 +186,8 @@ const DEFIS=[
   {nom:'le cœur pointu',m:[[17,1],[4,-2],[-3,3]],d:2,p:.05,i:'Les cercles 1 et 2 sont déjà bons. Le cercle 3 creuse le haut du cœur : il est petit, il part du côté opposé et il tourne 3 fois.'},
   {nom:'la néphroïde',m:[[9,1],[3,3]],d:1,p:.05,i:'Son nom veut dire « en forme de rein ». Il y a 2 creux : la vitesse du cercle 2 vaut 2 de plus que celle du cercle 1. Son rayon est 3 fois plus petit.'},
   {nom:'la courbe mystère',m:[[12,1],[6,6],[4,-14]],d:2,p:.05,i:'Les cercles 1 et 2 sont déjà bons. De la vitesse 1 à la vitesse 6, il y a 5 de plus : la figure se répète 5 fois. Pour garder ce 5, essaie pour le cercle 3 les vitesses −4, −9, −14…'},
-  {nom:'le poisson',m:[[10,1],[9,-1],[6,2]],d:2,p:.05,i:'Les cercles 1 et 2 sont déjà bons : ils font un ovale très aplati. Le cercle 3 dessine la queue : il tourne dans le même sens que le cercle 1, deux fois plus vite.'}];
+  {nom:'le poisson',m:[[10,1],[9,-1],[6,2]],d:2,p:.05,i:'Les cercles 1 et 2 sont déjà bons : ils font un ovale très aplati. Le cercle 3 dessine la queue : il tourne dans le même sens que le cercle 1, deux fois plus vite.'},
+  {nom:'le signe infini',m:[[10,1],[10,-1],[4,2],[-4,-2]],d:3,p:.05,i:'Les cercles vont par deux. Le cercle 4 est le jumeau du cercle 3 : même rayon, mais il tourne dans l’autre sens et il part du côté opposé.'}];
 const enCercles=m=>m.map(([r,v])=>({r:Math.abs(r),v,o:r<0}));
 const figure=(cs,n)=>Array.from({length:n},(_,i)=>{let x=0,y=0;for(const c of cs){const a=T*((c.v*i)%n)/n;x+=rayon(c)*Math.cos(a);y+=rayon(c)*Math.sin(a)}return[x,y]});
 const taille=f=>Math.sqrt(f.reduce((s,[x,y])=>s+x*x+y*y,0)/f.length);
