@@ -5,7 +5,7 @@
    - le bloc entier (cadre, photo, textes, dessins) est recopié sur une toile, qu'un
      nuanceur WebGL fait onduler ; dessous, les vrais éléments restent en place et se
      cliquent. La figure du sinus tourne : elle se recopie à chaque image ;
-   - l'énigme OUVERTE reste hors de l'eau, même quand la souris s'en va ;
+   - l'énigme OUVERTE reste hors de l'eau, même quand la souris s'en va ; refermée, elle y rentre ;
    - au survol, l'eau s'ouvre du centre vers les bords ; quand la souris s'en va, elle
      rentre par les bords, se referme au centre et une onde en repart ;
    - sans WebGL, les cartes ordinaires ; « moins d'animations » : l'eau est immobile.
@@ -187,10 +187,17 @@ function equiper(a,vif){
   sur('pointermove',e=>{const r=boite.getBoundingClientRect();P=[e.clientX-r.left,e.clientY-r.top]});
   sur('focusin',e=>{clavier=e.target.matches(':focus-visible');juger()});
   sur('focusout',()=>{clavier=false;juger()});
-  /* au doigt : la classe ressort pendant que sa page s'ouvre ; la figure et l'énigme, jusqu'à ce qu'on touche ailleurs */
+  /* au doigt : chaque toucher d'une classe la fait sortir de l'eau ou y rentrer, sans ouvrir sa page ;
+     son bouton « Entrer » l'ouvre à tout moment, sous l'eau ou non (Turquet, décembre 2026).
+     La figure reste dehors jusqu'à ce qu'on touche ailleurs ; l'énigme, tant qu'elle est ouverte. */
   let tactile=false;
   sur('pointerdown',e=>{tactile=e.pointerType!=='mouse';if(tactile&&vif>1){doigt=true;juger()}});
-  sur('click',()=>{if(tactile||!vif)doigt=true;juger()});
+  sur('click',e=>{
+    /* e.detail vaut 0 au clavier : la touche Entrée ouvre toujours la classe */
+    if(!vif&&gl&&tactile&&e.detail&&!e.target.closest('.entrer')){e.preventDefault();doigt=!!vise;souris=clavier=false;juger();return}
+    /* l'énigme : ouverte, elle est dehors ; on la referme, elle rentre aussitôt sous l'eau */
+    if(vif===1){doigt=false;if(e.detail&&e.target.closest('.en-tete[aria-expanded=false]'))souris=clavier=false;juger();return}
+    if(tactile||!vif)doigt=true;juger()});
   sur('pointerdown',e=>{if(!a.isConnected)return finir();if(doigt&&!a.contains(e.target)){doigt=false;juger()}},document);
   /* au retour en arrière, la classe est de nouveau sous l'eau */
   sur('pageshow',e=>{if(e.persisted){doigt=false;souris=a.matches(':hover');juger()}},window);
