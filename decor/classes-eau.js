@@ -172,12 +172,13 @@ function equiper(a,vif){
     if(!calme&&!(repos&&allege>1))id=requestAnimationFrame(trace);
   }
   const lance=()=>{if(gl&&!id){av=performance.now();id=requestAnimationFrame(trace)}};
-  const plonge=o=>{o=o?1:0;if(vise===o)return;vise=o;choc=performance.now();lance()};
+  const plonge=o=>{o=o?1:0;if(vise===o)return;vise=o;choc=performance.now();taille='';lance()};   /* le bloc se recopie à chaque passage : une photo manquée au départ revient */
   const oeil=new IntersectionObserver(l=>{vu=l[l.length-1].isIntersecting;if(vu)lance()});
   /* dès que la photo et l'écriture sont là, la carte est sous l'eau */
-  Promise.all([!photo||photo.complete?0:new Promise(r=>{photo.onload=photo.onerror=r}),Promise.race([Promise.all(['700 28px Kalam','400 28px Kalam','400 18px "Patrick Hand"'].map(p=>document.fonts.load(p,'Seconde f′(x) θ'))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{})])
+  Promise.all([photo?photo.decode().catch(()=>{}):0,Promise.race([Promise.all(['700 28px Kalam','400 28px Kalam','400 18px "Patrick Hand"'].map(p=>document.fonts.load(p,'Seconde f′(x) θ'))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{})])
     .then(()=>{if(!a.isConnected)return;if(!ouvrir()){gl=null;fin.abort();boite.remove();return}
-      addEventListener('resize',lance,ecoute);oeil.observe(a);lance()});
+      addEventListener('resize',lance,ecoute);oeil.observe(a);lance();
+      if(photo)for(const s of[1000,4000])setTimeout(()=>{taille='';lance()},s)});   /* Safari peut rendre une photo vide à la première copie */
   /* hors de l'eau : sous la souris, touché du doigt, atteint au clavier, ou ouvert (l'énigme) */
   let souris=false,doigt=false,clavier=false;
   const juger=()=>plonge(!(souris||doigt||clavier||a.querySelector('.en-tete[aria-expanded=true]')));
