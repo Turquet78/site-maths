@@ -179,7 +179,8 @@ const DEFIS=[
   {nom:'le trèfle',m:[[10,1],[5,4],[3,-2]],d:2,i:'Les cercles 1 et 2 sont déjà bons. De la vitesse 1 à la vitesse 4, il y a 3 de plus : essaie 3 de moins.'},
   {nom:'la fleur à 4 pétales',m:[[10,1],[5,-3],[4,5]],d:2,i:'Les cercles 1 et 2 sont déjà bons. De la vitesse 1 à la vitesse −3, il y a 4 de moins : essaie 4 de plus.'},
   {nom:'le nœud papillon',m:[[10,1],[6,-1],[5,3]],d:1,i:TROIS(2)},
-  {nom:'la fleur à 5 pétales',m:[[10,1],[4,6],[3,-4]],d:1,i:TROIS(5)}];
+  {nom:'la fleur à 5 pétales',m:[[10,1],[4,6],[3,-4]],d:1,i:TROIS(5)},
+  {nom:'le cœur pointu',m:[[17,1],[4,-2],[-3,3]],d:2,p:.05,i:'Les cercles 1 et 2 sont déjà bons. Le cercle 3 creuse le haut du cœur : il est petit, il part du côté opposé et il tourne 3 fois.'}];
 const enCercles=m=>m.map(([r,v])=>({r:Math.abs(r),v,o:r<0}));
 const figure=(cs,n)=>Array.from({length:n},(_,i)=>{let x=0,y=0;for(const c of cs){const a=T*((c.v*i)%n)/n;x+=rayon(c)*Math.cos(a);y+=rayon(c)*Math.sin(a)}return[x,y]});
 const taille=f=>Math.sqrt(f.reduce((s,[x,y])=>s+x*x+y*y,0)/f.length);
