@@ -182,6 +182,14 @@
   a.classe{text-decoration:none;transition:transform .15s ease}
   a.classe:hover{transform:translateY(-3px);background:var(--plein)}
   a.classe:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+  /* Les classes sous l'eau (decor/classes-eau.js pose .eau-ok s'il a pu démarrer) : la toile
+     dépasse la carte de 64 px ; .dessous, c'est elle qui montre la carte entière */
+  a.classe.eau-ok{position:relative;z-index:1;transition:none}
+  a.classe.eau-ok:hover{transform:none;background:var(--fond)}
+  .classe .eau{position:absolute;inset:-67px;pointer-events:none}
+  .classe .eau canvas{display:block;width:100%;height:100%}
+  a.classe.dessous,a.classe.dessous:hover{z-index:0;background:none;border-color:transparent}
+  .classe.dessous>:is(img,h2){opacity:0}
 
   /* Lien retour */
   .back{display:inline-flex;align-items:center;gap:.45rem;background:none;border:none;font-family:var(--sans);font-size:.9rem;color:var(--encre-douce);cursor:pointer;padding:.3rem 0;margin-bottom:1.6rem;text-decoration:none}
@@ -1291,6 +1299,16 @@ function fondAccueil(oui){
   document.head.append(s);
 }
 
+/* Les classes sous l'eau : son fichier ne se charge que sur l'accueil ; un raté laisse
+   les cartes ordinaires. */
+function classesAccueil(){
+  const poser=()=>{ const v=document.querySelector(".vue-accueil"); if(v && window.CLASSES_EAU) try{ CLASSES_EAU.ouvrir(v); }catch(e){ console.error(e); } };
+  if(window.CLASSES_EAU){ poser(); return; }
+  if(document.getElementById("classes-eau-js")) return;
+  const s=document.createElement("script"); s.id="classes-eau-js"; s.src="decor/classes-eau.js"; s.onload=poser;
+  document.head.append(s);
+}
+
 /* L'énigme du jour : son fichier ne se charge que sur l'accueil, après les classes ;
    un raté laisse la carte cachée. */
 function enigmeAccueil(){
@@ -1315,6 +1333,7 @@ function router(){
   if(!n){ app.innerHTML = vueAccueil(); window.scrollTo(0,0);
     /* une figure en panne n'empêche jamais de choisir sa classe */
     try{ animerAccueil(app.querySelector(".vue-accueil")); }catch(e){ console.error(e); }
+    classesAccueil();
     enigmeAccueil();
     return; }
   if(sub==="fiches"){
