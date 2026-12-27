@@ -32,7 +32,8 @@
   .regle>span{font:700 1.15rem var(--craie)}
   #choix{display:flex;justify-content:center;gap:4px}
   #choix button{min-width:clamp(30px,(100vw - 60px)/8,44px)}
-  #choix button[aria-pressed=true]{background:#d3ddf3;border-color:var(--bleu)}
+  #oppose{padding:0 .8rem}
+  :is(#choix button,#oppose)[aria-pressed=true]{background:#d3ddf3;border-color:var(--bleu)}
   .pas{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 1.6rem}
   .pas>div{display:flex;align-items:center;gap:.5rem}
   .pas span{font:700 1.15rem var(--craie);min-width:7.2rem;text-align:center;white-space:nowrap}
@@ -89,7 +90,7 @@
 </section>
 <div id="dessin"><canvas id="scene" role="img"></canvas></div>
 <div id="reglages">
-  <div class="regle"><span>Cercle à régler</span><div id="choix" role="group" aria-label="Cercle à régler"></div></div>
+  <div class="regle"><span>Cercle à régler</span><div id="choix" role="group" aria-label="Cercle à régler"></div><button id="oppose">Départ opposé</button></div>
   <div class="pas">
     <div><button data-q="n" data-d="-1" aria-label="Cercle moins">−</button><span id="v-n"></span><button data-q="n" data-d="1" aria-label="Cercle plus">+</button></div>
     <div><button data-q="r" data-d="-1" aria-label="Rayon moins">−</button><span id="v-r"></span><button data-q="r" data-d="1" aria-label="Rayon plus">+</button></div>
@@ -106,10 +107,12 @@ const NEUFS=[[10,1],[5,4],[3,-5],[2,9],[2,-11],[1,14],[1,-16],[1,19]];   /* rayo
 const cercles=[{r:10,v:1}];
 let defi=-1, attente=0, choisi=0, pas=0, trace=[], essai=0, enPause=calme.matches, dernier=0, vueR=16;
 
+/* c.o : le cercle part du côté opposé (à gauche), un demi-tour plus loin ; sans lui, ni rectangle ni boomerang */
+const rayon=c=>c.o?-c.r:c.r;
 /* La place du feutre après p pas ; angles comptés dans le sens trigonométrique (y vers le haut).
    Mêmes réglages, même dessin : rien ne dépend du moment du clic. */
 function bras(p){let x=0,y=0;const b=[[0,0]];
-  for(const c of cercles){const a=T*((c.v*p)%N)/N;x+=c.r*Math.cos(a);y+=c.r*Math.sin(a);b.push([x,y])}return b}
+  for(const c of cercles){const a=T*((c.v*p)%N)/N;x+=rayon(c)*Math.cos(a);y+=rayon(c)*Math.sin(a);b.push([x,y])}return b}
 const point=p=>{const[x,y]=bras(p).at(-1);return{p,x,y,e:essai}};
 /* Un trait qui a plus d'un tour s'efface */
 function effacer(){let i=0;while(i<trace.length&&trace[i].p<pas-N)i++;if(i)trace.splice(0,i)}
@@ -127,13 +130,14 @@ function ecrire(){
   $('v-n').textContent=n+(n>1?' cercles':' cercle');
   $('v-r').textContent='Rayon '+c.r;
   $('v-v').textContent='Vitesse '+nb(c.v);
+  $('oppose').setAttribute('aria-pressed',!!c.o);
   const borne={'n-1':n===1,n1:n===MAXC,'r-1':c.r===1,r1:c.r===RMAX,'v-1':c.v===-VMAX,v1:c.v===VMAX};
   document.querySelectorAll('[data-q]').forEach(b=>b.disabled=borne[b.dataset.q+b.dataset.d]);
   const boite=$('choix');
   while(boite.children.length>n)boite.lastChild.remove();
   while(boite.children.length<n){const i=boite.children.length,b=document.createElement('button');b.textContent=i+1;b.setAttribute('aria-label','Cercle '+(i+1));b.onclick=()=>{choisi=i;ecrire()};boite.append(b)}
   [...boite.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===choisi));
-  $('scene').setAttribute('aria-label','Courbe tracée par '+n+(n>1?' cercles : ':' cercle : ')+cercles.map(c=>`rayon ${c.r}, vitesse ${nb(c.v)}`).join(' ; '));
+  $('scene').setAttribute('aria-label','Courbe tracée par '+n+(n>1?' cercles : ':' cercle : ')+cercles.map(c=>`rayon ${c.r}, vitesse ${nb(c.v)}${c.o?', départ opposé':''}`).join(' ; '));
 }
 document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
   const d=+b.dataset.d,c=cercles[choisi];
@@ -144,6 +148,7 @@ document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
   else c.v=c.v+d||d;   /* 1 puis −1 : un cercle à l'arrêt ne dessinerait rien */
   change();
 });
+$('oppose').onclick=()=>{const c=cercles[choisi];c.o=!c.o;change()};
 function ecrirePause(){
   $('pause').innerHTML=`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${enPause?'M5 3l12 7l-12 7z':'M4 3h4v14h-4zM12 3h4v14h-4z'}" fill="currentColor"/></svg>`;
   $('pause').title=enPause?'Faire tourner':'Pause';$('pause').setAttribute('aria-label',$('pause').title)}
@@ -156,7 +161,7 @@ $('pause').onclick=()=>{enPause=!enPause;ecrirePause()};
    Avec trois cercles, les vitesses valent 1, 1 + n et 1 − n : le motif se répète n fois. */
 const consigne=()=>`Dessine ${DEFIS[defi].nom} avec ${DEFIS[defi].m.length} cercles. La taille ne compte pas.`;
 const TROIS=n=>`Le motif se répète ${n} fois : une vitesse vaut ${n} de plus que celle du cercle 1, l’autre ${n} de moins.`;
-/* nom, modèle [rayon, vitesse], d : cercles déjà posés au départ, i : indice,
+/* nom, modèle [rayon, vitesse] (rayon négatif : départ opposé), d : cercles déjà posés au départ, i : indice,
    p : tolérance plus fine (carré, pentagone : un
    simple cercle en est déjà proche), aussi : d'autres figures acceptées (tout triangle à deux cercles, pointu ou arrondi) */
 const DEFIS=[
@@ -169,12 +174,14 @@ const DEFIS=[
   {nom:'le pentagone arrondi',m:[[10,1],[1,-4]],d:1,p:.035,i:'Cinq coins : 5 d’écart entre les deux vitesses, dans l’autre sens. Le cercle 2 est tout petit : 10 fois plus petit que le cercle 1.'},
   {nom:'l’étoile à 4 branches',m:[[9,1],[3,-3]],d:1,i:'Quatre pointes : 4 d’écart entre les deux vitesses, dans l’autre sens. Le cercle 2 est trois fois plus petit.'},
   {nom:'l’étoile à 5 branches',m:[[10,2],[7,-3]],d:1,i:'Laisse la vitesse 2 au cercle 1. Cinq pointes : 5 d’écart entre les vitesses, dans l’autre sens. Le cercle 2 est assez grand.'},
+  {nom:'le calisson',m:[[12,1],[4,-1],[1,-3]],d:2,p:.04,i:'Les cercles 1 et 2 sont déjà bons : ils font un ovale. Le cercle 3 est minuscule. De la vitesse 1 à la vitesse −1, il y a 2 de moins : continue.'},
+  {nom:'le rectangle arrondi',m:[[12,1],[4,-1],[-1,-3]],d:2,p:.04,i:'Ce sont les réglages du calisson (vitesses 1, −1 et −3), mais le petit cercle 3 part du côté opposé.'},
   {nom:'le trèfle',m:[[10,1],[5,4],[3,-2]],d:2,i:'Les cercles 1 et 2 sont déjà bons. De la vitesse 1 à la vitesse 4, il y a 3 de plus : essaie 3 de moins.'},
   {nom:'la fleur à 4 pétales',m:[[10,1],[5,-3],[4,5]],d:2,i:'Les cercles 1 et 2 sont déjà bons. De la vitesse 1 à la vitesse −3, il y a 4 de moins : essaie 4 de plus.'},
   {nom:'le nœud papillon',m:[[10,1],[6,-1],[5,3]],d:1,i:TROIS(2)},
   {nom:'la fleur à 5 pétales',m:[[10,1],[4,6],[3,-4]],d:1,i:TROIS(5)}];
-const enCercles=m=>m.map(([r,v])=>({r,v}));
-const figure=(cs,n)=>Array.from({length:n},(_,i)=>{let x=0,y=0;for(const c of cs){const a=T*((c.v*i)%n)/n;x+=c.r*Math.cos(a);y+=c.r*Math.sin(a)}return[x,y]});
+const enCercles=m=>m.map(([r,v])=>({r:Math.abs(r),v,o:r<0}));
+const figure=(cs,n)=>Array.from({length:n},(_,i)=>{let x=0,y=0;for(const c of cs){const a=T*((c.v*i)%n)/n;x+=rayon(c)*Math.cos(a);y+=rayon(c)*Math.sin(a)}return[x,y]});
 const taille=f=>Math.sqrt(f.reduce((s,[x,y])=>s+x*x+y*y,0)/f.length);
 /* le plus grand écart (au carré) d'un point de A, multiplié par k, à la figure B */
 function ecartVers(A,B,k){let m=0;for(const[a,b]of A){let d=1e9;for(const[u,v]of B){const e=(a*k-u)**2+(b*k-v)**2;if(e<d)d=e}if(d>m)m=d}return m}
