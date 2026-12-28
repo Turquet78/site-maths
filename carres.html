@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Le carré en carrés — M. Turquet</title>
+<meta name="description" content="Peut-on recouvrir un carré avec des carrés tous différents ? Complète le puzzle, puis retrouve les tailles par le calcul littéral.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css"><link rel="stylesheet" href="decor/couleurs.css"><link rel="stylesheet" href="decor/recurrence.css"><link rel="stylesheet" href="decor/hanoi.css"><link rel="stylesheet" href="decor/chapeau.css"><link rel="stylesheet" href="decor/carres.css"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section id="q1"><div><h1>Le carré en carrés</h1>
+<p class="regle">Peut-on recouvrir un grand carré avec des carrés plus petits, <b>tous de tailles différentes</b> ? Commence par un rectangle.</p>
+<h2>Question 1. Recouvre ce rectangle avec les 9 carrés</h2>
+<p class="regle">Le rectangle mesure 33 sur 32. Touche un carré : il se place dans le coin marqué en rouge.</p>
+<div class="jeu"><div class="cote"><p class="mot" id="a-mot" role="status"></p><p class="large" id="a-large"></p><div class="bar"><button id="a-suite" class="plein" hidden></button><button id="a-moins">Enlever le dernier</button><button id="a-aide">Indice</button><button id="a-zero">Recommencer</button></div></div>
+<div><div class="tas" id="a-tas" role="group" aria-label="Carrés à placer"></div><svg class="plan" id="a-plan" role="img" aria-label="Rectangle à recouvrir"></svg></div></div></div></section>
+<section class="band" id="q2"><div><h2>Question 2. Et un carré, avec des carrés tous différents ?</h2>
+<p class="regle">C’est possible, mais il en faut au moins <b>21</b> ! Termine ce carré de côté 112.</p>
+<div class="bar" id="b-niv" role="group" aria-label="Difficulté"><button data-g="15">6 carrés à placer</button><button data-g="10">11 carrés à placer</button><button data-g="0">Les 21 carrés</button></div>
+<div class="jeu"><div class="cote"><p class="mot" id="b-mot" role="status"></p><p class="large" id="b-large"></p><div class="bar"><button id="b-suite" class="plein" hidden></button><button id="b-moins">Enlever le dernier</button><button id="b-aide">Indice</button><button id="b-zero">Recommencer</button></div></div>
+<div><div class="tas" id="b-tas" role="group" aria-label="Carrés à placer"></div><svg class="plan" id="b-plan" role="img" aria-label="Carré à recouvrir"></svg></div></div></div></section>
+<section><div><h2>Une longue recherche</h2>
+<div class="theo"><b>Le résultat</b>Pour recouvrir un carré avec des carrés tous différents, il en faut au moins 21. Et avec 21 carrés, il n’y a qu’une seule solution.</div>
+<p class="regle">On peut quand même tourner ou retourner cette solution.</p>
+<ul class="dates"><li><b>1925</b><span>Le Polonais Zbigniew Moroń trouve le rectangle de la question 1.</span></li>
+<li><b>1936</b><span>À Cambridge, quatre étudiants cherchent un carré : Brooks, Smith, Stone et Tutte. Ils finissent par en construire un.</span></li>
+<li><b>1939</b><span>L’Allemand Roland Sprague publie le premier carré en carrés tous différents. Il lui en faut 55.</span></li>
+<li><b>1978</b><span>Dans la nuit du 22 mars, l’ordinateur du Néerlandais Adrianus Duijvestijn trouve la solution avec 21 carrés.</span></li></ul></div></section>
+<section class="band" id="q3"><div><p class="oral">Prolongement pour le grand oral</p>
+<h2>Question 3. Retrouve les tailles par le calcul</h2>
+<p class="regle">On connaît seulement le dessin, pas les tailles. On appelle <b><i class="x">x</i></b> le côté du plus petit carré et <b><i class="x">y</i></b> le côté du carré à sa droite. Trouve les autres côtés.</p>
+<div class="jeu"><div class="cote"><div id="c-q"></div><div class="bar choix" id="c-choix"></div><p class="mot" id="c-mot" role="status"></p><ul id="c-faits"></ul></div><svg class="plan" id="c-plan" role="img" aria-label="Rectangle recouvert par 9 carrés"></svg></div>
+<div class="demo" id="c-fin" hidden><h3>Ce qu’on a trouvé</h3><p>Avec <i class="x">x</i> = 1 et <i class="x">y</i> = 8, les côtés sont 1, 4, 7, 8, 9, 10, 14, 15 et 18 : ils sont tous différents, et le rectangle mesure 33 sur 32. C’est celui de la question 1 !</p><p>Cette méthode marche pour n’importe quel dessin. On essaie beaucoup de dessins, et on garde ceux qui donnent un carré : c’est ce qu’a fait l’ordinateur en 1978.</p></div></div></section>
+<section><div><h2>Et un cube, avec des cubes tous différents ?</h2>
+<p class="regle"><b>C’est impossible</b>, et la démonstration n’a besoin d’aucun calcul.</p>
+<div class="demo cube"><p>Suppose que ce soit possible, avec un nombre fini de cubes.</p>
+<ol><li>Les cubes posés au sol dessinent un carré recouvert par des carrés tous différents. Regarde <b>le plus petit</b>.</li>
+<li>Il n’est pas contre un bord. Sinon ses voisins, plus grands que lui, formeraient à côté de lui un couloir de sa largeur : il faudrait un carré encore plus petit pour le remplir.</li>
+<li>Il est donc entouré de cubes plus hauts que lui. Son dessus est le fond d’un puits.</li>
+<li>Ce fond doit être recouvert par des cubes tous différents, donc plus petits que lui. On regarde le plus petit d’entre eux, et tout recommence.</li></ol>
+<p>On trouverait ainsi des cubes de plus en plus petits, sans jamais s’arrêter. <b>C’est impossible avec un nombre fini de cubes.</b></p></div></div></section>
+<section class="band" id="ouvert"><div><div class="pb"><h2>Deux problèmes ouverts</h2>
+<ul><li><b>Onze carrés dans un carré.</b> Quel est le plus petit carré qui peut contenir 11 carrés de côté 1 ? La meilleure solution connue a un côté d’environ 3,877, et certains carrés y sont posés de travers. Peut-on faire mieux ? Personne ne le sait.</li>
+<li><b>Une infinité de rectangles.</b> On prend un rectangle de 1 sur <span class="fr"><span>1</span><span>2</span></span>, un de <span class="fr"><span>1</span><span>2</span></span> sur <span class="fr"><span>1</span><span>3</span></span>, un de <span class="fr"><span>1</span><span>3</span></span> sur <span class="fr"><span>1</span><span>4</span></span>, et ainsi de suite. La somme de toutes leurs aires vaut exactement 1. Peuvent-ils recouvrir un carré de côté 1 ? Personne ne le sait.</li></ul></div></div></section>
+<script src="decor/carres.js"></script></body></html>
