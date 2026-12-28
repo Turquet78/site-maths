@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Les chemins auto-évitants — M. Turquet</title>
-<meta name="description" content="Des chemins sur un quadrillage qui ne repassent jamais par le même point : tous les chemins d’une longueur donnée, dessinés un par un, et leur lien avec la percolation.">
+<meta name="description" content="Des chemins sur un quadrillage qui ne repassent jamais par le même point : trouve tous ceux d’une longueur donnée.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   /* Polices et encres du portail ; les algues de l’accueil (decor/algues.js) mènent ici. */
@@ -20,22 +20,13 @@ h1{font-size:clamp(26px,4vw,40px)}h2{font-size:clamp(21px,2.8vw,30px)}
 p{margin-block:0 14px}.t>p{max-width:68ch}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 .two p{margin:6px 0 0}
-canvas{display:block;width:100%}#stage{aspect-ratio:1}
-.mos{position:relative}#mark{position:absolute;border:2px solid var(--ink);pointer-events:none;border-radius:3px}#mos{cursor:pointer}
 .bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-block:14px 18px}
 button{font:inherit;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
-button[aria-pressed=true],#play{background:var(--b);border-color:var(--b);color:var(--bg)}
-#lens,#zone{display:flex;gap:4px;flex-wrap:wrap}#lens button{width:42px;padding:0}
+button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--bg)}
 :focus-visible{outline:3px solid var(--r);outline-offset:2px}
-label{display:flex;gap:8px;align-items:center}input{accent-color:var(--b);height:44px;width:150px}
-b.num{font-size:26px;line-height:1.1}
-#rows div{display:grid;grid-template-columns:2.2em minmax(0,1fr) 5.2em 6.4em;gap:10px;align-items:center;padding:3px 6px;font-variant-numeric:tabular-nums;text-align:right;border-radius:6px}
-#rows i{display:block;height:20px;background:var(--b);border-radius:0 4px 4px 0}#rows .on{background:var(--grid);font-weight:700}
-#rows .h{color:var(--soft);font-size:14px}#rows .h span:nth-child(2){text-align:left}
-#perc{height:clamp(280px,42vw,480px)}#p{width:min(300px,60vw)}
-@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}#lens button{width:38px}}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
 /* L'exercice (Turquet, décembre 2026) : finir le chemin, trouver tous les chemins d'une longueur */
-#lens,.lens{display:flex;gap:4px}.lens button{width:46px;padding:0}
+.lens{display:flex;gap:4px}.lens button{width:46px;padding:0}
 #exo ul{margin:0 0 10px;padding-left:1.3em}#exo .regle{margin:0 0 6px}
 #ex-svg{display:block;width:100%;max-height:min(62vh,440px);background:#fff;border:2px solid var(--bord);border-radius:14px;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
 #ex-mot{margin:0 0 8px;min-height:2.7em;line-height:1.35;font-size:1.25rem;font-weight:700;text-wrap:balance}#ex-mot.bien{color:var(--g)}#ex-mot.faux{color:var(--r)}
@@ -43,7 +34,8 @@ b.num{font-size:26px;line-height:1.1}
 #ex-vus svg{display:block;width:100%;aspect-ratio:1;background:#fff;border:2px solid var(--bord);border-radius:10px}#ex-vus svg.ici{border-color:var(--b);background:#e3ebff}
 /* Hugo Duminil-Copin */
 .cadre{background:#fff;border:2px solid var(--bord);border-radius:18px;padding:clamp(16px,3vw,30px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 34px;align-items:center}
-.cadre svg{display:block;width:100%;fill:none}.cadre .dit{border:2px solid var(--b);border-radius:14px;padding:12px 16px;font-size:1.3rem}.cadre .dit>b{display:block;font-family:'Kalam',cursive;color:#b23c20;font-size:1.15rem}
+.cadre figure{margin:0;max-width:400px}.cadre img{display:block;width:100%;height:auto;border-radius:14px}.cadre figcaption{margin-top:6px;font-size:1rem;line-height:1.35;color:var(--soft)}.cadre figcaption a{color:inherit}
+.ouvert p{font-size:1.35rem;max-width:60ch;margin:0}.cadre .dit{border:2px solid var(--b);border-radius:14px;padding:12px 16px;font-size:1.3rem}.cadre .dit>b{display:block;font-family:'Kalam',cursive;color:#b23c20;font-size:1.15rem}
 @media(max-width:640px){.cadre{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header><a href="./">← Accueil</a></header>
@@ -59,142 +51,15 @@ b.num{font-size:26px;line-height:1.1}
 <div class="bar"><button id="ex-undo">Effacer le dernier trait</button><button id="ex-aide">Indice</button></div></div>
 <div><p class="regle"><b>Tes chemins</b></p><div id="ex-vus"></div><div class="bar"><button id="ex-suite" hidden></button><button id="ex-zero" hidden>Recommencer cette longueur</button></div></div></div>
 </section>
-<section id="balayage" class="band"><div class="t"><h2>Les algues de l’accueil</h2>
-<p>Les algues de l’accueil passent par les 9 chemins de longueur 3 qui montent depuis le sable et peuvent le retoucher, sans le longer. Les voici, du plus à gauche au plus à droite : les trois segments pivotent, mais leur longueur ne change jamais.</p></div>
-<canvas id="arm" role="img" aria-label="Chemin de longueur 3 qui se déforme de gauche à droite" style="aspect-ratio:1.45;max-width:760px"></canvas>
-<canvas id="nine" role="img" aria-label="Les 9 chemins, de gauche à droite" style="aspect-ratio:9;max-width:760px;cursor:pointer"></canvas>
-<div style="max-width:760px"><input id="sw" type="range" min="0" max="8" step="0.01" value="0" aria-label="Position entre le chemin le plus à gauche et le plus à droite" style="width:100%">
-<div class="bar" style="margin-top:4px"><button id="swplay">Pause</button><button id="swprev">Chemin précédent</button><button id="swnext">Chemin suivant</button><span id="swsay"></span></div></div>
-</section>
-<section>
-<div class="t"><h2>Tous les chemins sans boucle</h2>
-<p>On part de l’origine et on avance d’un carreau à chaque pas, sans jamais repasser par un point déjà visité. On peut l’obliger à rester au-dessus de l’axe des abscisses : sans plus jamais le toucher après le départ, en pouvant le toucher mais pas le longer, ou en pouvant aussi le longer. L’animation essaie toutes les directions et range chaque chemin terminé dans la mosaïque.</p></div>
-<div class="bar"><div id="zone" role="group" aria-label="Zone autorisée"><button id="strict">Sans toucher l’axe</button><button id="touch">Axe autorisé, pas longé</button><button id="half">Axe autorisé</button><button id="full">Tout le plan</button></div><span id="ll">Longueur</span><div id="lens" role="group" aria-labelledby="ll"></div>
-<button id="play">Pause</button><button id="step">Pas suivant</button><button id="all">Tout afficher</button><button id="again">Recommencer</button>
-<label>Vitesse <input id="speed" type="range" min="0" max="100"></label></div>
-<div class="two"><div><canvas id="stage" role="img" aria-label="Chemin en cours de construction sur le quadrillage"></canvas><p id="say"></p></div>
-<div><div class="mos"><canvas id="mos" role="img" aria-label="Mosaïque de tous les chemins trouvés"></canvas><div id="mark" hidden></div></div><p><b class="num" id="found">0</b> <span id="of"></span></p><p><span id="leg"></span> Clique un chemin pour le revoir en grand.</p></div></div>
-</section>
-<section class="band"><div class="two"><div class="t"><h2>Éviter les boucles devient vite difficile</h2>
-<p>Au hasard, chaque pas a 4 directions possibles : il y a 4<sup>n</sup> marches de longueur n. La part de celles qui ne se recoupent jamais fond à mesure que n grandit.</p>
-<p>Dans tout le plan, si l’on interdit seulement le demi-tour, on compte 4 × 3 × 3 × 3 = 108 marches de longueur 4. Mais 8 d’entre elles referment un carré : il reste 100 chemins.</p>
-<p>Aucune formule exacte n’est connue pour ce nombre. On sait qu’il est multiplié, à la longue, par environ 2,638 à chaque pas.</p>
-<p>À partir de la longueur 7, un chemin peut s’enfermer lui-même : ses quatre voisins sont déjà visités.</p><button id="trap">Voir un chemin piégé</button></div>
-<div id="rows"></div></div></section>
-<section><div class="t"><h2>Le lien avec la percolation</h2>
-<p>Chaque arête du quadrillage est maintenant ouverte avec la probabilité p, sinon fermée. L’eau part du centre et ne passe que par les arêtes ouvertes. En <span style="color:var(--b)">bleu</span>, tout ce qu’elle atteint ; en <span style="color:var(--r)">rouge</span>, les chemins sans boucle de la longueur choisie en haut qui restent ouverts.</p></div>
-<div class="bar"><label>p = <b id="pv"></b><input id="p" type="range" min="0" max="100" value="45"></label><button id="draw">Nouveau tirage</button></div>
-<canvas id="perc" role="img" aria-label="Percolation sur le quadrillage"></canvas><p id="psay" style="margin-top:10px" aria-live="polite"></p>
-<div class="two" style="margin-top:22px"><div><h2>Pourquoi compter les chemins ?</h2><p>Un chemin de n arêtes est ouvert avec la probabilité pⁿ. S’il y a cₙ chemins, on en attend donc cₙ × pⁿ ouverts en moyenne. Comme cₙ grandit à peu près comme 2,638ⁿ, cette moyenne tend vers 0 dès que p &lt; 1/2,638 ≈ 0,379 : l’eau ne peut pas aller à l’infini.</p></div>
-<div><h2>Le vrai seuil est 1/2</h2><p>Ce comptage donne seulement une borne. Harry Kesten a démontré en 1980 que, sur le quadrillage infini, le seuil vaut exactement 1/2. Au-dessus, une composante ouverte infinie existe. Fais glisser p de 0,45 à 0,55 pour voir le changement.</p></div></div>
-</section>
-<section class="band"><div class="cadre"><div><h2>Hugo Duminil-Copin</h2>
+<section class="band"><div class="ouvert"><h2>Et une formule ?</h2>
+<p>On n’a pas trouvé de formule qui donne, en fonction de la longueur n, le nombre de chemins auto-évitants. Même avec l’IA, cela reste un <b>problème ouvert</b>.</p></div></section>
+<section><div class="cadre"><div><h2>Hugo Duminil-Copin</h2>
 <p>Mathématicien français, né en 1985. Il a reçu en 2022 la <b>médaille Fields</b>, l’une des plus hautes récompenses en mathématiques, pour ses travaux sur les changements d’état en physique, comme la percolation.</p>
 <p class="dit"><b>Ce qu’il a démontré sur les chemins auto-évitants</b>Sur un réseau en nid d’abeille, quand on ajoute un pas, le nombre de chemins est multiplié, à la longue, par exactement <math><msqrt><mrow><mn>2</mn><mo>+</mo><msqrt><mn>2</mn></msqrt></mrow></msqrt></math> ≈ 1,848.</p>
 <p>Il l’a démontré avec Stanislav Smirnov, dans un article paru en 2012. Le physicien Bernard Nienhuis avait trouvé ce nombre en 1982, mais personne n’avait su le prouver.</p>
 <p>Sur notre quadrillage à carreaux, le nombre qui joue ce rôle vaut environ 2,638. Sa valeur exacte est encore inconnue !</p></div>
-<svg viewBox="0 0 280 160" role="img" aria-label="Un chemin sans boucle sur un réseau en nid d’abeille"><path d="M-57 -11L-57 11M-57 -11L-38 -22M-57 11L-38 22M-57 55L-57 77M-57 55L-38 44M-57 77L-38 88M-57 121L-57 143M-57 121L-38 110M-57 143L-38 154M-38 -44L-38 -22M-38 -44L-19 -55M-38 -22L-19 -11M-38 22L-38 44M-38 22L-19 11M-38 44L-19 55M-38 88L-38 110M-38 88L-19 77M-38 110L-19 121M-38 154L-38 176M-38 154L-19 143M-38 176L-19 187M-19 -55L0 -44M-19 -11L-19 11M-19 -11L0 -22M-19 11L0 22M-19 55L-19 77M-19 55L0 44M-19 77L0 88M-19 121L-19 143M-19 121L0 110M-19 143L0 154M-19 187L0 176M0 -44L0 -22M0 -44L19 -55M0 -22L19 -11M0 22L0 44M0 22L19 11M0 44L19 55M0 88L0 110M0 88L19 77M0 110L19 121M0 154L0 176M0 154L19 143M0 176L19 187M19 -55L38 -44M19 -11L19 11M19 -11L38 -22M19 11L38 22M19 55L19 77M19 55L38 44M19 77L38 88M19 121L19 143M19 121L38 110M19 143L38 154M19 187L38 176M38 -44L38 -22M38 -44L57 -55M38 -22L57 -11M38 22L38 44M38 22L57 11M38 44L57 55M38 88L38 110M38 88L57 77M38 110L57 121M38 154L38 176M38 154L57 143M38 176L57 187M57 -55L76 -44M57 -11L57 11M57 -11L76 -22M57 11L76 22M57 55L57 77M57 55L76 44M57 77L76 88M57 121L57 143M57 121L76 110M57 143L76 154M57 187L76 176M76 -44L76 -22M76 -44L95 -55M76 -22L95 -11M76 22L76 44M76 22L95 11M76 44L95 55M76 88L76 110M76 88L95 77M76 110L95 121M76 154L76 176M76 154L95 143M76 176L95 187M95 -55L114 -44M95 -11L95 11M95 -11L114 -22M95 11L114 22M95 55L95 77M95 55L114 44M95 77L114 88M95 121L95 143M95 121L114 110M95 143L114 154M95 187L114 176M114 -44L114 -22M114 -44L133 -55M114 -22L133 -11M114 22L114 44M114 22L133 11M114 44L133 55M114 88L114 110M114 88L133 77M114 110L133 121M114 154L114 176M114 154L133 143M114 176L133 187M133 -55L152 -44M133 -11L133 11M133 -11L152 -22M133 11L152 22M133 55L133 77M133 55L152 44M133 77L152 88M133 121L133 143M133 121L152 110M133 143L152 154M133 187L152 176M152 -44L152 -22M152 -44L171 -55M152 -22L171 -11M152 22L152 44M152 22L171 11M152 44L171 55M152 88L152 110M152 88L171 77M152 110L171 121M152 154L152 176M152 154L171 143M152 176L171 187M171 -55L191 -44M171 -11L171 11M171 -11L191 -22M171 11L191 22M171 55L171 77M171 55L191 44M171 77L191 88M171 121L171 143M171 121L191 110M171 143L191 154M171 187L191 176M191 -44L191 -22M191 -44L210 -55M191 -22L210 -11M191 22L191 44M191 22L210 11M191 44L210 55M191 88L191 110M191 88L210 77M191 110L210 121M191 154L191 176M191 154L210 143M191 176L210 187M210 -55L229 -44M210 -11L210 11M210 -11L229 -22M210 11L229 22M210 55L210 77M210 55L229 44M210 77L229 88M210 121L210 143M210 121L229 110M210 143L229 154M210 187L229 176M229 -44L229 -22M229 -44L248 -55M229 -22L248 -11M229 22L229 44M229 22L248 11M229 44L248 55M229 88L229 110M229 88L248 77M229 110L248 121M229 154L229 176M229 154L248 143M229 176L248 187M248 -55L267 -44M248 -11L248 11M248 -11L267 -22M248 11L267 22M248 55L248 77M248 55L267 44M248 77L267 88M248 121L248 143M248 121L267 110M248 143L267 154M248 187L267 176M267 -44L267 -22M267 -44L286 -55M267 -22L286 -11M267 22L267 44M267 22L286 11M267 44L286 55M267 88L267 110M267 88L286 77M267 110L286 121M267 154L267 176M267 154L286 143M267 176L286 187M286 -55L305 -44M286 -11L286 11M286 -11L305 -22M286 11L305 22M286 55L286 77M286 55L305 44M286 77L305 88M286 121L286 143M286 121L305 110M286 143L305 154M286 187L305 176M305 -44L305 -22M305 -44L324 -55M305 -22L324 -11M305 22L305 44M305 22L324 11M305 44L324 55M305 88L305 110M305 88L324 77M305 110L324 121M305 154L305 176M305 154L324 143M305 176L324 187M324 -55L343 -44M324 -11L324 11M324 -11L343 -22M324 11L343 22M324 55L324 77M324 55L343 44M324 77L343 88M324 121L324 143M324 121L343 110M324 143L343 154M324 187L343 176M343 -44L343 -22M343 22L343 44M343 88L343 110M343 154L343 176" stroke="var(--bord)" stroke-width="1.5"/><path d="M38 88L38 110L57 121L76 110L95 121L114 110L133 121L152 110L152 88L133 77L114 88L95 77L76 88L57 77L57 55L76 44L95 55L114 44L133 55L152 44L171 55L171 77L191 88L191 110L210 121L229 110L229 88L210 77L210 55L229 44L229 22" stroke="var(--r)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="38" cy="88" r="6" fill="var(--r)" stroke="none"/></svg></div></section>
-<script>{
-const $=i=>document.getElementById(i),D=[[1,0],[0,-1],[-1,0],[0,1]],CN=['--b','--r','--g','--k'],fr=x=>x.toLocaleString('fr-FR');
-const T=[1, 1, 3, 7, 19, 49, 131, 339, 899, 2345, 6199],Q=[1, 1, 3, 9, 21, 53, 139, 359, 939, 2445, 6415],zone=()=>strict?', sans toucher l’axe':touch?', sans longer l’axe':half?', au-dessus de l’axe':'',hue=q=>CN[(strict||touch)&&q.length>1?q[1]:q[0]];
-const C=[1,4,12,36,100,284,780,2172,5916,16268,44100],H=[1, 3, 7, 19, 49, 131, 339, 899, 2345, 6199, 16225];
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let half=true,strict=true,touch=false,n=4,ev=[],paths=[],doneAt=[],loopsAt=[],pos=0,shown=0,playing=!still,rate=8,last=0,col={},cols=1,tile=1,use,seed=26,U=[],PW=61,PH=41;
-const probe=document.createElement('span');probe.hidden=true;document.body.append(probe);
-const colors=()=>{for(const v of[...CN,'--grid','--soft','--ink','--bg']){probe.style.color=`var(${v})`;col[v]=getComputedStyle(probe).color}};
-const fit=c=>{const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight,x=c.getContext('2d');c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);x.lineCap=x.lineJoin='round';return[x,w,h]};
-// Parcours en profondeur : chaque événement est un pas accepté (ok) ou une boucle refusée
-const build=()=>{ev=[];paths=[];doneAt=[];const seen=new Set(['0,0']);
- const go=(x,y,s)=>{if(s.length===n){paths.push([...s]);doneAt.push(ev.length-1);return}
-  D.forEach(([a,b],d)=>{if(s.length&&(s[s.length-1]+2)%4===d)return;const k=(x+a)+','+(y+b);if(half&&y+b>0||strict&&y+b===0||touch&&y===0&&y+b===0){ev.push([s.slice(),d,0,y+b>0?1:y?2:3]);return}
-   if(seen.has(k)){ev.push([s.slice(),d,0]);return}
-   seen.add(k);s.push(d);ev.push([s.slice(0,-1),d,1]);go(x+a,y+b,s);s.pop();seen.delete(k)})};
- go(0,0,[]);let l=0;loopsAt=ev.map(e=>l+=e[2]||e[3]?0:1)};
-const pts=s=>{let x=0,y=0;const r=[[0,0]];for(const d of s)r.push([x+=D[d][0],y+=D[d][1]]);return r};
-const line=(c,P,f)=>{c.beginPath();P.forEach((q,i)=>c[i?'lineTo':'moveTo'](...f(q)));c.stroke()};
-const ek=(a,b)=>[a,b].map(String).sort().join('|');
-const layoutMos=()=>{const w=$('mos').clientWidth;cols=Math.min(Math.ceil(Math.sqrt(paths.length*(half?1.7:1))),Math.floor(w/11));tile=w/cols;$('mos').style.height=Math.ceil(paths.length/cols)*tile+'px';shown=0;use=new Map();mx=fit($('mos'))[0]};
-let mx;
-const addTile=i=>{const P=pts(paths[i]),X=P.map(q=>q[0]),Y=P.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
- const s=.74*tile/Math.max(x1-x0,y1-y0,n*.6),cx=(i%cols+.5)*tile,cy=(Math.floor(i/cols)+.5)*tile,f=q=>[cx+(q[0]-(x0+x1)/2)*s,cy+(q[1]-(y0+y1)/2)*s];
- mx.strokeStyle=mx.fillStyle=col[hue(paths[i])];mx.lineWidth=Math.max(1,Math.min(3,tile/14));line(mx,P,f);
- if(tile>16){mx.beginPath();mx.arc(...f([0,0]),tile/18,0,7);mx.fill()}
- for(let j=1;j<P.length;j++){const k=ek(P[j-1],P[j]);use.set(k,(use.get(k)||0)+1)}};
-const render=()=>{const i=pos>=ev.length?doneAt[doneAt.length-1]:Math.floor(pos),fr1=pos>=ev.length?1:Math.min(1,(pos-i)*1.6),e=ev[i];
- let done=0;{let a=0,b=doneAt.length;while(a<b){const m=a+b>>1;doneAt[m]<i||doneAt[m]===i&&fr1>=1?a=m+1:b=m}done=a}
- if(done<shown)layoutMos();while(shown<done)addTile(shown++);
- const m=$('mark');m.hidden=!done;if(done){m.style.cssText=`left:${((done-1)%cols)*tile}px;top:${Math.floor((done-1)/cols)*tile}px;width:${tile}px;height:${tile}px`}
- $('stage').style.aspectRatio=half?(2*n+1.4)/(n+2):1;const [c,w,h]=fit($('stage')),s=w/(2*n+1.4),oy=half?h-1.3*s:w/2,f=q=>[w/2+q[0]*s,oy+q[1]*s];
- if(half){c.fillStyle=col['--grid'];c.globalAlpha=.45;c.fillRect(0,oy,w,h);c.globalAlpha=1}
- c.strokeStyle=col['--grid'];c.lineWidth=1;for(let k=-n-1;k<=n+1;k++){const a=w/2+k*s,b=oy+k*s;c.beginPath();c.moveTo(a,0);c.lineTo(a,h);c.moveTo(0,b);c.lineTo(w,b);c.stroke()}
- if(half){c.strokeStyle=col['--ink'];c.lineWidth=2;c.beginPath();c.moveTo(0,oy);c.lineTo(w,oy);c.moveTo(w-9,oy-6);c.lineTo(w-1,oy);c.lineTo(w-9,oy+6);c.stroke()}
- const top=Math.max(1,...use.values());c.strokeStyle=col['--soft'];c.lineWidth=Math.max(3,s*.13);
- for(const[k,v]of use){c.globalAlpha=.1+.4*Math.sqrt(v/top);line(c,k.split('|').map(q=>q.split(',').map(Number)),f)}c.globalAlpha=1;
- const P=pts(e[0]),A=P[P.length-1],B=[A[0]+D[e[1]][0]*fr1,A[1]+D[e[1]][1]*fr1],first=hue([...e[0],e[1]]);
- c.strokeStyle=c.fillStyle=col[first];c.lineWidth=Math.max(4,s*.17);
- if(e[2])line(c,[...P,B],f);else{line(c,P,f);c.setLineDash([2,c.lineWidth*1.8]);line(c,[A,B],f);c.setLineDash([])}
- for(const q of P){c.beginPath();c.arc(...f(q),Math.max(4,s*.13),0,7);c.fill()}
- if(e[2]){c.beginPath();c.arc(...f(B),Math.max(5,s*.18),0,7);c.fill()}else{const[x,y]=f([A[0]+D[e[1]][0],A[1]+D[e[1]][1]]),r=s*.26;c.strokeStyle=col['--ink'];c.lineWidth=3;c.beginPath();c.arc(x,y,r,0,7);c.stroke();c.beginPath();c.moveTo(x-r*.7,y-r*.7);c.lineTo(x+r*.7,y+r*.7);c.stroke()}
- c.strokeStyle=col['--ink'];c.lineWidth=2.5;c.beginPath();c.arc(w/2,oy,Math.max(7,s*.24),0,7);c.stroke();
- const len=e[0].length+e[2];$('say').textContent=pos>=ev.length?`Terminé : les ${fr(paths.length)} chemins sont tracés, ${fr(loopsAt[ev.length-1])} boucle${loopsAt[ev.length-1]>1?'s refusées':' refusée'}. En gris, toutes les arêtes utilisées.`:e[3]?['','Refusé : ce pas passe sous l’axe des abscisses.','Refusé : ce pas retouche l’axe des abscisses.','Refusé : ce pas longe l’axe des abscisses.'][e[3]]:!e[2]?'Refusé : ce pas revient sur un point du chemin et ferme une boucle.':len===n?(trapped([...e[0],e[1]])?'Chemin complet, mais piégé : ses quatre voisins sont déjà visités.':'Chemin complet, rangé dans la mosaïque.'):`Pas ${len} sur ${n}.`;
- $('found').textContent=fr(done);$('of').textContent=`chemin${done>1?'s':''} sur ${fr(paths.length)} de longueur ${n}${zone()}`;$('play').textContent=playing?'Pause':'Lecture'};
-const trapped=s=>{const P=pts(s),S=new Set(P.map(String)),[x,y]=P[P.length-1];return D.every(([a,b])=>S.has([x+a,y+b].join()))};
-const setRate=r=>{rate=r;$('speed').value=100*Math.log(r)/Math.log(600)};
-const setN=k=>{n=k;$('strict').setAttribute('aria-pressed',strict);$('touch').setAttribute('aria-pressed',touch);$('half').setAttribute('aria-pressed',half&&!strict&&!touch);$('leg').textContent=`La couleur indique la direction du ${(strict||touch)&&n>1?'deuxième':'premier'} pas.`;$('full').setAttribute('aria-pressed',!half);build();layoutMos();pos=still?ev.length:0;setRate(Math.min(600,Math.max(2.5,ev.length/28)));
- $('lens').innerHTML=[1,2,3,4,5,6,7].map(i=>`<button data-n="${i}" aria-label="Longueur ${i}" aria-pressed="${i===n}">${i}</button>`).join('');
- $('rows').innerHTML=`<div class="h"><span>n</span><span>part des marches sans boucle${zone()}</span><span></span><span>chemins</span></div>`+(strict?T:touch?Q:half?H:C).slice(1).map((c,i)=>{const q=100*c/4**(i+1);return`<div class="${i+1===n?'on':''}"><span>${i+1}</span><i style="width:${q}%"></i><span>${q.toLocaleString('fr-FR',{maximumFractionDigits:1})} %</span><span>${fr(c)}</span></div>`}).join('');render();perc()};
-const tick=t=>{const dt=Math.min(.1,(t-last)/1000);last=t;if(swp){sw+=dir*dt*.55;if(sw>=8){sw=8;dir=-1}if(sw<=0){sw=0;dir=1}arm()}if(playing){pos+=dt*rate;if(pos>=ev.length){pos=ev.length;playing=false}render()}requestAnimationFrame(tick)};
-// Percolation : un nombre u par arête, fixe tant qu'on ne retire pas ; l'arête est ouverte si u < p
-const roll=()=>{let a=seed;const R=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};U=Array.from({length:PW*PH*2},R)};
-const u=(x,y,d)=>{if(d===2){x--;d=0}if(d===1){y--;d=3}return x<0||y<0||x>=PW||y>=PH||(d?y===PH-1:x===PW-1)?2:U[2*(y*PW+x)+(d?1:0)]};
-const perc=()=>{const p=$('p').value/100,[c,w,h]=fit($('perc')),s=Math.max(w/(PW-1),h/(PH-1)),X=PW>>1,Y=PH>>1,f=(x,y)=>[w/2+(x-X)*s,h/2+(y-Y)*s];
- const seen=new Set([Y*PW+X]),q=[[X,Y]];let edge=false;const vis=(x,y)=>{const[a,b]=f(x,y);return a>=0&&b>=0&&a<=w&&b<=h};
- while(q.length){const[x,y]=q.pop();if(!vis(x,y)||!x||!y||x===PW-1||y===PH-1)edge=true;for(let d=0;d<4;d++)if(u(x,y,d)<p){const a=x+D[d][0],b=y+D[d][1],k=b*PW+a;if(!seen.has(k)){seen.add(k);q.push([a,b])}}}
- const seg=(test,color,lw)=>{c.strokeStyle=color;c.lineWidth=lw;c.beginPath();for(let y=0;y<PH;y++)for(let x=0;x<PW;x++)for(const d of[0,3])if(u(x,y,d)<p&&test(x,y)){c.moveTo(...f(x,y));c.lineTo(...f(x+D[d][0],y+D[d][1]))}c.stroke()};
- seg((x,y)=>!seen.has(y*PW+x),col['--grid'],Math.max(1.5,s*.12));seg((x,y)=>seen.has(y*PW+x),col['--b'],Math.max(2,s*.2));
- let open=0;c.strokeStyle=col['--r'];c.lineWidth=Math.max(2.5,s*.3);c.beginPath();
- for(const P of paths){let x=X,y=Y;if(P.every(d=>{const o=u(x,y,d)<p;x+=D[d][0];y+=D[d][1];return o})){open++;c.moveTo(...f(X,Y));let a=X,b=Y;for(const d of P)c.lineTo(...f(a+=D[d][0],b+=D[d][1]))}}c.stroke();
- c.fillStyle=col['--ink'];c.beginPath();c.arc(...f(X,Y),Math.max(4,s*.35),0,7);c.fill();
- const E=paths.length*p**n;$('pv').textContent=p.toLocaleString('fr-FR',{minimumFractionDigits:2});
- $('psay').textContent=`${open?fr(open):'Aucun'} chemin${open>1?'s':''} de longueur ${n} ouvert${open>1?'s':''} sur ${fr(paths.length)}${half?` (${zone().slice(2)})`:''} ; en moyenne, on en attend ${E.toLocaleString('fr-FR',{maximumFractionDigits:E<10?2:0})}. L’eau ${edge?'atteint le bord du cadre':'reste enfermée près du centre'}.`};
-$('lens').onclick=e=>{const k=+e.target.dataset.n;if(k){playing=!still;setN(k);$('lens').children[k-1].focus()}};
-for(const z of['strict','touch','half','full'])$(z).onclick=()=>{half=z!=='full';strict=z==='strict';touch=z==='touch';playing=!still;setN(n)};
-$('play').onclick=()=>{if(!playing&&pos>=ev.length)pos=0;playing=!playing;render()};
-$('step').onclick=()=>{playing=false;const i=Math.floor(pos);pos=Math.min(ev.length,pos-i<.64?i+.65:i+1.65);render()};
-$('all').onclick=()=>{playing=false;pos=ev.length;render()};$('again').onclick=()=>{pos=0;playing=true;render()};
-$('speed').oninput=e=>rate=600**(e.target.value/100);
-const jump=i=>{playing=false;pos=doneAt[i]+.65;render()};
-$('mos').onclick=e=>{const r=$('mos').getBoundingClientRect(),i=Math.floor((e.clientY-r.top)/tile)*cols+Math.floor((e.clientX-r.left)/tile);if(i<shown)jump(i)};
-$('trap').onclick=()=>{strict=touch=false;setN(7);jump(paths.findIndex(trapped));$('stage').scrollIntoView({block:'center',behavior:still?'auto':'smooth'})};
-$('p').oninput=perc;$('draw').onclick=()=>{seed=Math.random()*1e9|0;roll();perc()};
-// Balayage : direction (en degrés) des trois segments, du chemin le plus à gauche au plus à droite
-const W9=[[90,180,270],[90,180,180],[90,180,90],[90,90,180],[90,90,90],[90,90,0],[90,0,90],[90,0,0],[90,0,-90]],
- NM=a=>a.map(t=>({90:'haut',180:'gauche',0:'droite'})[t]||'bas').join(', ');
-let sw=0,swp=!still,dir=1;
-const chain=a=>{let x=0,y=0;return[[0,0],...a.map(t=>{const q=t*Math.PI/180;return[x+=Math.cos(q),y+=Math.sin(q)]})]};
-const angles=t=>{const i=Math.min(7,Math.floor(t)),f=Math.max(0,Math.min(1,(t-i-.15)/.7)),g=f*f*(3-2*f);return W9[i].map((a,j)=>a+(W9[i+1][j]-a)*g)};
-const arm=()=>{const[c,w,h]=fit($('arm')),s=Math.min(w/5.2,h/3.9),oy=h-.5*s,f=q=>[w/2+q[0]*s,oy-q[1]*s];
- c.fillStyle=col['--grid'];c.globalAlpha=.45;c.fillRect(0,oy,w,h);c.globalAlpha=1;c.strokeStyle=col['--grid'];c.lineWidth=1;
- for(let k=-9;k<=9;k++){const a=w/2+k*s,b=oy-k*s;c.beginPath();c.moveTo(a,0);c.lineTo(a,h);c.moveTo(0,b);c.lineTo(w,b);c.stroke()}
- c.strokeStyle=col['--ink'];c.lineWidth=2;c.beginPath();c.moveTo(0,oy);c.lineTo(w,oy);c.moveTo(w-9,oy-6);c.lineTo(w-1,oy);c.lineTo(w-9,oy+6);c.stroke();
- const tr=[];for(let t=0;t<sw;t+=.02)tr.push(chain(angles(t))[3]);const P=chain(angles(sw));tr.push(P[3]);
- c.strokeStyle=col['--r'];c.globalAlpha=.5;c.lineWidth=2.5;line(c,tr,f);c.globalAlpha=1;
- c.strokeStyle=c.fillStyle=col['--b'];c.lineWidth=s*.13;line(c,P,f);for(const q of P){c.beginPath();c.arc(...f(q),s*.1,0,7);c.fill()}
- c.fillStyle=col['--r'];c.beginPath();c.arc(...f(P[3]),s*.13,0,7);c.fill();c.strokeStyle=col['--ink'];c.lineWidth=2.5;c.beginPath();c.arc(...f([0,0]),s*.18,0,7);c.stroke();
- const[d,u]=fit($('nine')),z=u/9,near=Math.round(sw),on=Math.abs(sw-near)<=.151;
- W9.forEach((a,i)=>{const Q=chain(a),X=Q.map(q=>q[0]),Y=Q.map(q=>q[1]),mx=(Math.min(...X)+Math.max(...X))/2,my=(Math.min(...Y)+Math.max(...Y))/2,k=z*.23,e=q=>[(i+.5)*z+(q[0]-mx)*k,z/2-(q[1]-my)*k];
-  d.strokeStyle=d.fillStyle=col[i===near&&on?'--b':'--soft'];d.lineWidth=Math.max(2,z/26);line(d,Q,e);d.beginPath();d.arc(...e([0,0]),z/20,0,7);d.fill();if(i===near&&on){d.strokeStyle=col['--ink'];d.lineWidth=2;d.strokeRect(i*z+2,2,z-4,z-4)}});
- $('sw').value=sw;$('swplay').textContent=swp?'Pause':'Lecture';$('swsay').textContent=on?`Chemin ${near+1} sur 9 : ${NM(W9[near])}`:`Du chemin ${Math.floor(sw)+1} au chemin ${Math.floor(sw)+2}`};
-const swTo=t=>{swp=false;sw=Math.max(0,Math.min(8,t));arm()};
-$('sw').oninput=e=>swTo(+e.target.value);$('swprev').onclick=()=>swTo(Math.ceil(sw-.01)-1);$('swnext').onclick=()=>swTo(Math.floor(sw+.01)+1);
-$('swplay').onclick=()=>{swp=!swp;if(swp&&sw>=8){sw=0;dir=1}arm()};
-$('nine').onclick=e=>{const b=$('nine').getBoundingClientRect();swTo(Math.floor((e.clientX-b.left)/b.width*9))};
-const redo=()=>{colors();arm();layoutMos();render();perc()};
-const start=d=>{d=d||{};colors();if(d.seed)seed=d.seed;if(d.p!=null)$('p').value=d.p;if(d.sw!=null){sw=d.sw;swp=!!d.swp}arm();roll();half=touch=true;strict=false;setN(d.n||4);if(d.pos!=null){pos=Math.min(d.pos,ev.length);playing=!!d.playing;setRate(d.rate);render()}
- let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W){W=innerWidth;redo()}});
- requestAnimationFrame(t=>{last=t;tick(t)})};
-start();
-}</script>
+<figure><img src="decor/duminil-copin.jpg" width="400" height="266" alt="Hugo Duminil-Copin devant un tableau couvert de formules"><figcaption>Hugo Duminil-Copin en 2014. Photo : Tatjana Ruf, <a href="https://opc.mfo.de/detail?photo_id=18812">Archives of the Mathematisches Forschungsinstitut Oberwolfach</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.fr">CC BY-SA 2.0 DE</a>.</figcaption></figure>
+</div></section>
 <script>{
 /* L'élève finit le chemin commencé par un trait vertical. Règle : jamais deux fois le même point, jamais
    sous l'axe, et l'axe touché une seule fois au plus après le départ (donc jamais longé).
