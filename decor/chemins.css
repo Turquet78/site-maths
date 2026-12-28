@@ -59,3 +59,6 @@ button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--
 .regles img{display:block;width:100%;height:auto;border-radius:14px}
 .regles{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px;align-items:start}.regles figure{margin:0}.regles figcaption{margin-top:8px;font-size:1.2rem;line-height:1.4}@media(max-width:640px){.regles{grid-template-columns:minmax(0,1fr)}}
 .regles.trois{grid-template-columns:repeat(3,minmax(0,1fr))}.regles.trois p{grid-column:1/-1;margin:0;font-size:1.15rem;max-width:75ch}@media(max-width:640px){.regles.trois{grid-template-columns:minmax(0,1fr)}.regles.trois img{max-width:300px}}
+/* les quotients, à côté du tableau des nombres de chemins */
+.cote{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;margin:14px 0 20px}.cote table{margin:0;flex:none}.quot{flex:1 1 17rem;border-left:4px solid var(--b);padding-left:18px}.quot p,.quot ul{font-size:1.25rem;margin:0}.quot ul{padding-left:1.2em}.quot li{margin:6px 0}
+.quot math{font-size:1.35em}
