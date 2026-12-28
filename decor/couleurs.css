@@ -9,6 +9,5 @@
 .palette .gomme{width:auto;padding:0 14px;border-radius:25px;--t:#fff;color:var(--ink)}
 .mot{font-weight:700;font-size:1.25rem;line-height:1.35;min-height:4.1em;margin:18px 0 0}.mot.bien{color:var(--g)}.mot.faux{color:var(--r)}.mot.presque{color:#9a4a00}
 button.plein{background:#b23c20;border-color:#b23c20;color:#fff}button:disabled{opacity:.45;cursor:default}
-.theo{border:2px solid var(--b);border-radius:14px;padding:14px 20px;font-size:1.5rem;margin:14px 0;max-width:46rem}.theo b{display:block;font:700 1.2rem 'Kalam',cursive;color:#b23c20}
 .dates{list-style:none;padding:0;margin:18px 0;max-width:46rem}.dates li{display:grid;grid-template-columns:4rem 1fr;gap:12px;padding:8px 0;border-top:1.5px solid var(--grid)}.dates b{color:var(--b);font-size:1.3rem;line-height:1.3}
 @media(max-width:760px){.jeu{grid-template-columns:minmax(0,1fr);gap:12px}.mot{min-height:2.8em;margin-top:12px}.palette button{width:44px;height:44px}.cote .bar{margin-block:10px 4px}.jeu canvas{margin-inline:auto}}
