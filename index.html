@@ -1129,6 +1129,23 @@ function fondAccueil(oui){
   if(window.RECIF && (!oui || document.getElementById("app").querySelector(".vue-accueil"))) RECIF[oui?"ouvrir":"fermer"]();
   if(!oui) c.remove("recif"); else if(!c.contains("lagon")) c.add("recif");
 }
+/* La force de l'appareil : 0, tout ; 1, le récif en 3D avec moins de points ; 2, une image du récif,
+   sans aucun calcul (Turquet, décembre 2026). Sans carte graphique, 2 d'emblée ; sinon recif.js
+   mesure et le range ici, pour les visites suivantes. Remesuré après 14 jours : la lenteur
+   pouvait être passagère. */
+const ALLEGE={
+  niveau:0,
+  lire(){
+    try{ const m=JSON.parse(localStorage.getItem("recifAllege")); if(m && Date.now()-m.t<14*864e5) this.niveau=m.n; }catch(e){}
+    if(this.niveau<2) try{
+      const g=document.createElement("canvas").getContext("webgl",{failIfMajorPerformanceCaveat:true});
+      const x=g && g.getExtension("WEBGL_debug_renderer_info");
+      if(!g || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER))) this.niveau=2;
+      if(g) g.getExtension("WEBGL_lose_context")?.loseContext();
+    }catch(e){}
+  },
+  ranger(n){ try{ localStorage.setItem("recifAllege",JSON.stringify({n,t:Date.now()})); }catch(e){} }
+};
 function recifAccueil(){
   if(window.RECIF){ fondAccueil(true); return; }
   if(document.getElementById("recif-js")) return;
@@ -1182,6 +1199,7 @@ function router(){
       const v=app.querySelector(".vue-accueil"); v.classList.add("classes-la");
       /* une figure en panne n'empêche jamais de choisir sa classe */
       try{ animerAccueil(v); }catch(e){ console.error(e); }
+      if(!window.RECIF) ALLEGE.lire();
       recifAccueil(); classesAccueil(); enigmeAccueil(); alguesAccueil(); });
     return; }
   if(sub==="fiches"){

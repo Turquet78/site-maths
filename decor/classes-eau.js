@@ -117,7 +117,7 @@ function equiper(a,vif){
   const boite=document.createElement('span'),fin=new AbortController(),ecoute={signal:fin.signal};boite.className='eau';boite.setAttribute('aria-hidden','true');
   boite.style.inset=-(M+(parseFloat(getComputedStyle(a).borderTopWidth)||0))+'px';a.appendChild(boite);
   const photo=a.querySelector('img');
-  let gl=null,U={},c=null,k=null,taille='',vise=1,v=1,z=1,ouv=0,fil=1,vit=.85,ferme=-1e9,id=0,av=0,choc=-1e9,vu=true,lent=0,allege=0,P=[-999,-999];
+  let gl=null,U={},c=null,k=null,taille='',vise=1,v=1,z=1,ouv=0,fil=1,vit=.85,ferme=-1e9,id=0,av=0,choc=-1e9,vu=true,lent=0,allege=ALLEGE.niveau>1?2:0,P=[-999,-999];
   /* le bloc tel qu'il est à l'écran ; .dessous, qui le cache, est ôté le temps de lire son cadre */
   function copie(d){
     const W=c.width,H=c.height;k=k||document.createElement('canvas');if(k.width!==W||k.height!==H){k.width=W;k.height=H}
@@ -214,6 +214,7 @@ function equiper(a,vif){
 }
 window.CLASSES_EAU={ouvrir(racine){
   racine.querySelectorAll('a.classe').forEach(a=>equiper(a,0));
+  if(ALLEGE.niveau>1)return;   /* appareil lent : les classes seules, l'eau immobile ; la figure et les cadres restent au sec */
   const f=racine.querySelector('.figures'),e=racine.querySelector('.enigme:not([hidden])');   /* l'énigme arrive par son propre fichier */
   if(f)equiper(f,2);if(e)equiper(e,1);
   racine.querySelectorAll('.algues>div,.valeurs').forEach(c=>equiper(c,.5));
