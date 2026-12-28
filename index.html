@@ -3,12 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>M. Turquet — Mathématiques au lycée</title>
-<meta name="description" content="Cours, fiches d'exercices, devoirs et exercices interactifs de mathématiques pour la Seconde, la Première et la Terminale, par M. Turquet, professeur au lycée.">
+<!-- la page est claire : ni le navigateur ni une extension ne doit l'assombrir -->
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<title>Math974 — M. Turquet, mathématiques au lycée</title>
+<meta name="description" content="Math974 : cours, fiches d'exercices, devoirs et exercices interactifs de mathématiques pour la Seconde, la Première et la Terminale, par M. Turquet, professeur au lycée.">
 <link rel="canonical" href="https://math974.fr/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="M. Turquet — Mathématiques au lycée">
-<meta property="og:description" content="Cours, fiches d'exercices, devoirs et exercices interactifs de mathématiques pour la Seconde, la Première et la Terminale.">
+<meta property="og:title" content="Math974 — M. Turquet, mathématiques au lycée">
+<meta property="og:description" content="Math974 : cours, fiches d'exercices, devoirs et exercices interactifs de mathématiques pour la Seconde, la Première et la Terminale.">
 <meta property="og:url" content="https://math974.fr/">
 <!-- l'écriture des noms de classe et des textes, demandée avant tout le reste -->
 <link rel="preload" as="font" type="font/woff2" href="polices/kalam-700-latin.woff2" crossorigin>
@@ -52,7 +55,7 @@ if(!location.hash.replace(/^#\/?/,"")){
     --serif:'Patrick Hand',cursive; --sans:'Patrick Hand',cursive;
     --barre:rgba(247,246,241,.9);
     --ombre:rgba(30,42,74,.35); --sur-couleur:#ffffff;
-    color-scheme:light;
+    color-scheme:only light;
   }
   /* Du portail aux exercices interactifs (même origine), les deux pages se
      fondent l'une dans l'autre ; un navigateur qui ne le connaît pas change
@@ -1163,11 +1166,11 @@ function fondAccueil(oui){
 /* La force de l'appareil : 0, tout ; 1, le récif en 3D avec moins de points ; 2, une image du récif,
    sans aucun calcul (Turquet, décembre 2026). Sans carte graphique, 2 d'emblée ; sinon recif.js
    mesure et le range ici, pour les visites suivantes. Remesuré après 14 jours : la lenteur
-   pouvait être passagère. */
+   pouvait être passagère. La clé a changé en décembre 2026 : l'ancienne gardait l'image après un seul à-coup. */
 const ALLEGE={
   niveau:0,
   lire(){
-    try{ const m=JSON.parse(localStorage.getItem("recifAllege")); if(m && Date.now()-m.t<14*864e5) this.niveau=m.n; }catch(e){}
+    try{ const m=JSON.parse(localStorage.getItem("recifAllege2")); if(m && Date.now()-m.t<14*864e5) this.niveau=m.n; }catch(e){}
     if(this.niveau<2) try{
       const g=document.createElement("canvas").getContext("webgl",{failIfMajorPerformanceCaveat:true});
       const x=g && g.getExtension("WEBGL_debug_renderer_info");
@@ -1175,7 +1178,7 @@ const ALLEGE={
       if(g) g.getExtension("WEBGL_lose_context")?.loseContext();
     }catch(e){}
   },
-  ranger(n){ try{ localStorage.setItem("recifAllege",JSON.stringify({n,t:Date.now()})); }catch(e){} }
+  ranger(n){ try{ localStorage.setItem("recifAllege2",JSON.stringify({n,t:Date.now()})); }catch(e){} }
 };
 function recifAccueil(){
   if(window.RECIF){ fondAccueil(true); return; }

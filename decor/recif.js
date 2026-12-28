@@ -131,6 +131,8 @@ function recifImage(){
   genre('recif');FD.innerHTML='<img class="toile mer" alt="">'+TOILE();
   const i=FD.querySelector('.mer');i.style.objectFit='cover';i.onload=()=>i.classList.add('prete');i.src=`decor/recif-${innerHeight>innerWidth?'haut':'large'}.webp`;
   return bancReel()}
+/* La visite d'avant a-t-elle figé ? Range la réponse de celle-ci ; après deux de suite, on repart de zéro */
+function figeeAvant(oui){try{const a=!!localStorage.getItem('recifFige');if(oui&&!a)localStorage.setItem('recifFige','1');else localStorage.removeItem('recifFige');return a}catch(e){return false}}
 function recif(){
   if(ALLEGE.niveau>1)return recifImage();
   genre('recif');FD.innerHTML='<canvas class="toile mer"></canvas>'+TOILE();
@@ -147,9 +149,10 @@ function recif(){
   const N=24;let uQ,uT,id=0,etape=0,av=0,der=0,som=0,nb=0,fini=false;const fin=bancReel();
   const eau=t=>{G.uniform1f(uT,t);G.drawArrays(G.TRIANGLES,0,3)};
   const bande=()=>{const q=etape/N|0,y=Math.floor((etape%N)*h/N);G.useProgram(p1);G.uniform1f(uQ,q);G.bindFramebuffer(G.FRAMEBUFFER,cibles[q]);G.enable(G.SCISSOR_TEST);G.scissor(0,y,w,Math.ceil(h/N)+1);G.drawArrays(G.TRIANGLES,0,3);
-    if(++etape===2*N){G.disable(G.SCISSOR_TEST);G.bindFramebuffer(G.FRAMEBUFFER,null);G.useProgram(p2);G.uniform1i(G.getUniformLocation(p2,'A'),0);G.uniform1i(G.getUniformLocation(p2,'B'),1);eau(9);cv.classList.add('prete')}};
-  /* la page figée plus de 0,7 s par la préparation : la prochaine visite prendra l'image */
-  let vue=0,fige=false;const guet=t=>{if(vue&&t-vue>700&&!fige){fige=true;ALLEGE.ranger(2)}vue=t},cachee=()=>{vue=der=0;som=nb=0};
+    if(++etape===2*N){G.disable(G.SCISSOR_TEST);G.bindFramebuffer(G.FRAMEBUFFER,null);G.useProgram(p2);G.uniform1i(G.getUniformLocation(p2,'A'),0);G.uniform1i(G.getUniformLocation(p2,'B'),1);eau(9);cv.classList.add('prete');if(!fige)figeeAvant(false)}};
+  /* la page figée plus de 0,7 s par la préparation, deux visites de suite : la prochaine prendra
+     l'image. Une seule fois ne prouve rien : au premier chargement, tout arrive ensemble */
+  let vue=0,fige=false;const guet=t=>{if(vue&&t-vue>700&&!fige){fige=true;if(figeeAvant(true))ALLEGE.ranger(2)}vue=t},cachee=()=>{vue=der=0;som=nb=0};
   document.addEventListener('visibilitychange',cachee);
   const attendre=t=>{if(fini)return;guet(t);
     if(para&&!G.isContextLost()&&![p1,p2].every(p=>G.getProgramParameter(p,para.COMPLETION_STATUS_KHR))){id=requestAnimationFrame(attendre);return}
@@ -158,8 +161,9 @@ function recif(){
     uQ=G.getUniformLocation(p1,'quoi');uT=G.getUniformLocation(p2,'T');id=requestAnimationFrame(tr)};
   const tr=t=>{if(fini)return;id=requestAnimationFrame(tr);if(etape<2*N){guet(t);bande();der=0;return}
     if(CALME){cancelAnimationFrame(id);return}
-    /* trop lent ? on allège (les pauses d'un onglet caché ne comptent pas) */
-    if(der&&++nb>8){som+=t-der;if(som>2000){const m=som/(nb-8);if(m>42){ALLEGE.niveau=fige||m>90?2:ALLEGE.niveau+1;ALLEGE.ranger(ALLEGE.niveau);relancer();return}som=0;nb=8}}der=t;
+    /* trop lent ? on allège (les pauses d'un onglet caché ne comptent pas ;
+       une image très en retard compte pour 0,25 s : un seul à-coup ne condamne pas l'appareil) */
+    if(der&&++nb>8){som+=Math.min(250,t-der);if(som>2000){const m=som/(nb-8);if(m>42){ALLEGE.niveau=fige||m>90?2:ALLEGE.niveau+1;ALLEGE.ranger(ALLEGE.niveau);relancer();return}som=0;nb=8}}der=t;
     if(t-av<30)return;av=t;eau(9+t/1000)};
   id=requestAnimationFrame(attendre);
   cv.addEventListener('webglcontextlost',x=>{x.preventDefault();if(!fini)setTimeout(()=>{if(!fini){pertes++;relancer()}},400)});
