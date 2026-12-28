@@ -138,7 +138,7 @@ if(!location.hash.replace(/^#\/?/,"")){
   @media (prefers-reduced-motion:reduce){.rayon,.algue,.tortue,.nageoire,.bulles i{animation:none}.mer{transition:none}}
   /* Les algues (decor/algues.js), sous le dessin par des cercles, enracinées dans leur explication */
   .algues{margin-top:1.6rem}
-  .algues canvas{display:block;width:calc(100% + 3rem);height:clamp(150px,24vw,230px);margin:0 -1.5rem;pointer-events:none}
+  .algues canvas{display:block;width:calc(100% + 3rem);height:clamp(150px,24vw,230px);margin:0 -1.5rem -12px;pointer-events:none}
   .algues>div{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.5rem;background:rgba(255,255,255,.95);border-radius:18px;padding:1.1rem 1.5rem 1.2rem}
   .algues p{flex:1 1 24rem;min-width:0;font-size:1.2rem;line-height:1.4;text-wrap:pretty}
   .algues a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem 1rem;border-radius:12px;background:#b23c20;color:#fff;font:700 1.1rem var(--craie);text-decoration:none}
@@ -207,7 +207,7 @@ if(!location.hash.replace(/^#\/?/,"")){
   a.classe{text-decoration:none;transition:transform .15s ease}
   a.classe:hover{transform:translateY(-3px);background:var(--plein)}
   a.classe:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
-  /* Les classes, la figure et l'énigme sous l'eau (decor/classes-eau.js pose .eau-ok s'il a pu démarrer) : la toile
+  /* Les classes, la figure, l'énigme et les cadres du bas sous l'eau (decor/classes-eau.js pose .eau-ok s'il a pu démarrer) : la toile
      dépasse le bloc de 64 px ; .dessous, c'est elle qui le montre en entier */
   .eau-ok{position:relative;z-index:1}
   /* Au doigt, toucher la carte la fait sortir de l'eau ou y rentrer ; ce bouton ouvre la classe, sous l'eau ou non */

@@ -1,6 +1,6 @@
 /* =====================================================================
-   Les trois classes de l'accueil, la figure du sinus et l'énigme du jour sont SOUS
-   L'EAU ; ce qu'on survole en ressort
+   Les trois classes de l'accueil, la figure du sinus, l'énigme du jour, le cadre des algues
+   et « Ma façon d'enseigner » sont SOUS L'EAU ; ce qu'on survole en ressort
    (Turquet, décembre 2026). Chargé par router() (index.html) sur l'accueil SEUL.
    - le bloc entier (cadre, photo, textes, dessins) est recopié sur une toile, qu'un
      nuanceur WebGL fait onduler ; dessous, les vrais éléments restent en place et se
@@ -67,7 +67,8 @@ function recopier(g,racine,R,d){
   const encre=(c,s)=>c==='currentcolor'?s.color:c;
   const police=s=>`${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
   const mots=(n,s)=>{const k=document.createRange();g.fillStyle=s.color;g.font=police(s);g.textAlign='left';const m=g.measureText('x'),h=m.fontBoundingBoxAscent+m.fontBoundingBoxDescent;
-    for(const w of n.data.matchAll(/\S+/g)){k.setStart(n,w.index);k.setEnd(n,w.index+w[0].length);const q=k.getBoundingClientRect();if(q.width)g.fillText(w[0],q.left-R.left,q.top-R.top+(q.height-h)/2+m.fontBoundingBoxAscent)}};
+    /* lettres espacées : une par une, à la place que la page leur donne */
+    for(const w of n.data.matchAll(parseFloat(s.letterSpacing)?/\S/g:/\S+/g)){k.setStart(n,w.index);k.setEnd(n,w.index+w[0].length);const q=k.getBoundingClientRect();if(q.width)g.fillText(s.textTransform==='uppercase'?w[0].toUpperCase():w[0],q.left-R.left,q.top-R.top+(q.height-h)/2+m.fontBoundingBoxAscent)}};
   function trait(e,s,o){
     const m=e.getScreenCTM();if(!m)return;const N=k=>e[k].baseVal.value,t=e.tagName;let p=null;
     if(t==='path')p=new Path2D(e.getAttribute('d')||'');
@@ -106,7 +107,8 @@ function recopier(g,racine,R,d){
   }
   return pas(racine,1);
 }
-/* vif : 0, le bloc ne change pas (les classes) ; 1, il change quand on s'en sert (l'énigme) ;
+/* vif : 0, le bloc ne change pas (les classes) ; .5, un simple cadre, qu'un toucher sort de l'eau
+   jusqu'à ce qu'on touche ailleurs (ses liens s'ouvrent toujours) ; 1, il change quand on s'en sert (l'énigme) ;
    2, il bouge tout le temps (le sinus) */
 function equiper(a,vif){
   if(a.dataset.eau)return;a.dataset.eau=1;
@@ -207,5 +209,6 @@ window.CLASSES_EAU={ouvrir(racine){
   racine.querySelectorAll('a.classe').forEach(a=>equiper(a,0));
   const f=racine.querySelector('.figures'),e=racine.querySelector('.enigme:not([hidden])');   /* l'énigme arrive par son propre fichier */
   if(f)equiper(f,2);if(e)equiper(e,1);
+  racine.querySelectorAll('.algues>div,.valeurs').forEach(c=>equiper(c,.5));
 }};
 })();
