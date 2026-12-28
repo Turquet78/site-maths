@@ -9,7 +9,7 @@
   @font-face{font-family:'Patrick Hand';font-weight:400;font-display:swap;src:url(polices/patrick-hand-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @view-transition{navigation:auto}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
-:root{color-scheme:light;--bg:#fff;--ink:#1e2a4a;--soft:#5b5870;--grid:#c9d5ef;--band:#eff2f9;--b:#1746c4;--r:#d3202f;--g:#0b7d3e;--k:#1c1b2e}
+:root{color-scheme:light;--bord:#a9bae0;--bg:#fff;--ink:#1e2a4a;--soft:#5b5870;--grid:#c9d5ef;--band:#eff2f9;--b:#1746c4;--r:#d3202f;--g:#0b7d3e;--k:#1c1b2e}
 header{padding:.4rem max(4vw,16px)}header a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-underline-offset:3px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.15rem/1.45 'Patrick Hand',cursive;overflow-x:clip}
@@ -34,17 +34,39 @@ b.num{font-size:26px;line-height:1.1}
 #rows .h{color:var(--soft);font-size:14px}#rows .h span:nth-child(2){text-align:left}
 #perc{height:clamp(280px,42vw,480px)}#p{width:min(300px,60vw)}
 @media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}#lens button{width:38px}}
+/* L'exercice (Turquet, décembre 2026) : finir le chemin, trouver tous les chemins d'une longueur */
+#lens,.lens{display:flex;gap:4px}.lens button{width:46px;padding:0}
+#exo ul{margin:0 0 10px;padding-left:1.3em}#exo .regle{margin:0 0 6px}
+#ex-svg{display:block;width:100%;max-height:min(62vh,440px);background:#fff;border:2px solid var(--bord);border-radius:14px;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+#ex-mot{margin:0 0 8px;min-height:2.7em;line-height:1.35;font-size:1.25rem;font-weight:700;text-wrap:balance}#ex-mot.bien{color:var(--g)}#ex-mot.faux{color:var(--r)}
+#ex-vus{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px;margin-top:8px}
+#ex-vus svg{display:block;width:100%;aspect-ratio:1;background:#fff;border:2px solid var(--bord);border-radius:10px}#ex-vus svg.ici{border-color:var(--b);background:#e3ebff}
+/* Hugo Duminil-Copin */
+.cadre{background:#fff;border:2px solid var(--bord);border-radius:18px;padding:clamp(16px,3vw,30px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 34px;align-items:center}
+.cadre svg{display:block;width:100%;fill:none}.cadre .dit{border:2px solid var(--b);border-radius:14px;padding:12px 16px;font-size:1.3rem}.cadre .dit>b{display:block;font-family:'Kalam',cursive;color:#b23c20;font-size:1.15rem}
+@media(max-width:640px){.cadre{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header><a href="./">← Accueil</a></header>
-<section id="balayage"><div class="t"><h1>Les chemins auto-évitants</h1>
-<p>Un chemin auto-évitant avance de carreau en carreau sur un quadrillage, sans jamais repasser par un point déjà visité.</p>
+<section id="exo"><div class="t"><h1>Les chemins auto-évitants</h1>
+<p>Un chemin auto-évitant avance de carreau en carreau sur un quadrillage, sans jamais repasser par un point déjà visité.</p></div>
+<h2 id="ex-t">À toi : trouve tous les chemins</h2>
+<div class="bar"><span id="ex-ll">Longueur du chemin</span><div id="ex-lens" class="lens" role="group" aria-labelledby="ex-ll"></div></div>
+<div class="two"><div>
+<p class="regle">Le premier trait, vertical, est déjà tracé. <b id="ex-q"></b></p>
+<ul><li>Le chemin ne revient jamais sur lui-même.</li><li>Il ne passe pas sous l’axe des abscisses. Après le départ, il ne peut toucher cet axe qu’<b>une seule fois</b>.</li></ul>
+<p id="ex-mot" role="status"></p>
+<svg id="ex-svg" tabindex="0" role="application" aria-label="Quadrillage : touche le point suivant, ou utilise les flèches du clavier"></svg>
+<div class="bar"><button id="ex-undo">Effacer le dernier trait</button><button id="ex-aide">Indice</button></div></div>
+<div><p class="regle"><b>Tes chemins</b></p><div id="ex-vus"></div><div class="bar"><button id="ex-suite" hidden></button><button id="ex-zero" hidden>Recommencer cette longueur</button></div></div></div>
+</section>
+<section id="balayage" class="band"><div class="t"><h2>Les algues de l’accueil</h2>
 <p>Les algues de l’accueil passent par les 9 chemins de longueur 3 qui montent depuis le sable et peuvent le retoucher, sans le longer. Les voici, du plus à gauche au plus à droite : les trois segments pivotent, mais leur longueur ne change jamais.</p></div>
 <canvas id="arm" role="img" aria-label="Chemin de longueur 3 qui se déforme de gauche à droite" style="aspect-ratio:1.45;max-width:760px"></canvas>
 <canvas id="nine" role="img" aria-label="Les 9 chemins, de gauche à droite" style="aspect-ratio:9;max-width:760px;cursor:pointer"></canvas>
 <div style="max-width:760px"><input id="sw" type="range" min="0" max="8" step="0.01" value="0" aria-label="Position entre le chemin le plus à gauche et le plus à droite" style="width:100%">
 <div class="bar" style="margin-top:4px"><button id="swplay">Pause</button><button id="swprev">Chemin précédent</button><button id="swnext">Chemin suivant</button><span id="swsay"></span></div></div>
 </section>
-<section class="band">
+<section>
 <div class="t"><h2>Tous les chemins sans boucle</h2>
 <p>On part de l’origine et on avance d’un carreau à chaque pas, sans jamais repasser par un point déjà visité. On peut l’obliger à rester au-dessus de l’axe des abscisses : sans plus jamais le toucher après le départ, en pouvant le toucher mais pas le longer, ou en pouvant aussi le longer. L’animation essaie toutes les directions et range chaque chemin terminé dans la mosaïque.</p></div>
 <div class="bar"><div id="zone" role="group" aria-label="Zone autorisée"><button id="strict">Sans toucher l’axe</button><button id="touch">Axe autorisé, pas longé</button><button id="half">Axe autorisé</button><button id="full">Tout le plan</button></div><span id="ll">Longueur</span><div id="lens" role="group" aria-labelledby="ll"></div>
@@ -53,19 +75,25 @@ b.num{font-size:26px;line-height:1.1}
 <div class="two"><div><canvas id="stage" role="img" aria-label="Chemin en cours de construction sur le quadrillage"></canvas><p id="say"></p></div>
 <div><div class="mos"><canvas id="mos" role="img" aria-label="Mosaïque de tous les chemins trouvés"></canvas><div id="mark" hidden></div></div><p><b class="num" id="found">0</b> <span id="of"></span></p><p><span id="leg"></span> Clique un chemin pour le revoir en grand.</p></div></div>
 </section>
-<section><div class="two"><div class="t"><h2>Éviter les boucles devient vite difficile</h2>
+<section class="band"><div class="two"><div class="t"><h2>Éviter les boucles devient vite difficile</h2>
 <p>Au hasard, chaque pas a 4 directions possibles : il y a 4<sup>n</sup> marches de longueur n. La part de celles qui ne se recoupent jamais fond à mesure que n grandit.</p>
 <p>Dans tout le plan, si l’on interdit seulement le demi-tour, on compte 4 × 3 × 3 × 3 = 108 marches de longueur 4. Mais 8 d’entre elles referment un carré : il reste 100 chemins.</p>
 <p>Aucune formule exacte n’est connue pour ce nombre. On sait qu’il est multiplié, à la longue, par environ 2,638 à chaque pas.</p>
 <p>À partir de la longueur 7, un chemin peut s’enfermer lui-même : ses quatre voisins sont déjà visités.</p><button id="trap">Voir un chemin piégé</button></div>
 <div id="rows"></div></div></section>
-<section class="band"><div class="t"><h2>Le lien avec la percolation</h2>
+<section><div class="t"><h2>Le lien avec la percolation</h2>
 <p>Chaque arête du quadrillage est maintenant ouverte avec la probabilité p, sinon fermée. L’eau part du centre et ne passe que par les arêtes ouvertes. En <span style="color:var(--b)">bleu</span>, tout ce qu’elle atteint ; en <span style="color:var(--r)">rouge</span>, les chemins sans boucle de la longueur choisie en haut qui restent ouverts.</p></div>
 <div class="bar"><label>p = <b id="pv"></b><input id="p" type="range" min="0" max="100" value="45"></label><button id="draw">Nouveau tirage</button></div>
 <canvas id="perc" role="img" aria-label="Percolation sur le quadrillage"></canvas><p id="psay" style="margin-top:10px" aria-live="polite"></p>
 <div class="two" style="margin-top:22px"><div><h2>Pourquoi compter les chemins ?</h2><p>Un chemin de n arêtes est ouvert avec la probabilité pⁿ. S’il y a cₙ chemins, on en attend donc cₙ × pⁿ ouverts en moyenne. Comme cₙ grandit à peu près comme 2,638ⁿ, cette moyenne tend vers 0 dès que p &lt; 1/2,638 ≈ 0,379 : l’eau ne peut pas aller à l’infini.</p></div>
 <div><h2>Le vrai seuil est 1/2</h2><p>Ce comptage donne seulement une borne. Harry Kesten a démontré en 1980 que, sur le quadrillage infini, le seuil vaut exactement 1/2. Au-dessus, une composante ouverte infinie existe. Fais glisser p de 0,45 à 0,55 pour voir le changement.</p></div></div>
 </section>
+<section class="band"><div class="cadre"><div><h2>Hugo Duminil-Copin</h2>
+<p>Mathématicien français, né en 1985. Il a reçu en 2022 la <b>médaille Fields</b>, l’une des plus hautes récompenses en mathématiques, pour ses travaux sur les changements d’état en physique, comme la percolation.</p>
+<p class="dit"><b>Ce qu’il a démontré sur les chemins auto-évitants</b>Sur un réseau en nid d’abeille, quand on ajoute un pas, le nombre de chemins est multiplié, à la longue, par exactement <math><msqrt><mrow><mn>2</mn><mo>+</mo><msqrt><mn>2</mn></msqrt></mrow></msqrt></math> ≈ 1,848.</p>
+<p>Il l’a démontré avec Stanislav Smirnov, dans un article paru en 2012. Le physicien Bernard Nienhuis avait trouvé ce nombre en 1982, mais personne n’avait su le prouver.</p>
+<p>Sur notre quadrillage à carreaux, le nombre qui joue ce rôle vaut environ 2,638. Sa valeur exacte est encore inconnue !</p></div>
+<svg viewBox="0 0 280 160" role="img" aria-label="Un chemin sans boucle sur un réseau en nid d’abeille"><path d="M-57 -11L-57 11M-57 -11L-38 -22M-57 11L-38 22M-57 55L-57 77M-57 55L-38 44M-57 77L-38 88M-57 121L-57 143M-57 121L-38 110M-57 143L-38 154M-38 -44L-38 -22M-38 -44L-19 -55M-38 -22L-19 -11M-38 22L-38 44M-38 22L-19 11M-38 44L-19 55M-38 88L-38 110M-38 88L-19 77M-38 110L-19 121M-38 154L-38 176M-38 154L-19 143M-38 176L-19 187M-19 -55L0 -44M-19 -11L-19 11M-19 -11L0 -22M-19 11L0 22M-19 55L-19 77M-19 55L0 44M-19 77L0 88M-19 121L-19 143M-19 121L0 110M-19 143L0 154M-19 187L0 176M0 -44L0 -22M0 -44L19 -55M0 -22L19 -11M0 22L0 44M0 22L19 11M0 44L19 55M0 88L0 110M0 88L19 77M0 110L19 121M0 154L0 176M0 154L19 143M0 176L19 187M19 -55L38 -44M19 -11L19 11M19 -11L38 -22M19 11L38 22M19 55L19 77M19 55L38 44M19 77L38 88M19 121L19 143M19 121L38 110M19 143L38 154M19 187L38 176M38 -44L38 -22M38 -44L57 -55M38 -22L57 -11M38 22L38 44M38 22L57 11M38 44L57 55M38 88L38 110M38 88L57 77M38 110L57 121M38 154L38 176M38 154L57 143M38 176L57 187M57 -55L76 -44M57 -11L57 11M57 -11L76 -22M57 11L76 22M57 55L57 77M57 55L76 44M57 77L76 88M57 121L57 143M57 121L76 110M57 143L76 154M57 187L76 176M76 -44L76 -22M76 -44L95 -55M76 -22L95 -11M76 22L76 44M76 22L95 11M76 44L95 55M76 88L76 110M76 88L95 77M76 110L95 121M76 154L76 176M76 154L95 143M76 176L95 187M95 -55L114 -44M95 -11L95 11M95 -11L114 -22M95 11L114 22M95 55L95 77M95 55L114 44M95 77L114 88M95 121L95 143M95 121L114 110M95 143L114 154M95 187L114 176M114 -44L114 -22M114 -44L133 -55M114 -22L133 -11M114 22L114 44M114 22L133 11M114 44L133 55M114 88L114 110M114 88L133 77M114 110L133 121M114 154L114 176M114 154L133 143M114 176L133 187M133 -55L152 -44M133 -11L133 11M133 -11L152 -22M133 11L152 22M133 55L133 77M133 55L152 44M133 77L152 88M133 121L133 143M133 121L152 110M133 143L152 154M133 187L152 176M152 -44L152 -22M152 -44L171 -55M152 -22L171 -11M152 22L152 44M152 22L171 11M152 44L171 55M152 88L152 110M152 88L171 77M152 110L171 121M152 154L152 176M152 154L171 143M152 176L171 187M171 -55L191 -44M171 -11L171 11M171 -11L191 -22M171 11L191 22M171 55L171 77M171 55L191 44M171 77L191 88M171 121L171 143M171 121L191 110M171 143L191 154M171 187L191 176M191 -44L191 -22M191 -44L210 -55M191 -22L210 -11M191 22L191 44M191 22L210 11M191 44L210 55M191 88L191 110M191 88L210 77M191 110L210 121M191 154L191 176M191 154L210 143M191 176L210 187M210 -55L229 -44M210 -11L210 11M210 -11L229 -22M210 11L229 22M210 55L210 77M210 55L229 44M210 77L229 88M210 121L210 143M210 121L229 110M210 143L229 154M210 187L229 176M229 -44L229 -22M229 -44L248 -55M229 -22L248 -11M229 22L229 44M229 22L248 11M229 44L248 55M229 88L229 110M229 88L248 77M229 110L248 121M229 154L229 176M229 154L248 143M229 176L248 187M248 -55L267 -44M248 -11L248 11M248 -11L267 -22M248 11L267 22M248 55L248 77M248 55L267 44M248 77L267 88M248 121L248 143M248 121L267 110M248 143L267 154M248 187L267 176M267 -44L267 -22M267 -44L286 -55M267 -22L286 -11M267 22L267 44M267 22L286 11M267 44L286 55M267 88L267 110M267 88L286 77M267 110L286 121M267 154L267 176M267 154L286 143M267 176L286 187M286 -55L305 -44M286 -11L286 11M286 -11L305 -22M286 11L305 22M286 55L286 77M286 55L305 44M286 77L305 88M286 121L286 143M286 121L305 110M286 143L305 154M286 187L305 176M305 -44L305 -22M305 -44L324 -55M305 -22L324 -11M305 22L305 44M305 22L324 11M305 44L324 55M305 88L305 110M305 88L324 77M305 110L324 121M305 154L305 176M305 154L324 143M305 176L324 187M324 -55L343 -44M324 -11L324 11M324 -11L343 -22M324 11L343 22M324 55L324 77M324 55L343 44M324 77L343 88M324 121L324 143M324 121L343 110M324 143L343 154M324 187L343 176M343 -44L343 -22M343 22L343 44M343 88L343 110M343 154L343 176" stroke="var(--bord)" stroke-width="1.5"/><path d="M38 88L38 110L57 121L76 110L95 121L114 110L133 121L152 110L152 88L133 77L114 88L95 77L76 88L57 77L57 55L76 44L95 55L114 44L133 55L152 44L171 55L171 77L191 88L191 110L210 121L229 110L229 88L210 77L210 55L229 44L229 22" stroke="var(--r)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="38" cy="88" r="6" fill="var(--r)" stroke="none"/></svg></div></section>
 <script>{
 const $=i=>document.getElementById(i),D=[[1,0],[0,-1],[-1,0],[0,1]],CN=['--b','--r','--g','--k'],fr=x=>x.toLocaleString('fr-FR');
 const T=[1, 1, 3, 7, 19, 49, 131, 339, 899, 2345, 6199],Q=[1, 1, 3, 9, 21, 53, 139, 359, 939, 2445, 6415],zone=()=>strict?', sans toucher l’axe':touch?', sans longer l’axe':half?', au-dessus de l’axe':'',hue=q=>CN[(strict||touch)&&q.length>1?q[1]:q[0]];
@@ -166,4 +194,75 @@ const start=d=>{d=d||{};colors();if(d.seed)seed=d.seed;if(d.p!=null)$('p').value
  let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W){W=innerWidth;redo()}});
  requestAnimationFrame(t=>{last=t;tick(t)})};
 start();
+}</script>
+<script>{
+/* L'élève finit le chemin commencé par un trait vertical. Règle : jamais deux fois le même point, jamais
+   sous l'axe, et l'axe touché une seule fois au plus après le départ (donc jamais longé).
+   Une faute se montre tout de suite, en rouge ; un chemin juste s'ajoute aux chemins trouvés. */
+const $=i=>document.getElementById(i),DIR=[[-1,0,'gauche'],[0,1,'haut'],[1,0,'droite'],[0,-1,'bas']],CLE='chemins-trouves';
+const egal=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+/* ce qui ne va pas si le chemin P continue en q ('' : rien) */
+const faute=(P,q)=>P.some(p=>egal(p,q))?'il revient sur lui-même':q[1]<0?'il passe sous l’axe des abscisses':
+  q[1]===0&&P.slice(1).some(p=>p[1]===0)?'il touche l’axe des abscisses une deuxième fois':'';
+const tous=n=>{const L=[],va=P=>{if(P.length===n+1){L.push(P);return}for(const[a,b]of DIR){const p=P.at(-1),q=[p[0]+a,p[1]+b];if(!faute(P,q))va([...P,q])}};va([[0,0],[0,1]]);return L};
+const cle=P=>P.slice(1).map((p,i)=>DIR.findIndex(d=>d[0]===p[0]-P[i][0]&&d[1]===p[1]-P[i][1])).join('');
+let garde={};try{garde=JSON.parse(localStorage.getItem(CLE))||{}}catch(e){}
+let n=2,SOL=[],P=[],etat='cours',ici='',tire=false;   /* etat : cours, juste, faux */
+const vus=()=>{const L=garde[n];return Array.isArray(L)?L.filter(k=>SOL.some(s=>cle(s)===k)):[]};
+const noter=L=>{garde[n]=L;try{localStorage.setItem(CLE,JSON.stringify(garde))}catch(e){}};
+const dire=(t,c='')=>{$('ex-mot').textContent=t;$('ex-mot').className=c};
+const pl=(k,m)=>k+' '+m+(k>1?'s':'');
+const trace=Q=>'M'+Q.map(([x,y])=>x+' '+-y).join('L');
+function dessiner(){
+  const R=n-1,x0=-R-.8,x1=R+.8,h=n+2.25,c=etat==='faux'?'var(--r)':'var(--b)',f=P.at(-1);let g='';
+  g+=`<rect x="${x0}" y="0" width="${x1-x0}" height="3" fill="#e6ecf8"/>`;
+  for(let x=-R;x<=R;x++)g+=`<path d="M${x} ${-n-.9}V2" stroke="var(--grid)" stroke-width=".025"/>`;
+  for(let y=-1;y<=n;y++)g+=`<path d="M${x0} ${-y}H${x1}" stroke="var(--grid)" stroke-width=".025"/>`;
+  g+=`<path d="M${x0} 0H${x1-.05}m-.16 -.1l.16 .1l-.16 .1" fill="none" stroke="var(--ink)" stroke-width=".04"/>`;
+  for(let x=-R;x<=R;x++)for(let y=-1;y<=n;y++){const v=etat==='cours'&&Math.abs(x-f[0])+Math.abs(y-f[1])===1&&!P.some(p=>egal(p,[x,y]));g+=`<circle cx="${x}" cy="${-y}" r="${v?.11:.055}" fill="${v?'#8ba1d4':'#a9bae0'}"/>`}
+  g+=`<path d="${trace(P)}" fill="none" stroke="${c}" stroke-width=".15" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 0V-1" stroke="${etat==='faux'?c:'var(--ink)'}" stroke-width=".15" stroke-linecap="round"/>`;
+  g+=`<circle r=".13" fill="var(--ink)"/><circle cx="${f[0]}" cy="${-f[1]}" r=".17" fill="${c}"/>`;
+  $('ex-svg').setAttribute('viewBox',`${x0} ${-n-.9} ${x1-x0} ${h}`);$('ex-svg').innerHTML=g;
+  $('ex-undo').disabled=P.length<3&&etat==='cours';$('ex-undo').textContent=etat==='cours'?'Effacer le dernier trait':'Nouveau chemin';
+}
+function listes(){
+  const L=vus(),fini=L.length===SOL.length;
+  $('ex-vus').innerHTML=L.map(k=>{const Q=SOL.find(s=>cle(s)===k),X=Q.map(p=>p[0]),Y=Q.map(p=>p[1]),m=(Math.min(...X)+Math.max(...X))/2,o=(Math.min(...Y)+Math.max(...Y))/2,t=n+.9;
+    return`<svg class="${k===ici?'ici':''}" role="img" aria-label="${[...k].map(i=>DIR[i][2]).join(', ')}" viewBox="${m-t/2} ${-o-t/2} ${t} ${t}"><path d="${trace(Q)}" fill="none" stroke="var(--b)" stroke-width="${t*.045}" stroke-linejoin="round" stroke-linecap="round"/><circle r="${t*.05}" fill="var(--ink)"/></svg>`}).join('');
+  $('ex-zero').hidden=!L.length;$('ex-aide').disabled=fini;$('ex-suite').hidden=!fini||n>=5;$('ex-suite').textContent=`Passer à la longueur ${n+1} →`;
+  $('ex-lens').innerHTML=[2,3,4,5].map(i=>`<button data-n="${i}" aria-pressed="${i===n}" aria-label="Longueur ${i}">${i}</button>`).join('');
+}
+const neuf=()=>{P=[[0,0],[0,1]];etat='cours'};
+const bilan=()=>{const k=vus().length;return k===SOL.length?`Tu as trouvé les ${k} chemins de longueur ${n}.`:k?`${pl(k,'chemin')} trouvé${k>1?'s':''}. Il en manque encore.`:`Trouve tous les chemins de longueur ${n}.`};
+function ouvrir(k){n=k;SOL=tous(n);ici='';neuf();$('ex-q').textContent=n===2?'Ajoute 1 trait pour finir le chemin.':`Ajoute ${n-1} traits pour finir le chemin.`;dire(bilan(),vus().length===SOL.length?'bien':'');dessiner();listes()}
+function juger(){
+  const k=cle(P),L=vus();ici=k;etat='juste';
+  if(L.includes(k))dire('Ce chemin est juste, mais tu l’as déjà trouvé. '+(L.length<SOL.length?'Il en manque encore.':''));
+  else{noter([...L,k]);const m=vus().length;
+    dire(m===SOL.length?`Bravo ! Tu as trouvé les ${m} chemins de longueur ${n}.`:`Juste ! ${pl(m,'chemin')} trouvé${m>1?'s':''}. Il en manque encore.`,'bien')}
+  listes();
+}
+/* rend vrai si le trait est posé et que le chemin peut encore continuer */
+function aller(q){
+  if(etat!=='cours'){neuf();ici='';dire(bilan());listes()}
+  const f=P.at(-1);if(egal(q,f)||Math.abs(q[0]-f[0])+Math.abs(q[1]-f[1])!==1){dessiner();return false}
+  if(egal(q,P.at(-2))){if(P.length>2)P.pop();dessiner();return true}   /* revenir d'un pas efface ce pas */
+  const e=faute(P,q);P.push(q);
+  if(e){etat='faux';dire(`Faux : ${e}. Recommence ce chemin.`,'faux')}else if(P.length===n+1)juger();
+  dessiner();return etat==='cours';
+}
+const S=$('ex-svg'),point=e=>{const m=S.getScreenCTM().inverse(),x=m.a*e.clientX+m.e,y=-(m.d*e.clientY+m.f),q=[Math.round(x)+0,Math.round(y)+0];
+  return Math.hypot(x-q[0],y-q[1])<(e.type==='pointerdown'?.49:.36)&&Math.abs(q[0])<n&&q[1]>=-1&&q[1]<=n?q:null};
+S.onpointerdown=e=>{const q=point(e);tire=true;try{S.setPointerCapture(e.pointerId)}catch(x){}if(q&&!aller(q)&&etat!=='cours')tire=false};
+S.onpointermove=e=>{if(!tire)return;const q=point(e);if(q&&!egal(q,P.at(-1))&&!aller(q)&&etat!=='cours')tire=false};
+S.onpointerup=S.onpointercancel=()=>{tire=false};
+S.onkeydown=e=>{const i=['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].indexOf(e.key);
+  if(e.key==='Backspace'){e.preventDefault();$('ex-undo').click();return}if(i<0)return;e.preventDefault();
+  if(etat!=='cours'){neuf();ici=''}const f=P.at(-1);aller([f[0]+DIR[i][0],f[1]+DIR[i][1]])};
+$('ex-undo').onclick=()=>{if(etat!=='cours'){neuf();ici='';dire(bilan());listes()}else if(P.length>2)P.pop();dessiner()};
+$('ex-aide').onclick=()=>{const L=vus(),m=SOL.find(s=>!L.includes(cle(s)));if(!m)return;neuf();dessiner();
+  dire(n===2?'Depuis le bout du premier trait, combien de directions sont possibles ?':`Il manque un chemin qui commence par : ${[...cle(m)].slice(0,-1).map(i=>DIR[i][2]).join(', ')}…`)};
+$('ex-lens').onclick=e=>{const k=+e.target.dataset.n;if(k){ouvrir(k);$('ex-lens').children[k-2].focus()}};
+$('ex-suite').onclick=()=>ouvrir(n+1);$('ex-zero').onclick=()=>{noter([]);ouvrir(n)};
+ouvrir(2);
 }</script></body></html>
