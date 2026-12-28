@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Une pièce qui pave sans se répéter — M. Turquet</title>
+<meta name="description" content="Le « chapeau » pave tout le plan avec une seule pièce, mais jamais en se répétant : assemble-le, puis essaie de trouver une répétition.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css"><link rel="stylesheet" href="decor/couleurs.css"><link rel="stylesheet" href="decor/recurrence.css"><link rel="stylesheet" href="decor/hanoi.css"><link rel="stylesheet" href="decor/chapeau.css"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section id="q1"><div><h1>Une pièce qui pave sans jamais se répéter</h1>
+<p class="regle"><b>Paver</b> le plan, c’est le recouvrir avec des pièces, sans trou et sans qu’elles se chevauchent. Voici une pièce découverte en 2022 : le <b>chapeau</b>. On peut la tourner et la retourner.</p>
+<h2>Question 1. Entoure complètement le chapeau gris</h2>
+<div class="jeu"><div class="cote"><p>Le chapeau gris doit être touché de tous les côtés, sans trou, même aux coins.</p><div class="bar"><button id="p-plus" class="plein">Ajouter une pièce</button><button id="p-tour">Tourner</button><button id="p-miroir">Retourner</button><button id="p-moins">Enlever</button></div>
+<p class="mot" id="p-mot" role="status"></p><div class="bar"><button id="p-suite" class="plein" hidden>Question 2 ↓</button><button id="p-aide">Indice</button><button id="p-zero">Recommencer</button></div></div>
+<svg id="p-jeu" viewBox="-15 -11.6 30 23.2" tabindex="0" role="application" aria-label="Plateau. Fais glisser les pièces. Au clavier : les flèches déplacent la pièce choisie, R la tourne, M la retourne."></svg></div></div></section>
+<section class="band" id="q2"><div><h2>Question 2. Ce pavage se répète-t-il ?</h2>
+<p class="regle">On a posé un calque sur le pavage : c’est une copie exacte. Fais glisser le calque. Peux-tu le remettre <b>exactement</b> sur le pavage, à un autre endroit ?</p>
+<div class="jeu"><div class="cote"><div class="bar" id="c-modes" role="group" aria-label="Pavage"><button data-m="hex">Des hexagones</button><button data-m="hat">Des chapeaux</button></div><p class="mot" id="c-mot" role="status"></p><div class="bar"><button id="c-ordi" class="plein">L’ordinateur cherche le mieux</button><button id="c-zero">Revenir au départ</button></div><p class="legende"><i></i> Les pièces vertes sont celles qui coïncident.</p></div>
+<canvas id="c-jeu" tabindex="0" role="img" aria-label="Le pavage et son calque : fais glisser le calque, ou utilise les flèches du clavier"></canvas></div></div></section>
+<section><div><h2>Tu n’as pas trouvé de répétition ? C’est normal !</h2>
+<div class="theo"><b>Le théorème du chapeau</b>Le chapeau pave tout le plan, mais aucun de ses pavages n’est périodique.</div>
+<p class="regle">Un pavage est <b>périodique</b> quand on peut le faire glisser et le remettre exactement sur lui-même. Un petit morceau du pavage de chapeaux réapparaît ailleurs, mais jamais le pavage entier.</p>
+<ul class="dates"><li><b>1966</b><span>Robert Berger trouve des pièces qui ne pavent que sans se répéter. Mais il lui en faut 20 426 différentes !</span></li>
+<li><b>1974</b><span>Roger Penrose y arrive avec seulement 2 pièces. Existe-t-il une pièce qui y arrive toute seule ?</span></li>
+<li><b>2022</b><span>David Smith, un Anglais passionné de formes et qui n’est pas mathématicien de métier, découvre le chapeau en assemblant des pièces en carton.</span></li>
+<li><b>2023</b><span>Avec Joseph Samuel Myers, Craig Kaplan et Chaim Goodman-Strauss, il annonce la démonstration. Une partie des cas est vérifiée par ordinateur.</span></li></ul></div></section>
+<section class="band" id="q3"><div><p class="oral">Prolongement pour le grand oral</p>
+<h2>Question 3. Pourquoi ce pavage n’est-il pas périodique ?</h2>
+<p class="regle">Certains chapeaux sont <b>retournés</b> : ils sont en orange sur les dessins. On construit des morceaux de plus en plus grands, et on compte.</p>
+<table class="compte"><thead><tr><th scope="col">Chapeaux à l’endroit</th><th scope="col">Chapeaux retournés</th><th scope="col">Quotient (environ)</th></tr></thead><tbody><tr><td>3</td><td>1</td><td>3,000</td></tr><tr><td>22</td><td>3</td><td>7,333</td></tr><tr><td>147</td><td>22</td><td>6,682</td></tr><tr><td>1 009</td><td>147</td><td>6,864</td></tr><tr><td>6 912</td><td>1 009</td><td>6,850</td></tr></tbody></table>
+<p class="regle">On peut démontrer que ce quotient s’approche de <span class="fr"><span>7 + 3<span class="rac" role="img" aria-label="racine de 5"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L2.5 10.5L5.5 18.5L9.6 .8H10"/></svg><span>5</span></span></span><span>2</span></span> ≈ 6,854.</p>
+<p class="regle"><b>Suppose que le pavage soit périodique.</b> Un même bloc se répète alors partout. Il contient p chapeaux à l’endroit et q chapeaux retournés. De quel nombre le quotient s’approche-t-il ?</p>
+<div class="bar" id="d-choix"><button data-k="0">p + q</button><button data-k="1"><span class="fr"><span>p</span><span>q</span></span></button><button data-k="0">p × q</button></div>
+<p class="mot" id="d-mot" role="status"></p>
+<div class="demo" id="d-fin" hidden><h3>La démonstration, rédigée</h3>
+<ul><li>Si le pavage était périodique, un bloc de p chapeaux à l’endroit et de q chapeaux retournés se répéterait partout. Le quotient s’approcherait donc de <span class="fr"><span>p</span><span>q</span></span>, avec p et q entiers.</li>
+<li>Or il s’approche de <span class="fr"><span>7 + 3<span class="rac" role="img" aria-label="racine de 5"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L2.5 10.5L5.5 18.5L9.6 .8H10"/></svg><span>5</span></span></span><span>2</span></span>. Si ce nombre était égal à <span class="fr"><span>p</span><span>q</span></span>, on aurait <span class="rac" role="img" aria-label="racine de 5"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L2.5 10.5L5.5 18.5L9.6 .8H10"/></svg><span>5</span></span> = <span class="fr"><span>2p − 7q</span><span>3q</span></span>, donc <span class="rac" role="img" aria-label="racine de 5"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L2.5 10.5L5.5 18.5L9.6 .8H10"/></svg><span>5</span></span> serait une fraction d’entiers.</li>
+<li>C’est impossible : <span class="rac" role="img" aria-label="racine de 5"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L2.5 10.5L5.5 18.5L9.6 .8H10"/></svg><span>5</span></span> est irrationnel.</li></ul>
+<p><b>Donc ce pavage n’est pas périodique.</b> Pour l’exposé, tu peux aussi démontrer que <span class="rac" role="img" aria-label="racine de 5"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L2.5 10.5L5.5 18.5L9.6 .8H10"/></svg><span>5</span></span> est irrationnel.</p></div></div></section>
+<section id="ouvert"><div><div class="pb"><h2>Deux problèmes ouverts</h2>
+<ul><li><b>Reconnaître une pièce qui pave.</b> On te donne une pièce. Existe-t-il une méthode qui dit à coup sûr, pour n’importe quelle pièce, si elle pave le plan ? Personne ne le sait.</li>
+<li><b>Le problème de Heesch.</b> Certaines pièces ne pavent pas le plan, mais on peut quand même les entourer de plusieurs couronnes complètes. Le record est de 6 couronnes, trouvé par Bojan Bašić. Peut-on faire plus ? Y a-t-il une limite ? Personne ne le sait.</li></ul></div></div></section>
+<script src="decor/chapeau.js"></script></body></html>
