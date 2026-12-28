@@ -129,22 +129,29 @@ function recif(){
   genre('recif');FD.innerHTML='<canvas class="toile mer"></canvas>'+TOILE();
   const cv=FD.querySelector('.mer'),G=cv.getContext('webgl',{antialias:false,alpha:false});if(!G)return lagon();
   const W=innerWidth,H=innerHeight,e=Math.min(1.25,devicePixelRatio||1,1500/Math.max(W,H))*(niveau?.6:1),w=cv.width=Math.round(W*e),h=cv.height=Math.round(H*e);
-  const prog=f=>{const p=G.createProgram();for(const [ty,s] of [[G.VERTEX_SHADER,RECIF_V],[G.FRAGMENT_SHADER,f]]){const o=G.createShader(ty);G.shaderSource(o,s);G.compileShader(o);G.attachShader(p,o)}G.bindAttribLocation(p,0,'a');G.linkProgram(p);if(!G.getProgramParameter(p,G.LINK_STATUS))throw Error(G.getProgramInfoLog(p)||'recif');G.useProgram(p);G.uniform1f(G.getUniformLocation(p,'asp'),W/H);return p};
-  let p1,p2;try{p1=prog(RECIF_1);p2=prog(RECIF_2)}catch(x){console.error(x);return lagon()}
+  /* les deux programmes se préparent en arrière-plan (KHR_parallel_shader_compile) : demander leur état trop tôt figerait la page */
+  const para=G.getExtension('KHR_parallel_shader_compile'),prog=f=>{const p=G.createProgram();for(const [ty,s] of [[G.VERTEX_SHADER,RECIF_V],[G.FRAGMENT_SHADER,f]]){const o=G.createShader(ty);G.shaderSource(o,s);G.compileShader(o);G.attachShader(p,o)}G.bindAttribLocation(p,0,'a');G.linkProgram(p);return p},
+   pret=p=>{if(!G.getProgramParameter(p,G.LINK_STATUS))throw Error(G.getProgramInfoLog(p)||'recif');G.useProgram(p);G.uniform1f(G.getUniformLocation(p,'asp'),W/H)};
+  const p1=prog(RECIF_1),p2=prog(RECIF_2);
   G.bindBuffer(G.ARRAY_BUFFER,G.createBuffer());G.bufferData(G.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),G.STATIC_DRAW);G.enableVertexAttribArray(0);G.vertexAttribPointer(0,2,G.FLOAT,false,0,0);G.viewport(0,0,w,h);
   const cibles=[0,1].map(q=>{const t=G.createTexture(),b=G.createFramebuffer();G.activeTexture(G.TEXTURE0+q);G.bindTexture(G.TEXTURE_2D,t);G.texImage2D(G.TEXTURE_2D,0,G.RGBA,w,h,0,G.RGBA,G.UNSIGNED_BYTE,null);
     for(const [k,v] of [[G.TEXTURE_MIN_FILTER,G.NEAREST],[G.TEXTURE_MAG_FILTER,G.NEAREST],[G.TEXTURE_WRAP_S,G.CLAMP_TO_EDGE],[G.TEXTURE_WRAP_T,G.CLAMP_TO_EDGE]])G.texParameteri(G.TEXTURE_2D,k,v);
     G.bindFramebuffer(G.FRAMEBUFFER,b);G.framebufferTexture2D(G.FRAMEBUFFER,G.COLOR_ATTACHMENT0,G.TEXTURE_2D,t,0);return b});
-  const uQ=G.getUniformLocation(p1,'quoi'),uT=G.getUniformLocation(p2,'T'),N=24;let id=0,etape=0,av=0,der=0,som=0,nb=0,fini=false;const fin=bancReel();
+  const N=24;let uQ,uT,id=0,etape=0,av=0,der=0,som=0,nb=0,fini=false;const fin=bancReel();
   const eau=t=>{G.uniform1f(uT,t);G.drawArrays(G.TRIANGLES,0,3)};
   const bande=()=>{const q=etape/N|0,y=Math.floor((etape%N)*h/N);G.useProgram(p1);G.uniform1f(uQ,q);G.bindFramebuffer(G.FRAMEBUFFER,cibles[q]);G.enable(G.SCISSOR_TEST);G.scissor(0,y,w,Math.ceil(h/N)+1);G.drawArrays(G.TRIANGLES,0,3);
     if(++etape===2*N){G.disable(G.SCISSOR_TEST);G.bindFramebuffer(G.FRAMEBUFFER,null);G.useProgram(p2);G.uniform1i(G.getUniformLocation(p2,'A'),0);G.uniform1i(G.getUniformLocation(p2,'B'),1);eau(9);cv.classList.add('prete')}};
+  const attendre=()=>{if(fini)return;
+    if(para&&!G.isContextLost()&&![p1,p2].every(p=>G.getProgramParameter(p,para.COMPLETION_STATUS_KHR))){id=requestAnimationFrame(attendre);return}
+    if(G.isContextLost())return;   /* l'évènement « contexte perdu » relance */
+    try{pret(p1);pret(p2)}catch(x){console.error(x);fermer();arret=lagon();return}
+    uQ=G.getUniformLocation(p1,'quoi');uT=G.getUniformLocation(p2,'T');id=requestAnimationFrame(tr)};
   const tr=t=>{if(fini)return;id=requestAnimationFrame(tr);if(etape<2*N){bande();der=0;return}
     if(CALME||niveau>1){cancelAnimationFrame(id);return}
     /* trop lent ? on allège (les pauses d'un onglet caché ne comptent pas) */
     if(der&&t-der<400&&++nb>30){som+=t-der;if(nb===100){if(som/70>42){niveau++;try{sessionStorage.setItem('recifNiveau',niveau)}catch(x){}if(niveau===1){relancer();return}}som=0;nb=30}}der=t;
     if(t-av<30)return;av=t;eau(9+t/1000)};
-  id=requestAnimationFrame(tr);
+  id=requestAnimationFrame(attendre);
   cv.addEventListener('webglcontextlost',x=>{x.preventDefault();if(!fini)setTimeout(()=>{if(!fini){pertes++;relancer()}},400)});
   return()=>{fini=true;cancelAnimationFrame(id);fin();G.getExtension('WEBGL_lose_context')?.loseContext()}}
 let arret=null,pertes=0,large=0;

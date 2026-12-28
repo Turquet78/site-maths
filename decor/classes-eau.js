@@ -59,6 +59,8 @@ void main(){
  l+=(eclat*.95+ventre*.22+max(suite,0.)*.5)*bord;s+=(exp(-(f+13.)*(f+13.)*.02)*marche*.3+max(-suite,0.)*.2)*bord;l+=max(ride,0.)*.75*bord;s+=max(-ride,0.)*.34*bord;l=min(l,1.);
  float A=c.a;col=col*(1.-s)+vec3(.9,1.,1.)*l*(1.-.4*A);A=min(1.,A+(l+s)*(1.-A));
  gl_FragColor=vec4(min(col,vec3(A)),A);}`;
+/* les blocs plongent l'un après l'autre : la page répond entre deux */
+let tour=Promise.resolve();const image=()=>new Promise(requestAnimationFrame);
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,M=64;
 /* Recopie un élément de la page, et tout ce qu'il contient, sur la toile g (déjà à l'échelle d) ;
    R est le coin haut gauche de la toile dans la fenêtre. Ne sait faire que ce que l'accueil montre. */
@@ -126,18 +128,22 @@ function equiper(a,vif){
     if(cache)a.classList.add('dessous');
     return k;
   }
-  function ouvrir(){
-    c=document.createElement('canvas');const g=gl=c.getContext('webgl',{premultipliedAlpha:true,antialias:false});
+  async function ouvrir(){
+    c=document.createElement('canvas');const g=c.getContext('webgl',{premultipliedAlpha:true,antialias:false});
     if(!g)return false;
     const pr=g.createProgram();
-    for(const[ty,sr]of[[g.VERTEX_SHADER,VERT],[g.FRAGMENT_SHADER,FRAG]]){const s=g.createShader(ty);g.shaderSource(s,sr);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))return false;g.attachShader(pr,s)}
-    g.bindAttribLocation(pr,0,'a');g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return false;g.useProgram(pr);
+    for(const[ty,sr]of[[g.VERTEX_SHADER,VERT],[g.FRAGMENT_SHADER,FRAG]]){const s=g.createShader(ty);g.shaderSource(s,sr);g.compileShader(s);g.attachShader(pr,s)}
+    g.bindAttribLocation(pr,0,'a');g.linkProgram(pr);
+    /* préparé en arrière-plan quand le navigateur le permet : demander l'état trop tôt figerait la page */
+    const para=g.getExtension('KHR_parallel_shader_compile');
+    while(para&&a.isConnected&&!g.isContextLost()&&!g.getProgramParameter(pr,para.COMPLETION_STATUS_KHR))await image();
+    if(!a.isConnected||!g.getProgramParameter(pr,g.LINK_STATUS))return false;g.useProgram(pr);
     g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
     g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
     for(const k of['S','t','v','d','P','age','z','ouv','fil','clos'])U[k]=g.getUniformLocation(pr,k);
     g.bindTexture(g.TEXTURE_2D,g.createTexture());g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
     for(const[k,w]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,w);
-    c.addEventListener('webglcontextlost',finir);boite.appendChild(c);a.classList.add('eau-ok');return true;
+    c.addEventListener('webglcontextlost',finir);boite.appendChild(c);a.classList.add('eau-ok');gl=g;return true;
   }
   function finir(){fin.abort();cancelAnimationFrame(id);id=0;oeil.disconnect();gl=null;a.classList.remove('eau-ok','dessous');boite.remove()}
   function trace(t){
@@ -178,7 +184,8 @@ function equiper(a,vif){
   const oeil=new IntersectionObserver(l=>{vu=l[l.length-1].isIntersecting;if(vu)lance()});
   /* dès que la photo et l'écriture sont là, la carte est sous l'eau */
   Promise.all([photo?photo.decode().catch(()=>{}):0,Promise.race([Promise.all(['700 28px Kalam','400 28px Kalam','400 18px "Patrick Hand"'].map(p=>document.fonts.load(p,'Seconde f′(x) θ'))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{})])
-    .then(()=>{if(!a.isConnected)return;if(!ouvrir()){gl=null;fin.abort();boite.remove();return}
+    .then(()=>tour=tour.then(()=>a.isConnected&&ouvrir()).catch(()=>false).then(ok=>image().then(()=>ok)))
+    .then(ok=>{if(!ok||!a.isConnected){c?.getContext('webgl')?.getExtension('WEBGL_lose_context')?.loseContext();gl=null;fin.abort();boite.remove();return}
       addEventListener('resize',lance,ecoute);oeil.observe(a);lance();
       if(photo)for(const s of[1000,4000])setTimeout(()=>{taille='';lance()},s)});   /* Safari peut rendre une photo vide à la première copie */
   /* hors de l'eau : sous la souris, touché du doigt, atteint au clavier, ou ouvert (l'énigme) */
