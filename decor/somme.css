@@ -24,3 +24,4 @@ sup,sub{line-height:0}.eg{display:block;font-size:1.7rem;margin-top:8px}
 .hist figure{margin:0}.hist figcaption{margin-top:8px;font-size:1.05rem;line-height:1.35;color:var(--soft)}.rangs{width:100%;border-collapse:collapse;background:#fff;font-size:1.2rem}.rangs th,.rangs td{border:2px solid var(--bord);padding:6px 10px;text-align:center}.rangs th{font-weight:400}.rangs svg{display:block;margin:auto;height:auto;fill:var(--b)}.rangs .pair td:last-child{background:#d9f0e0;font-weight:700}
 #q5 .hist{grid-template-columns:minmax(0,46rem) minmax(0,23rem)}@media(max-width:800px){#q5 .hist{grid-template-columns:minmax(0,1fr)}#q5 figure{max-width:23rem}}
 .theo b.ici{display:inline;font:inherit;font-weight:700;color:inherit}
+.droite{display:grid;gap:20px}.visage img{display:block;width:230px;height:218px;object-fit:cover;object-position:50% 25%;border-radius:14px}
