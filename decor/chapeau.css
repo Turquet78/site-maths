@@ -1,0 +1,11 @@
+/* chapeau.html ; le reste vient de chemins.css, couleurs.css et hanoi.css */
+#p-jeu{display:block;width:100%;max-height:74vh;background:#fff;border:2px solid var(--bord);border-radius:14px;user-select:none;-webkit-user-select:none}
+#p-jeu .piece{stroke:var(--ink);stroke-width:.16;stroke-linejoin:round;cursor:grab;touch-action:none}#p-jeu .sel{stroke:var(--b);stroke-width:.36}#p-jeu .mal{stroke:var(--r);stroke-width:.36;fill-opacity:.65}
+#c-jeu{touch-action:none;cursor:grab;width:100%}
+.legende{margin:14px 0 0}.legende i{display:inline-block;width:1.1em;height:1.1em;border:2px solid var(--ink);border-radius:4px;background:#7fcf9a;vertical-align:-.15em;margin-right:4px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;white-space:nowrap}.fr>span:first-child{border-bottom:2px solid;padding:0 .3em 1px}.fr>span:last-child{padding:1px .3em 0}
+.compte{border-collapse:collapse;margin:0 0 18px;font-size:1.25rem;font-variant-numeric:tabular-nums;background:#fff}.compte th,.compte td{border:2px solid var(--bord);padding:7px 14px;text-align:center}.compte th{font-weight:400;line-height:1.2}.compte td:last-child{color:var(--b);font-weight:700}
+#d-choix button{min-width:84px;font-size:1.25rem}#d-choix .ok{background:var(--b);border-color:var(--b);color:#fff;opacity:1}#d-choix .bad{border-color:var(--r);color:var(--r)}
+#d-mot{min-height:1.5em;margin:0 0 14px}.demo li{margin:10px 0}
+.rac{display:inline-flex;align-items:stretch;line-height:1.05;vertical-align:-.12em}.rac svg{width:.55em;height:auto;fill:none;stroke:currentColor;stroke-width:1.6}.rac svg path{vector-effect:non-scaling-stroke}.rac>span{border-top:1.6px solid;padding:.06em .1em 0}
+#d-choix button{min-height:64px}#q3 .demo{background:#fff}
