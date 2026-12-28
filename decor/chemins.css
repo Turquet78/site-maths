@@ -47,3 +47,7 @@ button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--
 .savante{margin-top:26px;padding-top:22px;border-top:2px solid var(--bord)}.savante .ouvert p{font-size:1.3rem}.v{font-family:'Times New Roman',Times,serif;font-style:italic}
 .portrait svg{display:block;width:100%;height:auto;margin-bottom:12px}.puzzle rect{fill:#e2ebff;stroke:var(--ink);stroke-width:.6}.puzzle text{text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.graphe path{fill:none;stroke:var(--soft);stroke-width:.14}
 .cadre .dit+p{margin-top:14px}.cadre .dit ul{margin:6px 0 0;padding-left:1.2em}
+/* deux portraits de la même taille, côte à côte */
+.hist.deux{grid-template-columns:minmax(0,1fr) minmax(0,24rem);gap:20px 40px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}.duo img{aspect-ratio:5/7}.duo .portrait b:first-child{font-size:1.4rem}
+@media(max-width:900px){.hist.deux{grid-template-columns:minmax(0,1fr)}.duo{max-width:24rem}.duo .portrait{margin:4px 0 0}}
+.hist.deux+p{margin-top:18px}
