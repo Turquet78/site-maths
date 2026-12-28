@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Le théorème des quatre couleurs — M. Turquet</title>
+<meta name="description" content="Colorie des cartes avec le moins de couleurs possible, puis dessine la tienne : arriveras-tu à avoir besoin de cinq couleurs ?">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css"><link rel="stylesheet" href="decor/couleurs.css"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section id="q1"><div><h1>Combien de couleurs pour une carte ?</h1>
+<p class="regle">On colorie chaque pays. Deux pays qui ont une frontière commune doivent avoir <b>deux couleurs différentes</b>. S’ils se touchent seulement en un point, ils peuvent avoir la même.</p>
+<h2>Question 1. Colorie chaque carte avec le moins de couleurs possible</h2>
+<div class="bar" id="niveaux" role="group" aria-label="Choix de la carte"><button data-i="0">Carte 1</button><button data-i="1">Carte 2</button><button data-i="2">Carte 3</button><button data-i="3">Amérique du Sud</button><button data-i="4">Carte 5</button></div>
+<div class="jeu"><div class="cote"><p id="pays"></p><div class="palette" role="group" aria-label="Couleurs"></div><p class="mot" role="status"></p><div class="bar"><button id="suite" class="plein" hidden></button><button id="vider">Tout effacer</button></div></div>
+<canvas role="img" aria-label="Carte à colorier : touche un pays pour lui donner la couleur choisie"></canvas></div></div></section>
+<section class="band" id="q2"><div><h2>Question 2. Dessine une carte qui a besoin de 5 couleurs</h2>
+<p class="regle">Dessine les frontières comme tu veux, puis colorie ta carte ou laisse l’ordinateur chercher.</p>
+<div class="jeu"><div class="cote"><div class="bar" id="modes" role="group" aria-label="Outil"><button data-m="dessin" aria-pressed="true">Dessiner</button><button data-m="couleur" aria-pressed="false">Colorier</button></div><div class="palette" role="group" aria-label="Couleurs"></div><p class="mot" role="status"></p><div class="bar"><button id="ordi" class="plein">L’ordinateur colorie</button><button id="annuler">Annuler le dernier trait</button><button id="effacer">Tout effacer</button></div></div>
+<canvas class="dessin" role="img" aria-label="Feuille où dessiner sa carte"></canvas></div></div></section>
+<section><div><h2>Tu n’as pas réussi ? C’est normal !</h2>
+<div class="theo"><b>Le théorème des quatre couleurs</b>Toute carte dessinée sur une feuille peut être coloriée avec 4 couleurs au plus.</div>
+<p>Chaque pays doit être d’un seul morceau.</p>
+<ul class="dates"><li><b>1852</b><span>Francis Guthrie, un jeune Anglais, colorie une carte de l’Angleterre. Quatre couleurs lui suffisent, et il se demande si c’est toujours vrai.</span></li>
+<li><b>1879</b><span>Alfred Kempe publie une démonstration. Tout le monde la croit juste.</span></li>
+<li><b>1890</b><span>Percy Heawood y trouve une erreur. Il démontre quand même que 5 couleurs suffisent toujours.</span></li>
+<li><b>1976</b><span>Kenneth Appel et Wolfgang Haken démontrent que 4 suffisent, avec l’aide d’un ordinateur : il y a trop de cas pour les vérifier à la main.</span></li>
+<li><b>2005</b><span>Georges Gonthier fait vérifier toute la démonstration par un logiciel spécialisé.</span></li></ul>
+<p>C’est le premier grand théorème démontré avec un ordinateur. On ne connaît toujours pas de démonstration courte, faisable entièrement à la main.</p></div></section>
+<script src="decor/couleurs.js"></script></body></html>
