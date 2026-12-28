@@ -75,20 +75,18 @@
   /* « Défi 10/17 ✓ » tient sur une ligne, même sur un petit téléphone */
   @media(min-width:350px){#titre{white-space:nowrap}}
   @media(max-width:380px){#defi .rang{gap:.2rem}}
-  /* Fourier, sous l'écran du dessin ; son médaillon y mène */
-  body{position:relative}
-  #medaillon{position:absolute;left:.8rem;bottom:.4rem;display:flex;align-items:center;gap:.5rem;min-height:44px;color:var(--douce);text-underline-offset:3px;line-height:1.1}
-  #medaillon img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid var(--bord)}
+  /* Fourier, juste sous le dessin : son titre dépasse en bas de l'écran, il annonce la suite */
+  body{position:relative;height:calc(100vh - 3.6rem);height:calc(100dvh - 3.6rem)}
+  @media (max-height:520px){body{height:100vh;height:100dvh}}   /* téléphone couché : toute la place au dessin */
   #fourier{position:absolute;top:100%;left:0;right:0;background:#eff2f9;border-top:2px solid var(--bord)}
-  #fourier>div{max-width:56rem;margin:auto;padding:2rem 1.2rem 2.5rem;display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1.2rem 2.2rem;align-items:start}
+  #fourier>div{max-width:56rem;margin:auto;padding:0 1.2rem 2.5rem;display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1.2rem 2.2rem;align-items:start}
   #fourier img{display:block;width:100%;height:auto;border-radius:16px;border:2px solid var(--bord)}
   #fourier figcaption{color:var(--douce);font-size:.95rem;margin-top:.4rem}
-  #fourier h2{font:700 clamp(1.5rem,4vw,2rem)/1.2 var(--craie)}
-  #fourier p{font-size:1.2rem;line-height:1.45;margin-top:.8rem}
+  #fourier h2{grid-column:1/-1;font:700 clamp(1.4rem,4vw,1.9rem)/1.2 var(--craie);padding-top:.7rem}
+  #fourier p{font-size:1.2rem;line-height:1.45} #fourier p+p{margin-top:.9rem}
   #fourier .theoreme{background:#fff;border:2px solid var(--bleu);border-radius:16px;padding:.9rem 1.1rem;font-size:1.35rem}
   #fourier .theoreme b{display:block;font:700 1.15rem var(--craie);color:#b23c20}
   @media(max-width:640px){#fourier>div{grid-template-columns:minmax(0,1fr)} #fourier figure{width:min(12rem,60vw);margin:auto}}
-  @media(max-width:559px){#medaillon span{display:none} #medaillon{left:.5rem}}
 </style>
 </head>
 <body>
@@ -104,7 +102,7 @@
   <p id="mot" role="status"></p>
   <button id="indice">Indice</button>
 </section>
-<div id="dessin"><canvas id="scene" role="img"></canvas><a id="medaillon" href="#fourier" aria-label="L’idée de Joseph Fourier"><img src="decor/fourier.webp" alt="" width="52" height="52"><span>L’idée de<br>Fourier ↓</span></a></div>
+<div id="dessin"><canvas id="scene" role="img"></canvas></div>
 <div id="reglages">
   <div class="regle"><span>Cercle à régler</span><div id="choix" role="group" aria-label="Cercle à régler"></div></div>
   <div class="pas">
@@ -116,11 +114,13 @@
   <p class="note">La vitesse est le nombre de tours du cercle pendant un tracé complet. Si elle est négative, le cercle tourne dans l’autre sens.</p>
 </div>
 <section id="fourier" aria-labelledby="t-fourier"><div>
+  <h2 id="t-fourier">L’idée de Joseph Fourier</h2>
   <figure><img src="decor/fourier.webp" width="520" height="648" loading="lazy" alt="Portrait gravé de Joseph Fourier">
   <figcaption>Joseph Fourier (1768-1830). Gravure de Geille d’après Boilly, Wellcome Collection, domaine public.</figcaption></figure>
-  <div><h2 id="t-fourier">L’idée de Joseph Fourier</h2>
-  <p class="theoreme"><b>Son théorème, en très simple</b>Tout dessin fait d’un seul trait qui se referme peut être tracé par des cercles qui tournent, accrochés les uns au bout des autres.</p>
-  <p>Avec peu de cercles, le dessin est grossier. Plus on en ajoute, plus il ressemble au modèle : on s’en approche autant qu’on veut.</p>
+  <div>
+  <p class="theoreme"><b>Avec des dessins</b>Tout dessin fait d’un seul trait qui se referme peut être tracé par des cercles qui tournent, accrochés les uns au bout des autres.</p>
+  <p class="theoreme"><b>Avec des fonctions</b>Toute fonction continue qui se répète (une fonction périodique) peut être approchée, d’aussi près qu’on veut, par une somme de sinus et de cosinus.</p>
+  <p>C’est la même idée : un point qui tourne sur un cercle donne un cosinus et un sinus. Avec peu de cercles, le dessin est grossier. Plus on en ajoute, plus il ressemble au modèle : on s’en approche autant qu’on veut.</p>
   <p>Fourier a eu cette idée en étudiant la chaleur, il y a plus de deux cents ans. Elle sert encore tous les jours : un son, par exemple, est une somme de vibrations simples, et c’est ainsi que ton téléphone enregistre la musique en prenant peu de place.</p></div>
 </div></section>
 <script>
