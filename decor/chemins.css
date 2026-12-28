@@ -1,0 +1,38 @@
+  /* Polices et encres du portail ; les algues de l’accueil (decor/algues.js) mènent ici. */
+  @font-face{font-family:'Kalam';font-weight:400;font-display:swap;src:url(../polices/kalam-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Kalam';font-weight:700;font-display:swap;src:url(../polices/kalam-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Patrick Hand';font-weight:400;font-display:swap;src:url(../polices/patrick-hand-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{color-scheme:light;--bord:#a9bae0;--bg:#fff;--ink:#1e2a4a;--soft:#5b5870;--grid:#c9d5ef;--band:#eff2f9;--b:#1746c4;--r:#d3202f;--g:#0b7d3e;--k:#1c1b2e}
+header{padding:.4rem max(4vw,16px)}header a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-underline-offset:3px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.15rem/1.45 'Patrick Hand',cursive;overflow-x:clip}
+section{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}section>*{max-width:1180px;margin-inline:auto}
+.band{background:var(--band)}
+h1,h2{font-family:'Kalam',cursive;font-weight:700;line-height:1.2;margin-block:0 10px}
+h1{font-size:clamp(26px,4vw,40px)}h2{font-size:clamp(21px,2.8vw,30px)}
+p{margin-block:0 14px}.t>p{max-width:68ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.two p{margin:6px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-block:14px 18px}
+button{font:inherit;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--bg)}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+/* L'exercice (Turquet, décembre 2026) : finir le chemin, trouver tous les chemins d'une longueur */
+.lens{display:flex;gap:4px}.lens button{width:46px;padding:0}
+#exo ul{margin:0 0 10px;padding-left:1.3em}#exo .regle{margin:0 0 6px}
+#ex-svg{display:block;width:100%;max-height:min(62vh,440px);background:#fff;border:2px solid var(--bord);border-radius:14px;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+#ex-mot{margin:0 0 8px;min-height:2.7em;line-height:1.35;font-size:1.25rem;font-weight:700;text-wrap:balance}#ex-mot.bien{color:var(--g)}#ex-mot.faux{color:var(--r)}
+#ex-vus{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px;margin-top:8px}
+#ex-vus svg{display:block;width:100%;aspect-ratio:1;background:#fff;border:2px solid var(--bord);border-radius:10px}#ex-vus svg.ici{border-color:var(--b);background:#e3ebff}
+/* Hugo Duminil-Copin */
+.cadre{background:#fff;border:2px solid var(--bord);border-radius:18px;padding:clamp(16px,3vw,30px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 34px;align-items:center}
+.cadre figure{margin:0;max-width:400px}.cadre img{display:block;width:100%;height:auto;border-radius:14px}.cadre figcaption{margin-top:6px;font-size:1rem;line-height:1.35;color:var(--soft)}.cadre figcaption a{color:inherit}
+.ouvert p{font-size:1.35rem;max-width:60ch;margin:0}
+.ouvert table{border-collapse:collapse;margin:14px 0 20px;font-size:1.25rem;font-variant-numeric:tabular-nums}.ouvert th,.ouvert td{border:2px solid var(--bord);background:#fff;padding:8px 14px;text-align:center}.ouvert th{text-align:left;font-weight:400}.ouvert tr:last-child td{font-weight:700;color:var(--b)}
+/* téléphone : le tableau debout, une longueur par ligne */
+@media(max-width:800px){.ouvert table,.ouvert tbody{display:flex}.ouvert table{width:max-content;max-width:100%}.ouvert tr{display:grid;grid-template-rows:repeat(11,auto)}.ouvert th,.ouvert td{padding:5px 14px;text-align:center;margin:-1px}}
+.cadre .dit{border:2px solid var(--b);border-radius:14px;padding:12px 16px;font-size:1.3rem}.cadre .dit>b{display:block;font-family:'Kalam',cursive;color:#b23c20;font-size:1.15rem}
+@media(max-width:640px){.cadre{grid-template-columns:minmax(0,1fr)}}
+.bouton{display:inline-flex;align-items:center;min-height:48px;padding:.4rem 1.1rem;border-radius:12px;background:#b23c20;color:#fff;font:700 1.15rem/1.2 'Kalam',cursive;text-decoration:none}
+.idee{margin-top:26px;border-top:2px solid var(--bord);padding-top:18px}.idee p{margin-bottom:14px}
