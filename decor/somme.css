@@ -1,0 +1,26 @@
+/* somme-infinie.html ; le reste vient de chemins, couleurs, recurrence, hanoi et chapeau.css */
+#a-fig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 24px;margin:14px 0 4px}#a-fig figure{margin:0;text-align:center}#a-fig svg{display:block;width:100%}
+#a-fig figcaption{display:flex;justify-content:center;align-items:center;min-height:96px;font-size:1.5rem;font-weight:700}
+@media(max-width:760px){#a-fig{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 16px}}
+.fr input{font:inherit;width:70px;height:48px;margin-top:3px;text-align:center;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}
+.fr input.ok{color:var(--b);border-color:var(--b);opacity:1}.fr input.bad{color:var(--r);border-color:var(--r)}
+#b-jeu,#c-plan{display:block;width:100%;user-select:none;-webkit-user-select:none}#b-jeu{max-width:min(100%,72vh);background:#fff;border:2px solid var(--bord);border-radius:14px;touch-action:pan-y}
+#b-jeu .p{cursor:grab;touch-action:none}#b-jeu .p.pris{cursor:grabbing}#b-jeu .p.vu rect{stroke:var(--b);stroke-width:2.2}#b-jeu .p:focus-visible{outline:none}#b-jeu .p:focus-visible rect{stroke:var(--r);stroke-width:2.2}
+#b-jeu text,#c-plan text,#a-fig text{font-family:'Patrick Hand',cursive;text-anchor:middle;dominant-baseline:central}
+.somme{font-size:1.35rem;font-weight:700;margin:12px 0 0;min-height:4.6em;line-height:2.3}.trou{font-size:1.3rem}
+#c-plan{max-width:640px}.defile{overflow-x:auto}.compte{margin-top:14px}.compte td:last-child{color:var(--r)}.compte td:nth-child(2){font-weight:700;color:var(--b)}
+.conj{margin-top:24px;border:2px solid var(--b);border-radius:14px;padding:16px 20px}.conj .mot{min-height:1.5em}
+/* les puissances : parenthèses dessinées à la hauteur de la fraction, exposant collé en haut */
+.pu{display:inline-flex;align-items:stretch;vertical-align:middle;white-space:nowrap}.pu svg{width:.32em;height:auto;fill:none;stroke:currentColor;stroke-width:1.7;overflow:visible}.pu svg path{vector-effect:non-scaling-stroke}.pu sup{align-self:flex-start;font-size:.7em;line-height:1;margin:-.25em 0 0 .12em}
+sup,sub{line-height:0}.eg{display:block;font-size:1.7rem;margin-top:8px}
+.theo .fr,.demo .fr{margin-inline:.1em}.demo p{font-size:1.25rem;line-height:1.9}
+.lignes{display:grid;grid-template-columns:auto 1fr;gap:14px .4em;align-items:center;font-size:1.45rem;margin:4px 0 18px}
+.etape>p:first-of-type{font-size:1.2rem}.etape .choix button{padding-block:8px;font-size:1.3rem}
+@media(max-width:640px){.lignes{font-size:1.2rem}.eg{font-size:1.4rem}#c-form{font-size:1.4rem}.demo{padding:14px}}
+.pu .dans{padding:.3em .1em .1em;white-space:nowrap}#c-tab td{white-space:nowrap}
+#c-tout[hidden]{display:none}#c-form>.m,.etape .fr,.etape .pu{margin-block:2px}
+/* Ramanujan et Kathrin Bringmann */
+.theo.f{font-size:1.35rem}.theo .eg{line-height:1.9}.chiffres{border-collapse:collapse;background:#fff;font-size:1.25rem;font-variant-numeric:tabular-nums;width:100%}.chiffres th,.chiffres td{border:2px solid var(--bord);padding:8px 12px;text-align:left;font-weight:400}.chiffres b{color:var(--g)}
+.hist figure{margin:0}.hist figcaption{margin-top:8px;font-size:1.05rem;line-height:1.35;color:var(--soft)}.rangs{width:100%;border-collapse:collapse;background:#fff;font-size:1.2rem}.rangs th,.rangs td{border:2px solid var(--bord);padding:6px 10px;text-align:center}.rangs th{font-weight:400}.rangs svg{display:block;margin:auto;height:auto;fill:var(--b)}.rangs .pair td:last-child{background:#d9f0e0;font-weight:700}
+#q5 .hist{grid-template-columns:minmax(0,46rem) minmax(0,23rem)}@media(max-width:800px){#q5 .hist{grid-template-columns:minmax(0,1fr)}#q5 figure{max-width:23rem}}
+.theo b.ici{display:inline;font:inherit;font-weight:700;color:inherit}
