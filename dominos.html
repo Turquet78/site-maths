@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Les dominos et Fibonacci — M. Turquet</title>
+<meta name="description" content="De combien de façons peut-on recouvrir un rectangle avec des dominos ? Trouve-les toutes, puis découvre et démontre la formule de Fibonacci : une idée pour le grand oral.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css"><link rel="stylesheet" href="decor/recurrence.css"><link rel="stylesheet" href="decor/hanoi.css"><link rel="stylesheet" href="decor/chapeau.css"><link rel="stylesheet" href="decor/dominos.css"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section id="exo"><div><h1>Les dominos et Fibonacci</h1>
+<p>Un domino recouvre deux cases voisines. On veut recouvrir tout un rectangle de 2 lignes et n colonnes, sans trou.</p>
+<h2>Question 1. Trouve toutes les façons de recouvrir le rectangle</h2>
+<div class="bar"><span id="o-l">Nombre de colonnes n</span><div id="o-n" class="lens" role="group" aria-labelledby="o-l"></div></div>
+<p id="o-mot" class="mot" role="status"></p>
+<svg id="o-jeu" viewBox="0 0 330 144" role="group" aria-label="Rectangle à recouvrir : touche deux cases voisines pour poser un domino"></svg>
+<div class="bar"><b id="o-nb"></b><button id="o-suite" class="plein" hidden></button><button id="o-vide">Vider le rectangle</button><button id="o-zero">Recommencer</button></div>
+<div id="o-vus" class="galerie"></div>
+<div class="nb"><p>On note <span class="u"><i>U</i><sub>n</sub></span> le nombre de façons de recouvrir un rectangle de n colonnes. Ce que tu as trouvé :</p><ul class="vals" id="o-vals"></ul></div></div></section>
+<section class="band" id="q2"><div><p class="oral">Prolongement pour le grand oral</p>
+<h2>Question 2. Découvre la formule de récurrence</h2>
+<p>Regarde les 5 nombres trouvés à la question 1. Quelle formule permet de calculer le suivant ? Teste-les toutes.</p>
+<div class="bar formules" id="f-choix"></div>
+<ul id="r-tests"></ul><p id="r-mot" class="mot" role="status"></p>
+<div id="six" hidden><p>Les 13 façons de recouvrir un rectangle de 6 colonnes, toutes trouvées par l’ordinateur :</p><div class="galerie" id="six-g"></div></div></div></section>
+<section id="q3"><div><h2>Question 3. Démontre cette formule</h2>
+<p>On veut recouvrir un rectangle de n+2 colonnes. Regarde seulement son bord droit.</p>
+<div class="two" id="etapes"></div>
+<div class="demo" id="demo" hidden><h3>La démonstration, rédigée</h3>
+<p>Soit n ⩾ 1. On compte les façons de recouvrir un rectangle de n+2 colonnes. On regarde la case en haut à droite. Elle est recouverte par un domino debout ou par un domino couché.</p>
+<ul><li><b>Le domino est debout.</b> Il recouvre toute la dernière colonne. Il reste un rectangle de n+1 colonnes : <b><span class="u"><i>U</i><sub>n+1</sub></span> façons</b>.</li>
+<li><b>Le domino est couché.</b> La case du dessous ne peut alors être recouverte que par un autre domino couché. Il reste un rectangle de n colonnes : <b><span class="u"><i>U</i><sub>n</sub></span> façons</b>.</li></ul>
+<p>Ces deux cas sont les seuls possibles, et ils n’arrivent jamais en même temps. On ajoute donc :</p>
+<p class="formule"><span class="u"><i>U</i><sub>n+2</sub></span> = <span class="u"><i>U</i><sub>n+1</sub></span> + <span class="u"><i>U</i><sub>n</sub></span></p></div></div></section>
+<section class="band"><div class="ouvert"><h2>Pour aller plus loin</h2>
+<p><b>La suite de Fibonacci.</b> Chaque nombre est la somme des deux précédents : 1, 2, 3, 5, 8, 13, 21, 34, 55… Leonardo de Pise, dit Fibonacci, l’a présentée en 1202 avec un problème de lapins.</p>
+<p><b>Le nombre d’or.</b> Divise chaque nombre par le précédent : 8 ÷ 5 = 1,6, puis 13 ÷ 8 = 1,625, puis 21 ÷ 13 ≈ 1,615… Le quotient s’approche du nombre d’or, <span class="fr"><span>1 + <span class="rac" role="img" aria-label="racine de 5"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L2.5 10.5L5.5 18.5L9.6 .8H10"/></svg><span>5</span></span></span><span>2</span></span> ≈ 1,618. On le retrouve dans le <a href="chapeau.html">pavage du chapeau</a>.</p></div></section>
+<section id="ouvert"><div><div class="pb"><h2>Deux problèmes ouverts</h2>
+<ul><li><b>Les nombres premiers de Fibonacci.</b> 2, 3, 5, 13, 89 et 233 sont dans la suite, et ce sont des nombres premiers. Y en a-t-il une infinité dans la suite ? Personne ne le sait.</li>
+<li><b>Les dominos dans l’espace.</b> Pour un rectangle de n’importe quelle taille, on connaît une formule depuis 1961. Mais pour remplir une boîte avec des briques de 2 cubes, personne n’a trouvé de formule qui marche pour toutes les boîtes.</li></ul></div></div></section>
+<script src="decor/dominos.js"></script></body></html>
