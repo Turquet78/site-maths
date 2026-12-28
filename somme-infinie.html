@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Une somme infinie — M. Turquet</title>
+<meta name="description" content="On ajoute 1, puis 1/2, puis 1/4, puis 1/8, sans jamais s’arrêter. Range les morceaux dans un rectangle, devine le résultat, puis démontre-le.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=3"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/somme.css?v=1"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section id="q1"><div><h1>Une somme infinie</h1>
+<p class="regle">On prend un carré de côté 1 : son aire est 1. On le coupe en deux verticalement et on garde une moitié. On coupe cette moitié en deux horizontalement et on garde une moitié. Et on recommence, sans jamais s’arrêter…</p>
+<h2>Question 1. Trouve l’aire de chaque morceau</h2>
+<p class="regle">Le morceau gardé est en couleur.</p>
+<form id="a-form"><div id="a-fig"></div><div class="bar"><button class="plein">Vérifier</button></div></form>
+<p class="mot" id="a-mot" role="status"></p></div></section>
+<section class="band" id="q2"><div><h2>Question 2. Range les morceaux dans le rectangle</h2>
+<p class="regle">Le rectangle a pour longueur 2 et pour largeur 1. Fais glisser chaque morceau dedans, sans le tourner. Tu peux aussi toucher un morceau, puis l’endroit où le poser.</p>
+<div class="jeu"><div class="cote"><p class="mot" id="b-mot" role="status"></p><p class="somme" id="b-somme"></p>
+<div class="bar"><button id="b-suite" class="plein" hidden>Et ensuite ? ↓</button><button id="b-aide">Indice</button><button id="b-zero">Recommencer</button></div></div>
+<svg id="b-jeu" viewBox="-17 -17 247 251" role="group" aria-label="Un rectangle de longueur 2 et de largeur 1, et six morceaux à ranger dedans"></svg></div></div></section>
+<section id="q3"><div><h2>Question 3. Et si on continue sans s’arrêter ?</h2>
+<p class="regle" id="c-avant">Range d’abord les 6 morceaux dans la question 2.</p>
+<div class="jeu" id="c-tout" hidden><div class="cote"><p class="m trou">Avec 6 morceaux, il reste une place vide, en rouge. Quelle est son aire ?</p>
+<form class="formule essai" id="c-trou"><span class="fr"><span>1</span><span><input type="text" inputmode="numeric" autocomplete="off" aria-label="dénominateur de l’aire de la place vide"></span></span><button>Vérifier</button></form>
+<p class="mot" id="c-mot" role="status"></p>
+<div class="bar"><button id="c-plus" class="plein" hidden>Ajouter le morceau suivant</button></div></div>
+<div><svg id="c-plan" viewBox="-17 -17 221 121" role="img" aria-label="Le rectangle rempli par les morceaux"></svg>
+<div class="defile"><table class="compte"><thead><tr><th scope="col">Nombre de morceaux</th><th scope="col">Somme des aires</th><th scope="col">Place vide</th></tr></thead><tbody id="c-tab"></tbody></table></div></div></div>
+<div class="conj" id="c-conj" hidden><h3>Ta conjecture</h3><p class="regle">Quand on ajoute de plus en plus de morceaux, de quel nombre la somme se rapproche-t-elle autant qu’on veut ?</p>
+<form class="formule essai" id="c-form"><span class="m">1 + {1|2} + {1|4} + {1|8} + {1|16} + …</span><span>=</span><input type="text" inputmode="decimal" autocomplete="off" aria-label="ta conjecture"><button>Vérifier</button></form>
+<p class="mot" id="c-verd" role="status"></p></div></div></section>
+<section class="band" id="q4"><div><h2>Question 4. Démontre-le</h2>
+<p class="regle">Le dessin aide à deviner, le calcul démontre.</p>
+<div class="theo"><b>Rappel de Première : la somme des puissances</b><span class="m">Si q ≠ 1, alors pour tout entier naturel n :</span><span class="m eg">1 + q + q<sup>2</sup> + … + q<sup>n</sup> = {1 − q<sup>n+1</sup>|1 − q}</span></div>
+<p class="regle m">On note S<sub>n</sub> = 1 + {1|2} + {1|4} + … + (1/2)^{n}.</p>
+<div class="two" id="etapes"></div>
+<div class="demo" id="demo" hidden><h3>La démonstration, rédigée</h3>
+<p>Soit n un entier naturel. Chaque terme est le précédent multiplié par <span class="m">{1|2}</span> : c’est la somme des puissances de <span class="m">q = {1|2}</span>, avec q ≠ 1. Donc :</p>
+<div class="lignes m"><span>S<sub>n</sub></span><span>= 1 + {1|2} + (1/2)^{2} + … + (1/2)^{n}</span>
+<span></span><span>= {1 − (1/2)^{n+1}|1 − {1|2}}</span>
+<span></span><span>= 2 × [1 − (1/2)^{n+1}]</span>
+<span></span><span>= 2 − (1/2)^{n}</span></div>
+<p class="m">Comme −1 &lt; {1|2} &lt; 1, (1/2)^{n} se rapproche de 0 autant qu’on veut quand n devient grand. Donc S<sub>n</sub> se rapproche de 2 autant qu’on veut. On écrit :</p>
+<p class="formule m">1 + {1|2} + {1|4} + {1|8} + {1|16} + … = 2</p>
+<p class="m"><b>Le lien avec le dessin.</b> S<sub>n</sub> = 2 − (1/2)^{n} : 2 est l’aire du rectangle, et (1/2)^{n} est l’aire de la place vide. Avec un nombre fini de morceaux, on n’atteint jamais 2.</p>
+<p><b>En Terminale</b>, on dit que la suite <span class="m">(S<sub>n</sub>)</span> <b>converge</b> vers 2, et que 2 est sa <b>limite</b>.</p></div></div></section>
+<section id="q5"><div><h2>Deux grands noms des sommes infinies</h2>
+<div class="hist"><div class="ouvert"><h3 class="nom">Srinivasa Ramanujan</h3>
+<p>Mathématicien indien (1887-1920). Il a appris les mathématiques presque seul, dans les livres. Il a rempli des cahiers de milliers de formules, dont beaucoup de sommes infinies, souvent sans donner de démonstration.</p>
+<div class="theo f"><b>Une de ses sommes infinies, publiée en 1914</b><span class="m eg">{1|π} = {2<span class="rac"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 19L10 0"/></svg><span>2</span></span>|9801} × [1103 + {24 × 27493|396<sup>4</sup>} + …]</span></div>
+<p>Il l’a publiée sans démonstration. Elle n’a été démontrée que dans les années 1980.</p></div>
+<figure><table class="chiffres"><thead><tr><th scope="col">Termes</th><th scope="col">Valeur trouvée pour π</th></tr></thead><tbody><tr><td>1</td><td><b>3,141592</b>7…</td></tr><tr><td>2</td><td><b>3,141592653589793</b>8…</td></tr></tbody></table><figcaption>En vert, les chiffres exacts de π. Chaque nouveau terme en donne environ 8 de plus !</figcaption></figure></div>
+<div class="hist savante"><div class="ouvert"><h3 class="nom">Kathrin Bringmann</h3>
+<p>Mathématicienne allemande, née en 1977, professeure à l’université de Cologne. Elle étudie des fonctions que Ramanujan a inventées à la fin de sa vie. Elle a reçu en 2009 le <b>prix SASTRA Ramanujan</b>.</p>
+<div class="theo f"><b>Ce qu’elle a démontré avec Ken Ono (2006)</b>On écrit un entier n de toutes les façons possibles comme somme d’entiers positifs. Une somme infinie donne <b class="ici">exactement</b> la différence entre le nombre d’écritures de rang pair et le nombre d’écritures de rang impair.</div>
+<p>Le <b>rang</b>, c’est le plus grand nombre de l’écriture moins la quantité de nombres. La formule avait été devinée par George Andrews en 1966, après les travaux de Leila Dragonette.</p></div>
+<figure><table class="rangs"><thead><tr><th scope="col">Écriture de 4</th><th scope="col">Dessin</th><th scope="col">Rang</th></tr></thead><tbody><tr><td>4</td><td><svg viewBox="0 0 48 12" width="48" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.6"/><circle cx="18" cy="6" r="4.6"/><circle cx="30" cy="6" r="4.6"/><circle cx="42" cy="6" r="4.6"/></svg></td><td>4 − 1 = 3</td></tr><tr><td>3 + 1</td><td><svg viewBox="0 0 36 24" width="36" height="24" aria-hidden="true"><circle cx="6" cy="6" r="4.6"/><circle cx="18" cy="6" r="4.6"/><circle cx="30" cy="6" r="4.6"/><circle cx="6" cy="18" r="4.6"/></svg></td><td>3 − 2 = 1</td></tr><tr class=pair><td>2 + 2</td><td><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="6" cy="6" r="4.6"/><circle cx="18" cy="6" r="4.6"/><circle cx="6" cy="18" r="4.6"/><circle cx="18" cy="18" r="4.6"/></svg></td><td>2 − 2 = 0</td></tr><tr><td>2 + 1 + 1</td><td><svg viewBox="0 0 24 36" width="24" height="36" aria-hidden="true"><circle cx="6" cy="6" r="4.6"/><circle cx="18" cy="6" r="4.6"/><circle cx="6" cy="18" r="4.6"/><circle cx="6" cy="30" r="4.6"/></svg></td><td>2 − 3 = −1</td></tr><tr><td>1 + 1 + 1 + 1</td><td><svg viewBox="0 0 12 48" width="12" height="48" aria-hidden="true"><circle cx="6" cy="6" r="4.6"/><circle cx="6" cy="18" r="4.6"/><circle cx="6" cy="30" r="4.6"/><circle cx="6" cy="42" r="4.6"/></svg></td><td>1 − 4 = −3</td></tr></tbody></table><figcaption>Pour n = 4 : 1 rang pair (en vert) et 4 rangs impairs. La différence est 1 − 4 = −3, et la somme infinie donne exactement −3.</figcaption></figure></div></div></section>
+<script src="decor/somme.js?v=1"></script></body></html>
