@@ -3,7 +3,9 @@
    Chargé et lancé par router() (index.html) sur l'accueil SEUL, arrêté en le quittant.
    - la scène est calculée une fois, par bandes (jamais d'image figée au départ), puis
      seule la lumière bouge ;
-   - un appareil qui peine l'allège tout seul : moins de points, puis l'eau immobile ;
+   - un appareil qui peine l'allège tout seul (ALLEGE, index.html) : moins de points, puis une
+     image du récif (recif-large.webp, recif-haut.webp : la même scène, calculée d'avance) et
+     moins de poissons. Changer la scène = refaire ces deux images ;
    - sans WebGL, le lagon DESSINÉ prend la place ;
    - « moins d'animations » : tout est immobile.
    ===================================================================== */
@@ -17,7 +19,7 @@ const TOILE=()=>'<canvas class="toile bete"></canvas>';
 const genre=k=>{const c=document.documentElement.classList;c.toggle('recif',k==='recif');c.toggle('lagon',k==='lagon')};
 /* Le doigt, commun aux fonds aimantés : sans lui, un aimant se promène tout seul */
 function aimant(dessine){const W=innerWidth,H=innerHeight,g=toile(),D={x:W*.15,y:H*.6,ax:0,ay:0,main:false};let id=0,mx=0,my=0,fin=0,av=0;
-  const tr=t=>{id=requestAnimationFrame(tr);if(t-av<15)return;av=t;if(D.main&&fin&&t>fin)D.main=false;const x=D.main?mx:W*(.5+.44*Math.cos(t/3400)),y=D.main?my:H*(.5+.34*Math.sin(t/2300)),k=D.main?.3:.05;D.x+=(x-D.x)*k;D.y+=(y-D.y)*k;dessine(g,W,H,D,t)};
+  const tr=t=>{id=requestAnimationFrame(tr);if(t-av<(ALLEGE.niveau>1?30:15))return;av=t;if(D.main&&fin&&t>fin)D.main=false;const x=D.main?mx:W*(.5+.44*Math.cos(t/3400)),y=D.main?my:H*(.5+.34*Math.sin(t/2300)),k=D.main?.3:.05;D.x+=(x-D.x)*k;D.y+=(y-D.y)*k;dessine(g,W,H,D,t)};
   const v=e=>{mx=e.clientX;my=e.clientY;D.main=true;fin=performance.now()+(e.pointerType==='mouse'?6000:1500)};
   if(CALME){for(let i=0;i<60;i++)dessine(g,W,H,D,0)}else id=requestAnimationFrame(tr);addEventListener('pointermove',v);addEventListener('pointerdown',v);
   return()=>{cancelAnimationFrame(id);removeEventListener('pointermove',v);removeEventListener('pointerdown',v)}}
@@ -112,7 +114,7 @@ function peindre(esp,loin){
   g.globalCompositeOperation='source-atop';g.fillStyle=`rgba(40,140,170,${[.1,.36,.62][loin]})`;g.fillRect(-100,-60,200,120);return SPR[k]=c}
 function bancReel(){const al=Math.random;let P=null,Z=[],zt=-1;return aimant((g,W,H,D,t)=>{
   if(t-zt>250||zt<0){zt=t;Z=[...document.querySelectorAll('.hero h1,.hero .sub,.cercles h2,.cercles .haut button,.cercles .bas label,.cercles .bas p')].map(e=>e.getBoundingClientRect()).filter(q=>q.bottom>0&&q.top<H)}
-  if(!P){const n=Math.round(Math.min(64,W*H/15500));P=[...Array(n)].map((_,i)=>{const e=i<n*.72?'fus':i<n*.88?'chi':'pap',z=al();return{e,x:al()*W,y:H*(.1+al()*.6),u:(al()<.5?-1:1)*(.8+al()),v:0,z,k:(e==='fus'?.2:.24)+z*.26,f:al()*T,d:1}}).sort((a,b)=>a.z-b.z)}
+  if(!P){const n=Math.round(Math.min(64,W*H/15500)*(ALLEGE.niveau>1?.4:1));P=[...Array(n)].map((_,i)=>{const e=i<n*.72?'fus':i<n*.88?'chi':'pap',z=al();return{e,x:al()*W,y:H*(.1+al()*.6),u:(al()<.5?-1:1)*(.8+al()),v:0,z,k:(e==='fus'?.2:.24)+z*.26,f:al()*T,d:1}}).sort((a,b)=>a.z-b.z)}
   g.clearRect(0,0,W,H);for(const p of P){let n=0,cx=0,cy=0,cu=0,cv=0,ex=0,ey=0;for(const q of P){if(q===p)continue;const dx=q.x-p.x,dy=q.y-p.y,d=dx*dx+dy*dy;if(d<3600){ex-=dx/(d+30)*14;ey-=dy/(d+30)*14}if(q.e===p.e&&d<22500){n++;cx+=dx;cy+=dy;cu+=q.u;cv+=q.v}}
     const c=p.e==='fus'?1:.25;if(n){p.u+=(cx/n*.0007+(cu/n-p.u)*.03)*c;p.v+=(cy/n*.0007+(cv/n-p.v)*.03)*c}p.u+=ex*.03;p.v+=ey*.03;
     const dx=p.x-D.x,dy=p.y-D.y,d=Math.hypot(dx,dy)||1;let peur=0;if(D.main&&d<170){peur=1-d/170;p.u+=dx/d*peur*1.1;p.v+=dy/d*peur*.8}
@@ -120,15 +122,20 @@ function bancReel(){const al=Math.random;let P=null,Z=[],zt=-1;return aimant((g,
     p.v=p.v*.96+Math.sin(t/1900+p.f)*.006;if(p.x<-60)p.u+=.12;if(p.x>W+60)p.u-=.12;if(p.y<80+p.z*90)p.v+=.05;if(p.y>H*.8)p.v-=.07;
     const w=Math.hypot(p.u,p.v)||1,vm=Math.max(.55,Math.min(peur?5:(p.e==='fus'?1.5:.85)*(.6+p.z*.6),w)),z=w+(vm-w)*.15;p.u*=z/w;p.v*=z/w;p.x+=p.u;p.y+=p.v;
     p.d+=(Math.sign(p.u||1)-p.d)*.1;const sp=peindre(p.e,p.z>.62?0:p.z>.3?1:2),A=Math.max(-.5,Math.min(.5,Math.atan2(p.v,Math.abs(p.u)+.4)));
-    p.f+=.06+z*.075;g.save();g.translate(p.x,p.y);g.scale(p.k*(Math.abs(p.d)<.15?.15*Math.sign(p.d||1):p.d),p.k);g.rotate(A);for(let i=0;i<40;i++){const q=1-i/40;g.drawImage(sp,i*5,0,Math.min(7,200-i*5),120,i*5-100,-60+Math.sin(p.f+i*.105)*q*q*11,Math.min(7,200-i*5),120)}g.restore()}})}
+    p.f+=.06+z*.075;g.save();g.translate(p.x,p.y);g.scale(p.k*(Math.abs(p.d)<.15?.15*Math.sign(p.d||1):p.d),p.k);g.rotate(A);const pas=ALLEGE.niveau>1?4:1;for(let i=0;i<40;i+=pas){const q=1-i/40,l=Math.min(5*pas+2,200-i*5);g.drawImage(sp,i*5,0,l,120,i*5-100,-60+Math.sin(p.f+i*.105)*q*q*11,l,120)}g.restore()}})}
 
 /* Le lagon dessiné, pour un appareil sans 3D */
 function lagon(){genre('lagon');FD.innerHTML=ocean();return poissonsAnime(true)}
-let niveau=0;try{niveau=+sessionStorage.getItem('recifNiveau')||0}catch(e){}
+/* Le récif en image, pour un appareil lent ; si elle manque, le bleu du lagon */
+function recifImage(){
+  genre('recif');FD.innerHTML='<img class="toile mer" alt="">'+TOILE();
+  const i=FD.querySelector('.mer');i.style.objectFit='cover';i.onload=()=>i.classList.add('prete');i.src=`decor/recif-${innerHeight>innerWidth?'haut':'large'}.webp`;
+  return bancReel()}
 function recif(){
+  if(ALLEGE.niveau>1)return recifImage();
   genre('recif');FD.innerHTML='<canvas class="toile mer"></canvas>'+TOILE();
   const cv=FD.querySelector('.mer'),G=cv.getContext('webgl',{antialias:false,alpha:false});if(!G)return lagon();
-  const W=innerWidth,H=innerHeight,e=Math.min(1.25,devicePixelRatio||1,1500/Math.max(W,H))*(niveau?.6:1),w=cv.width=Math.round(W*e),h=cv.height=Math.round(H*e);
+  const W=innerWidth,H=innerHeight,e=Math.min(1.25,devicePixelRatio||1,1500/Math.max(W,H))*(ALLEGE.niveau?.6:1),w=cv.width=Math.round(W*e),h=cv.height=Math.round(H*e);
   /* les deux programmes se préparent en arrière-plan (KHR_parallel_shader_compile) : demander leur état trop tôt figerait la page */
   const para=G.getExtension('KHR_parallel_shader_compile'),prog=f=>{const p=G.createProgram();for(const [ty,s] of [[G.VERTEX_SHADER,RECIF_V],[G.FRAGMENT_SHADER,f]]){const o=G.createShader(ty);G.shaderSource(o,s);G.compileShader(o);G.attachShader(p,o)}G.bindAttribLocation(p,0,'a');G.linkProgram(p);return p},
    pret=p=>{if(!G.getProgramParameter(p,G.LINK_STATUS))throw Error(G.getProgramInfoLog(p)||'recif');G.useProgram(p);G.uniform1f(G.getUniformLocation(p,'asp'),W/H)};
@@ -141,19 +148,22 @@ function recif(){
   const eau=t=>{G.uniform1f(uT,t);G.drawArrays(G.TRIANGLES,0,3)};
   const bande=()=>{const q=etape/N|0,y=Math.floor((etape%N)*h/N);G.useProgram(p1);G.uniform1f(uQ,q);G.bindFramebuffer(G.FRAMEBUFFER,cibles[q]);G.enable(G.SCISSOR_TEST);G.scissor(0,y,w,Math.ceil(h/N)+1);G.drawArrays(G.TRIANGLES,0,3);
     if(++etape===2*N){G.disable(G.SCISSOR_TEST);G.bindFramebuffer(G.FRAMEBUFFER,null);G.useProgram(p2);G.uniform1i(G.getUniformLocation(p2,'A'),0);G.uniform1i(G.getUniformLocation(p2,'B'),1);eau(9);cv.classList.add('prete')}};
-  const attendre=()=>{if(fini)return;
+  /* la page figée plus de 0,7 s par la préparation : la prochaine visite prendra l'image */
+  let vue=0,fige=false;const guet=t=>{if(vue&&t-vue>700&&!fige){fige=true;ALLEGE.ranger(2)}vue=t},cachee=()=>{vue=der=0;som=nb=0};
+  document.addEventListener('visibilitychange',cachee);
+  const attendre=t=>{if(fini)return;guet(t);
     if(para&&!G.isContextLost()&&![p1,p2].every(p=>G.getProgramParameter(p,para.COMPLETION_STATUS_KHR))){id=requestAnimationFrame(attendre);return}
     if(G.isContextLost())return;   /* l'évènement « contexte perdu » relance */
     try{pret(p1);pret(p2)}catch(x){console.error(x);fermer();arret=lagon();return}
     uQ=G.getUniformLocation(p1,'quoi');uT=G.getUniformLocation(p2,'T');id=requestAnimationFrame(tr)};
-  const tr=t=>{if(fini)return;id=requestAnimationFrame(tr);if(etape<2*N){bande();der=0;return}
-    if(CALME||niveau>1){cancelAnimationFrame(id);return}
+  const tr=t=>{if(fini)return;id=requestAnimationFrame(tr);if(etape<2*N){guet(t);bande();der=0;return}
+    if(CALME){cancelAnimationFrame(id);return}
     /* trop lent ? on allège (les pauses d'un onglet caché ne comptent pas) */
-    if(der&&t-der<400&&++nb>30){som+=t-der;if(nb===100){if(som/70>42){niveau++;try{sessionStorage.setItem('recifNiveau',niveau)}catch(x){}if(niveau===1){relancer();return}}som=0;nb=30}}der=t;
+    if(der&&++nb>8){som+=t-der;if(som>2000){const m=som/(nb-8);if(m>42){ALLEGE.niveau=fige||m>90?2:ALLEGE.niveau+1;ALLEGE.ranger(ALLEGE.niveau);relancer();return}som=0;nb=8}}der=t;
     if(t-av<30)return;av=t;eau(9+t/1000)};
   id=requestAnimationFrame(attendre);
   cv.addEventListener('webglcontextlost',x=>{x.preventDefault();if(!fini)setTimeout(()=>{if(!fini){pertes++;relancer()}},400)});
-  return()=>{fini=true;cancelAnimationFrame(id);fin();G.getExtension('WEBGL_lose_context')?.loseContext()}}
+  return()=>{fini=true;document.removeEventListener('visibilitychange',cachee);cancelAnimationFrame(id);fin();G.getExtension('WEBGL_lose_context')?.loseContext()}}
 let arret=null,pertes=0,large=0;
 function fermer(){if(arret)arret();arret=null;FD.innerHTML='';genre('')}
 function relancer(){fermer();large=innerWidth;arret=pertes>2?lagon():recif()}
