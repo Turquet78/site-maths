@@ -10,14 +10,15 @@
 <meta property="og:title" content="M. Turquet — Mathématiques au lycée">
 <meta property="og:description" content="Cours, fiches d'exercices, devoirs et exercices interactifs de mathématiques pour la Seconde, la Première et la Terminale.">
 <meta property="og:url" content="https://turquet78.github.io/site-maths/">
+<!-- l'écriture des noms de classe et des textes, demandée avant tout le reste -->
+<link rel="preload" as="font" type="font/woff2" href="polices/kalam-700-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="polices/patrick-hand-400-latin.woff2" crossorigin>
 <script>
 /* L'eau en premier (Turquet, décembre 2026) : sur l'accueil, le bleu du lagon est là dès le
-   premier affichage, jamais le papier quadrillé d'abord ; et recif.js part avant les photos.
-   router() prend la suite ; si le fichier manque, l'accueil garde ce bleu. */
+   premier affichage, jamais le papier quadrillé d'abord. Puis les trois classes ; le récif
+   n'est demandé qu'après elles (apresClasses). S'il manque, l'accueil garde ce bleu. */
 if(!location.hash.replace(/^#\/?/,"")){
   document.documentElement.classList.add("recif");
-  const l=document.createElement("link"); l.rel="preload"; l.as="script"; l.href="decor/recif.js"; l.fetchPriority="high";
-  document.head.append(l);
 }
 </script>
 <style>
@@ -78,6 +79,10 @@ if(!location.hash.replace(/^#\/?/,"")){
 
   main{max-width:1000px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
   .view{animation:rise .45s ease both}
+  .vue-accueil{animation:none}   /* les classes sont là tout de suite, sans fondu */
+  /* la figure du sinus garde sa place et n'apparaît qu'après les classes */
+  .vue-accueil:not(.classes-la) .figures{visibility:hidden}
+  .classes-la .figures{animation:paraitre .5s ease both}@keyframes paraitre{from{opacity:0}}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 
   /* Les cadres sont tracés au MARQUEUR, à la couleur du niveau, par
@@ -457,7 +462,7 @@ function vueAccueil(){
   const cartes = NIVEAUX.map(n=>{
     const lien = (CONFIG.exercicesInteractifs[n.nom] || "").trim();
     return `<a class="classe" href="${lien || "#/"+n.key}" style="--c:${n.encre};--fond:${n.fond};--bord:${n.bord};--plein:${n.plein}">
-      <img src="${imageClasse(n.key)}" alt="" width="710" height="630">
+      <img src="${imageClasse(n.key)}" alt="" width="710" height="630" fetchpriority="high">
       <h2>${n.nom}${SYMBOLES[n.symbole]}</h2>
       <span class="entrer" aria-hidden="true">Entrer →</span>
     </a>`;
@@ -1107,12 +1112,26 @@ if(!calme.matches)tourne=true;
 /* Le récif de l'accueil : son fichier ne se charge que là. L'eau est là tout de suite, la
    scène quand elle est prête ; un raté laisse le bleu, jamais le papier quadrillé. */
 let surAccueil=false;
+/* Les trois classes d'abord (Turquet, décembre 2026) : les décors ne se chargent et ne se
+   calculent qu'une fois les noms et les photos à l'écran — au plus tard après 4 s —, car préparer la 3D
+   peut figer un ordinateur plusieurs secondes. Un clic avant ouvre la classe normalement. */
+function apresClasses(suite){
+  const v=document.querySelector(".vue-accueil"), image=()=>new Promise(requestAnimationFrame);
+  Promise.race([
+    Promise.all([document.fonts.load('700 28px Kalam',"Seconde").catch(()=>{}),
+      ...[...v.querySelectorAll(".classe img")].map(i=>i.decode().catch(()=>{}))]),
+    new Promise(f=>setTimeout(f,4000))
+  ]).then(image).then(image).then(()=>setTimeout(()=>{ if(v.isConnected) suite(); },50));
+}
 function fondAccueil(oui){
   surAccueil=oui;
   const c=document.documentElement.classList;
-  if(window.RECIF) RECIF[oui?"ouvrir":"fermer"]();
+  if(window.RECIF && (!oui || document.getElementById("app").querySelector(".vue-accueil"))) RECIF[oui?"ouvrir":"fermer"]();
   if(!oui) c.remove("recif"); else if(!c.contains("lagon")) c.add("recif");
-  if(window.RECIF || !oui || document.getElementById("recif-js")) return;
+}
+function recifAccueil(){
+  if(window.RECIF){ fondAccueil(true); return; }
+  if(document.getElementById("recif-js")) return;
   const s=document.createElement("script"); s.id="recif-js"; s.src="decor/recif.js";
   s.onload=()=>{ if(surAccueil) fondAccueil(true); };
   document.head.append(s);
@@ -1159,11 +1178,11 @@ function router(){
      ne le redessine pas — elle remettrait la figure et l'énigme à zéro. */
   if(!n && app.querySelector(".vue-accueil")) return;
   if(!n){ app.innerHTML = vueAccueil(); window.scrollTo(0,0);
-    /* une figure en panne n'empêche jamais de choisir sa classe */
-    try{ animerAccueil(app.querySelector(".vue-accueil")); }catch(e){ console.error(e); }
-    classesAccueil();
-    enigmeAccueil();
-    alguesAccueil();
+    apresClasses(()=>{
+      const v=app.querySelector(".vue-accueil"); v.classList.add("classes-la");
+      /* une figure en panne n'empêche jamais de choisir sa classe */
+      try{ animerAccueil(v); }catch(e){ console.error(e); }
+      recifAccueil(); classesAccueil(); enigmeAccueil(); alguesAccueil(); });
     return; }
   if(sub==="fiches"){
     app.innerHTML = vueFiches(n);
