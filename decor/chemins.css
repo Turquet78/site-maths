@@ -42,3 +42,8 @@ button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--
 .hist{display:grid;grid-template-columns:minmax(0,46rem) minmax(0,19rem);gap:20px 48px;align-items:start}
 .portrait{margin:18px 0}.portrait img{display:block;width:100%;height:auto;max-height:25rem;object-fit:cover;object-position:50% 20%;border-radius:14px}.portrait figcaption{margin-top:8px;font-size:1.05rem;line-height:1.35;color:var(--soft)}.portrait figcaption a{color:inherit}.portrait b{color:var(--ink)}
 @media(max-width:800px){.hist{grid-template-columns:minmax(0,1fr)}.portrait{max-width:19rem;margin:4px 0 0}}
+.theo{border:2px solid var(--b);border-radius:14px;padding:14px 20px;font-size:1.5rem;margin:14px 0;max-width:46rem}.theo b{display:block;font:700 1.2rem 'Kalam',cursive;color:#b23c20}
+.portrait b:first-child,.nom{display:block;font:700 1.6rem/1.25 'Kalam',cursive;color:var(--ink)}.nom{margin:0 0 6px}
+.savante{margin-top:26px;padding-top:22px;border-top:2px solid var(--bord)}.savante .ouvert p{font-size:1.3rem}.v{font-family:'Times New Roman',Times,serif;font-style:italic}
+.portrait svg{display:block;width:100%;height:auto;margin-bottom:12px}.puzzle rect{fill:#e2ebff;stroke:var(--ink);stroke-width:.6}.puzzle text{text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.graphe path{fill:none;stroke:var(--soft);stroke-width:.14}
+.cadre .dit+p{margin-top:14px}.cadre .dit ul{margin:6px 0 0;padding-left:1.2em}

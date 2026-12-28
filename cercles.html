@@ -83,7 +83,8 @@
   #fourier img{display:block;width:100%;height:auto;border-radius:16px;border:2px solid var(--bord)}
   #fourier figcaption{color:var(--douce);font-size:.95rem;margin-top:.4rem}
   #fourier h2{grid-column:1/-1;font:700 clamp(1.4rem,4vw,1.9rem)/1.2 var(--craie);padding-top:.7rem}
-  #fourier p{font-size:1.2rem;line-height:1.45} #fourier p+p{margin-top:.9rem}
+  #fourier p{font-size:1.2rem;line-height:1.45} #fourier p+p,#fourier .theoreme+p{margin-top:.9rem}
+  #fourier figcaption a{color:inherit}
   #fourier .theoreme{background:#fff;border:2px solid var(--bleu);border-radius:16px;padding:.9rem 1.1rem;font-size:1.35rem}
   #fourier .theoreme b{display:block;font:700 1.15rem var(--craie);color:#b23c20}
   @media(max-width:640px){#fourier>div{grid-template-columns:minmax(0,1fr)} #fourier figure{width:min(12rem,60vw);margin:auto}}
@@ -121,8 +122,14 @@
   <p class="theoreme"><b>Avec des dessins</b>Tout dessin fait d’un seul trait qui se referme peut être tracé par des cercles qui tournent, accrochés les uns au bout des autres.</p>
   <p class="theoreme"><b>Avec des fonctions</b>Toute fonction continue qui se répète (une fonction périodique) peut être approchée, d’aussi près qu’on veut, par une somme de sinus et de cosinus.</p>
   <p>C’est la même idée : un point qui tourne sur un cercle donne un cosinus et un sinus. Avec peu de cercles, le dessin est grossier. Plus on en ajoute, plus il ressemble au modèle : on s’en approche autant qu’on veut.</p>
-  <p>Fourier a eu cette idée en étudiant la chaleur, il y a plus de deux cents ans. Elle sert encore tous les jours : un son, par exemple, est une somme de vibrations simples, et c’est ainsi que ton téléphone enregistre la musique en prenant peu de place.</p>
-  <p><b>Après Fourier, les ondelettes.</b> La mathématicienne belge et américaine Ingrid Daubechies a construit de petites ondes qui s’arrêtent vite, les ondelettes. L’une d’elles sert au format d’image JPEG 2000. En 2023, elle est la première femme à recevoir le prix Wolf de mathématiques.</p></div>
+  <p>Fourier a eu cette idée en étudiant la chaleur, il y a plus de deux cents ans. Elle sert encore tous les jours : un son, par exemple, est une somme de vibrations simples, et c’est ainsi que ton téléphone enregistre la musique en prenant peu de place.</p></div>
+  <h2>Les ondelettes d’Ingrid Daubechies</h2>
+  <figure><img src="decor/daubechies.jpg" width="196" height="250" loading="lazy" alt="Ingrid Daubechies souriante">
+  <figcaption>Ingrid Daubechies (née en 1954), en 2010. Photo recadrée : Ehrhard Behrends, <a href="https://opc.mfo.de/detail?photo_id=13137">Archives of the Mathematisches Forschungsinstitut Oberwolfach</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.fr">CC BY-SA 2.0 DE</a>.</figcaption></figure>
+  <div>
+  <div class="theoreme"><b>Ce qu’elle a démontré en 1988</b>Pour tout entier k, il existe une petite onde, l’ondelette, qui est k fois dérivable et qui vaut 0 en dehors d’un intervalle borné. On la déplace, on la resserre ou on l’étire, et avec ces copies on peut approcher, d’aussi près qu’on veut, toute fonction d’énergie finie. Chaque fonction s’écrit d’une seule façon.</div>
+  <p>Les ondes de Fourier ne s’arrêtent jamais. Les ondelettes, elles, s’arrêtent : elles décrivent bien un détail placé à un seul endroit, comme le bord d’un objet dans une photo. L’une d’elles sert au format d’image JPEG 2000.</p>
+  <p>Mathématicienne belge et américaine, Ingrid Daubechies est professeure à l’université Duke. En 2023, elle est la première femme à recevoir le prix Wolf de mathématiques.</p></div>
 </div></section>
 <script>
 const $=i=>document.getElementById(i), T=2*Math.PI;
