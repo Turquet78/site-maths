@@ -1,0 +1,11 @@
+/* carres.html ; le reste vient de chemins, couleurs, recurrence, hanoi et chapeau.css */
+.plan{display:block;width:min(100%,74vh);background:#fff;border-radius:6px;user-select:none;-webkit-user-select:none}
+.plan text{font-family:'Patrick Hand',cursive;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.tas{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;margin-bottom:12px;min-height:44px}
+.tas button{width:var(--c);height:var(--c);min-height:0;padding:0;border:2px solid var(--ink);border-radius:5px;background:var(--t);font-size:1.15rem;line-height:1}
+.jeu .cote .mot{margin-top:0;min-height:2.7em}.large{font-size:1.25rem;min-height:1.5em;margin:10px 0 0}
+.coin{fill:none;stroke:var(--r);stroke-linecap:round;stroke-linejoin:round;animation:coin 1.4s ease-in-out infinite}@keyframes coin{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.coin{animation:none}}
+.x{font-family:'KaTeX_Math','Times New Roman',serif;font-style:italic}.plan .x{font-style:italic}
+#c-q{font-size:1.25rem}#c-q h3{font:700 1.3rem/1.3 'Kalam',cursive;margin:0 0 4px}#c-q p{margin:0 0 6px}#c-faits{list-style:none;margin:12px 0 0;padding:0;font-size:1.2rem}
+#c-choix button:disabled:not(.ok){display:none}.cube{background:#fff;max-width:52rem}.cube ol{padding-left:1.4em;margin:0 0 14px}.cube li{margin:8px 0}
