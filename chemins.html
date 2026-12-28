@@ -35,7 +35,10 @@ button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--
 /* Hugo Duminil-Copin */
 .cadre{background:#fff;border:2px solid var(--bord);border-radius:18px;padding:clamp(16px,3vw,30px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 34px;align-items:center}
 .cadre figure{margin:0;max-width:400px}.cadre img{display:block;width:100%;height:auto;border-radius:14px}.cadre figcaption{margin-top:6px;font-size:1rem;line-height:1.35;color:var(--soft)}.cadre figcaption a{color:inherit}
-.ouvert p{font-size:1.35rem;max-width:60ch;margin:0}.cadre .dit{border:2px solid var(--b);border-radius:14px;padding:12px 16px;font-size:1.3rem}.cadre .dit>b{display:block;font-family:'Kalam',cursive;color:#b23c20;font-size:1.15rem}
+.ouvert p{font-size:1.35rem;max-width:60ch;margin:0}
+.ouvert table{border-collapse:collapse;margin:14px 0 20px;font-size:1.25rem;font-variant-numeric:tabular-nums}.ouvert th,.ouvert td{border:2px solid var(--bord);background:#fff;padding:8px 14px;text-align:center}.ouvert th{text-align:left;font-weight:400}.ouvert tr:last-child td{font-weight:700;color:var(--b)}
+/* téléphone : le tableau debout, une longueur par ligne */
+@media(max-width:800px){.ouvert table,.ouvert tbody{display:flex}.ouvert table{width:max-content;max-width:100%}.ouvert tr{display:grid;grid-template-rows:repeat(11,auto)}.ouvert th,.ouvert td{padding:5px 14px;text-align:center;margin:-1px}}.cadre .dit{border:2px solid var(--b);border-radius:14px;padding:12px 16px;font-size:1.3rem}.cadre .dit>b{display:block;font-family:'Kalam',cursive;color:#b23c20;font-size:1.15rem}
 @media(max-width:640px){.cadre{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header><a href="./">← Accueil</a></header>
@@ -52,6 +55,8 @@ button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--
 <div><p class="regle"><b>Tes chemins</b></p><div id="ex-vus"></div><div class="bar"><button id="ex-suite" hidden></button><button id="ex-zero" hidden>Recommencer cette longueur</button></div></div></div>
 </section>
 <section class="band"><div class="ouvert"><h2>Et une formule ?</h2>
+<p id="nb-t">Voici le nombre de chemins, avec les règles de l’exercice du dessus :</p>
+<table aria-labelledby="nb-t"><tbody><tr><th scope="row">Longueur n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th scope="row">Nombre de chemins</th><td>1</td><td>3</td><td>9</td><td>21</td><td>53</td><td>139</td><td>359</td><td>939</td><td>2 445</td><td>6 415</td></tr></tbody></table>
 <p>On n’a pas trouvé de formule qui donne, en fonction de la longueur n, le nombre de chemins auto-évitants. Même avec l’IA, cela reste un <b>problème ouvert</b>.</p></div></section>
 <section><div class="cadre"><div><h2>Hugo Duminil-Copin</h2>
 <p>Mathématicien français, né en 1985. Il a reçu en 2022 la <b>médaille Fields</b>, l’une des plus hautes récompenses en mathématiques, pour ses travaux sur les changements d’état en physique, comme la percolation.</p>
