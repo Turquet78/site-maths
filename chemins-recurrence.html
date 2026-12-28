@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Grand oral : une formule de récurrence — M. Turquet</title>
+<meta name="description" content="Compter les chemins auto-évitants qui ne redescendent pas : une formule de récurrence, à vérifier puis à démontrer avec un schéma.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css"><link rel="stylesheet" href="decor/recurrence.css"></head><body>
+<header><a href="chemins.html">← Les chemins auto-évitants</a></header>
+<section id="exo" data-monte><div class="t"><h1>Grand oral : une formule de récurrence</h1>
+<p>Un chemin auto-évitant avance de carreau en carreau sur un quadrillage, sans jamais repasser par un point déjà visité. On ajoute ici une condition : <b>le chemin ne peut pas redescendre</b>.</p></div>
+<h2 id="ex-t">Question 1. Trouve tous les chemins</h2>
+<div class="bar"><span id="ex-ll">Longueur du chemin</span><div id="ex-lens" class="lens" role="group" aria-labelledby="ex-ll"></div></div>
+<div class="two"><div>
+<p class="regle">Le premier trait, vertical, est déjà tracé. <b id="ex-q"></b></p>
+<ul><li>Le chemin ne revient jamais sur lui-même.</li><li>Il <b>ne redescend jamais</b> : chaque trait va à gauche, à droite ou vers le haut.</li></ul>
+<p id="ex-mot" role="status"></p>
+<svg id="ex-svg" tabindex="0" role="application" aria-label="Quadrillage : touche le point suivant, ou utilise les flèches du clavier"></svg>
+<div class="bar"><button id="ex-undo">Effacer le dernier trait</button><button id="ex-aide">Indice</button></div></div>
+<div><p class="regle"><b>Tes chemins</b></p><div id="ex-vus"></div><div class="bar"><button id="ex-suite" hidden></button><button id="ex-zero" hidden>Recommencer cette longueur</button></div></div></div>
+<div class="nb"><p>On note <span class="u"><i>U</i><sub>n</sub></span> le nombre de chemins de longueur n. On obtient :</p>
+<ul class="vals"><li><span class="u"><i>U</i><sub>1</sub></span> = <b>1</b></li><li><span class="u"><i>U</i><sub>2</sub></span> = <b>3</b></li><li><span class="u"><i>U</i><sub>3</sub></span> = <b>7</b></li><li><span class="u"><i>U</i><sub>4</sub></span> = <b>17</b></li><li><span class="u"><i>U</i><sub>5</sub></span> = <b>41</b></li><li><span class="u"><i>U</i><sub>6</sub></span> = <b id="u6">?</b></li></ul></div>
+</section><section class="band" id="q2"><div><h2>Question 2. Vérifie la formule pas à pas</h2>
+<p>Pour tout entier n ⩾ 1 :</p>
+<p class="formule"><span class="u"><i>U</i><sub>n+2</sub></span> = 2 × <span class="u"><i>U</i><sub>n+1</sub></span> + <span class="u"><i>U</i><sub>n</sub></span></p>
+<p>Remplace chaque terme par sa valeur, puis calcule.</p>
+<div id="pas"></div></div></section>
+<section id="q3"><div><h2>Question 3. Démontre la formule avec un schéma</h2>
+<p>On prend tous les chemins de longueur n+1 et on ajoute un trait à chacun, pour obtenir les chemins de longueur n+2.</p>
+<div class="two">
+<div class="etape" id="e-h"><h3>a) Le dernier trait est horizontal</h3><p>Touche tous les points où le chemin peut continuer.</p><svg tabindex="0" role="application" aria-label="Chemin qui finit par un trait horizontal vers la droite : touche les points où il peut continuer, ou utilise les flèches"></svg><p class="mot" role="status"></p></div>
+<div class="etape" id="e-v" hidden><h3>b) Le dernier trait est vertical</h3><p>Touche tous les points où le chemin peut continuer.</p><svg tabindex="0" role="application" aria-label="Chemin qui finit par un trait vertical : touche les points où il peut continuer, ou utilise les flèches"></svg><p class="mot" role="status"></p></div>
+<div class="etape" id="e-n" hidden><h3>c) Combien de chemins de longueur n+1 finissent par un trait vertical ?</h3><p>Pense au chemin qui reste quand on efface ce trait.</p><svg role="img" aria-label="Le même chemin, son dernier trait vertical en pointillés"></svg><div class="bar choix"><button data-r="0"><span class="u"><i>U</i><sub>n+2</sub></span></button><button data-r="0"><span class="u"><i>U</i><sub>n+1</sub></span></button><button data-r="1"><span class="u"><i>U</i><sub>n</sub></span></button></div><p class="mot" role="status"></p></div>
+<div class="etape" id="e-c" hidden><h3>d) Compte tous les chemins de longueur n+2</h3>
+<p>Chaque chemin de longueur n+1 donne au moins <b>2</b> chemins. Ceux qui finissent par un trait vertical en donnent <b>1 de plus</b>.</p>
+<div class="formule bilan"><span class="u"><i>U</i><sub>n+2</sub></span> = 2 × <select aria-label="Nombre de tous les chemins de longueur n+1" data-v="n+1"><option value="">…</option><option value="n">Uₙ</option><option value="n+1">Uₙ₊₁</option><option value="n+2">Uₙ₊₂</option></select> + <select aria-label="Nombre de chemins de longueur n+1 qui finissent par un trait vertical" data-v="n"><option value="">…</option><option value="n">Uₙ</option><option value="n+1">Uₙ₊₁</option><option value="n+2">Uₙ₊₂</option></select></div>
+<p class="mot" role="status"></p></div>
+</div>
+<div class="demo" id="demo" hidden><h3>La démonstration, rédigée</h3>
+<p>Soit n ⩾ 1. Chaque chemin de longueur n+2 s’obtient d’une seule façon : on ajoute un trait à un chemin de longueur n+1.</p>
+<ul><li>Si le dernier trait est horizontal, on peut continuer tout droit ou vers le haut : <b>2 façons</b>.</li>
+<li>Si le dernier trait est vertical, on peut aller à gauche, à droite ou vers le haut : <b>3 façons</b>, donc une de plus.</li>
+<li>Les chemins de longueur n+1 qui finissent par un trait vertical sont les chemins de longueur n auxquels on ajoute un trait vers le haut : il y en a <span class="u"><i>U</i><sub>n</sub></span>.</li></ul>
+<p>Les <span class="u"><i>U</i><sub>n+1</sub></span> chemins donnent chacun 2 chemins, et <span class="u"><i>U</i><sub>n</sub></span> d’entre eux en donnent un de plus. Donc :</p>
+<p class="formule"><span class="u"><i>U</i><sub>n+2</sub></span> = 2 × <span class="u"><i>U</i><sub>n+1</sub></span> + <span class="u"><i>U</i><sub>n</sub></span></p></div>
+</div></section>
+<script src="decor/chemins.js"></script>
+<script src="decor/recurrence.js"></script></body></html>

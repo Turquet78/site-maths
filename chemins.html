@@ -2,45 +2,8 @@
 <html lang="fr"><head><meta charset="utf-8"><title>Les chemins auto-évitants — M. Turquet</title>
 <meta name="description" content="Des chemins sur un quadrillage qui ne repassent jamais par le même point : trouve tous ceux d’une longueur donnée.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-  /* Polices et encres du portail ; les algues de l’accueil (decor/algues.js) mènent ici. */
-  @font-face{font-family:'Kalam';font-weight:400;font-display:swap;src:url(polices/kalam-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-  @font-face{font-family:'Kalam';font-weight:700;font-display:swap;src:url(polices/kalam-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-  @font-face{font-family:'Patrick Hand';font-weight:400;font-display:swap;src:url(polices/patrick-hand-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@view-transition{navigation:auto}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
-:root{color-scheme:light;--bord:#a9bae0;--bg:#fff;--ink:#1e2a4a;--soft:#5b5870;--grid:#c9d5ef;--band:#eff2f9;--b:#1746c4;--r:#d3202f;--g:#0b7d3e;--k:#1c1b2e}
-header{padding:.4rem max(4vw,16px)}header a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-underline-offset:3px}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.15rem/1.45 'Patrick Hand',cursive;overflow-x:clip}
-section{padding:clamp(24px,3.5vw,52px) max(4vw,16px)}section>*{max-width:1180px;margin-inline:auto}
-.band{background:var(--band)}
-h1,h2{font-family:'Kalam',cursive;font-weight:700;line-height:1.2;margin-block:0 10px}
-h1{font-size:clamp(26px,4vw,40px)}h2{font-size:clamp(21px,2.8vw,30px)}
-p{margin-block:0 14px}.t>p{max-width:68ch}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
-.two p{margin:6px 0 0}
-.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-block:14px 18px}
-button{font:inherit;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
-button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--bg)}
-:focus-visible{outline:3px solid var(--r);outline-offset:2px}
-@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
-/* L'exercice (Turquet, décembre 2026) : finir le chemin, trouver tous les chemins d'une longueur */
-.lens{display:flex;gap:4px}.lens button{width:46px;padding:0}
-#exo ul{margin:0 0 10px;padding-left:1.3em}#exo .regle{margin:0 0 6px}
-#ex-svg{display:block;width:100%;max-height:min(62vh,440px);background:#fff;border:2px solid var(--bord);border-radius:14px;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
-#ex-mot{margin:0 0 8px;min-height:2.7em;line-height:1.35;font-size:1.25rem;font-weight:700;text-wrap:balance}#ex-mot.bien{color:var(--g)}#ex-mot.faux{color:var(--r)}
-#ex-vus{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px;margin-top:8px}
-#ex-vus svg{display:block;width:100%;aspect-ratio:1;background:#fff;border:2px solid var(--bord);border-radius:10px}#ex-vus svg.ici{border-color:var(--b);background:#e3ebff}
-/* Hugo Duminil-Copin */
-.cadre{background:#fff;border:2px solid var(--bord);border-radius:18px;padding:clamp(16px,3vw,30px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 34px;align-items:center}
-.cadre figure{margin:0;max-width:400px}.cadre img{display:block;width:100%;height:auto;border-radius:14px}.cadre figcaption{margin-top:6px;font-size:1rem;line-height:1.35;color:var(--soft)}.cadre figcaption a{color:inherit}
-.ouvert p{font-size:1.35rem;max-width:60ch;margin:0}
-.ouvert table{border-collapse:collapse;margin:14px 0 20px;font-size:1.25rem;font-variant-numeric:tabular-nums}.ouvert th,.ouvert td{border:2px solid var(--bord);background:#fff;padding:8px 14px;text-align:center}.ouvert th{text-align:left;font-weight:400}.ouvert tr:last-child td{font-weight:700;color:var(--b)}
-/* téléphone : le tableau debout, une longueur par ligne */
-@media(max-width:800px){.ouvert table,.ouvert tbody{display:flex}.ouvert table{width:max-content;max-width:100%}.ouvert tr{display:grid;grid-template-rows:repeat(11,auto)}.ouvert th,.ouvert td{padding:5px 14px;text-align:center;margin:-1px}}.cadre .dit{border:2px solid var(--b);border-radius:14px;padding:12px 16px;font-size:1.3rem}.cadre .dit>b{display:block;font-family:'Kalam',cursive;color:#b23c20;font-size:1.15rem}
-@media(max-width:640px){.cadre{grid-template-columns:minmax(0,1fr)}}
-</style></head><body>
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css"></head><body>
 <header><a href="./">← Accueil</a></header>
 <section id="exo"><div class="t"><h1>Les chemins auto-évitants</h1>
 <p>Un chemin auto-évitant avance de carreau en carreau sur un quadrillage, sans jamais repasser par un point déjà visité.</p></div>
@@ -57,7 +20,9 @@ button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--
 <section class="band"><div class="ouvert"><h2>Et une formule ?</h2>
 <p id="nb-t">Voici le nombre de chemins, avec les règles de l’exercice du dessus :</p>
 <table aria-labelledby="nb-t"><tbody><tr><th scope="row">Longueur n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th scope="row">Nombre de chemins</th><td>1</td><td>3</td><td>9</td><td>21</td><td>53</td><td>139</td><td>359</td><td>939</td><td>2 445</td><td>6 415</td></tr></tbody></table>
-<p>On n’a pas trouvé de formule qui donne, en fonction de la longueur n, le nombre de chemins auto-évitants. Même avec l’IA, cela reste un <b>problème ouvert</b>.</p></div></section>
+<p>On n’a pas trouvé de formule qui donne, en fonction de la longueur n, le nombre de chemins auto-évitants. Même avec l’IA, cela reste un <b>problème ouvert</b>.</p>
+<div class="idee"><p><b>Idée pour le grand oral :</b> en rajoutant d’autres conditions, on peut obtenir une formule de récurrence.</p>
+<a class="bouton" href="chemins-recurrence.html">Trouver la formule de récurrence →</a></div></div></section>
 <section><div class="cadre"><div><h2>Hugo Duminil-Copin</h2>
 <p>Mathématicien français, né en 1985. Il a reçu en 2022 la <b>médaille Fields</b>, l’une des plus hautes récompenses en mathématiques, pour ses travaux sur les changements d’état en physique, comme la percolation.</p>
 <p class="dit"><b>Ce qu’il a démontré sur les chemins auto-évitants</b>Sur un réseau en nid d’abeille, quand on ajoute un pas, le nombre de chemins est multiplié, à la longue, par exactement <math><msqrt><mrow><mn>2</mn><mo>+</mo><msqrt><mn>2</mn></msqrt></mrow></msqrt></math> ≈ 1,848.</p>
@@ -65,74 +30,4 @@ button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:var(--
 <p>Sur notre quadrillage à carreaux, le nombre qui joue ce rôle vaut environ 2,638. Sa valeur exacte est encore inconnue !</p></div>
 <figure><img src="decor/duminil-copin.jpg" width="400" height="266" alt="Hugo Duminil-Copin devant un tableau couvert de formules"><figcaption>Hugo Duminil-Copin en 2014. Photo : Tatjana Ruf, <a href="https://opc.mfo.de/detail?photo_id=18812">Archives of the Mathematisches Forschungsinstitut Oberwolfach</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.fr">CC BY-SA 2.0 DE</a>.</figcaption></figure>
 </div></section>
-<script>{
-/* L'élève finit le chemin commencé par un trait vertical. Règle : jamais deux fois le même point, jamais
-   sous l'axe, et l'axe touché une seule fois au plus après le départ (donc jamais longé).
-   Une faute se montre tout de suite, en rouge ; un chemin juste s'ajoute aux chemins trouvés. */
-const $=i=>document.getElementById(i),DIR=[[-1,0,'gauche'],[0,1,'haut'],[1,0,'droite'],[0,-1,'bas']],CLE='chemins-trouves';
-const egal=(a,b)=>a[0]===b[0]&&a[1]===b[1];
-/* ce qui ne va pas si le chemin P continue en q ('' : rien) */
-const faute=(P,q)=>P.some(p=>egal(p,q))?'il revient sur lui-même':q[1]<0?'il passe sous l’axe des abscisses':
-  q[1]===0&&P.slice(1).some(p=>p[1]===0)?'il touche l’axe des abscisses une deuxième fois':'';
-const tous=n=>{const L=[],va=P=>{if(P.length===n+1){L.push(P);return}for(const[a,b]of DIR){const p=P.at(-1),q=[p[0]+a,p[1]+b];if(!faute(P,q))va([...P,q])}};va([[0,0],[0,1]]);return L};
-const cle=P=>P.slice(1).map((p,i)=>DIR.findIndex(d=>d[0]===p[0]-P[i][0]&&d[1]===p[1]-P[i][1])).join('');
-let garde={};try{garde=JSON.parse(localStorage.getItem(CLE))||{}}catch(e){}
-let n=2,SOL=[],P=[],etat='cours',ici='',tire=false;   /* etat : cours, juste, faux */
-const vus=()=>{const L=garde[n];return Array.isArray(L)?L.filter(k=>SOL.some(s=>cle(s)===k)):[]};
-const noter=L=>{garde[n]=L;try{localStorage.setItem(CLE,JSON.stringify(garde))}catch(e){}};
-const dire=(t,c='')=>{$('ex-mot').textContent=t;$('ex-mot').className=c};
-const pl=(k,m)=>k+' '+m+(k>1?'s':'');
-const trace=Q=>'M'+Q.map(([x,y])=>x+' '+-y).join('L');
-function dessiner(){
-  const R=n-1,x0=-R-.8,x1=R+.8,h=n+2.25,c=etat==='faux'?'var(--r)':'var(--b)',f=P.at(-1);let g='';
-  g+=`<rect x="${x0}" y="0" width="${x1-x0}" height="3" fill="#e6ecf8"/>`;
-  for(let x=-R;x<=R;x++)g+=`<path d="M${x} ${-n-.9}V2" stroke="var(--grid)" stroke-width=".025"/>`;
-  for(let y=-1;y<=n;y++)g+=`<path d="M${x0} ${-y}H${x1}" stroke="var(--grid)" stroke-width=".025"/>`;
-  g+=`<path d="M${x0} 0H${x1-.05}m-.16 -.1l.16 .1l-.16 .1" fill="none" stroke="var(--ink)" stroke-width=".04"/>`;
-  for(let x=-R;x<=R;x++)for(let y=-1;y<=n;y++){const v=etat==='cours'&&Math.abs(x-f[0])+Math.abs(y-f[1])===1&&!P.some(p=>egal(p,[x,y]));g+=`<circle cx="${x}" cy="${-y}" r="${v?.11:.055}" fill="${v?'#8ba1d4':'#a9bae0'}"/>`}
-  g+=`<path d="${trace(P)}" fill="none" stroke="${c}" stroke-width=".15" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 0V-1" stroke="${etat==='faux'?c:'var(--ink)'}" stroke-width=".15" stroke-linecap="round"/>`;
-  g+=`<circle r=".13" fill="var(--ink)"/><circle cx="${f[0]}" cy="${-f[1]}" r=".17" fill="${c}"/>`;
-  $('ex-svg').setAttribute('viewBox',`${x0} ${-n-.9} ${x1-x0} ${h}`);$('ex-svg').innerHTML=g;
-  $('ex-undo').disabled=P.length<3&&etat==='cours';$('ex-undo').textContent=etat==='cours'?'Effacer le dernier trait':'Nouveau chemin';
-}
-function listes(){
-  const L=vus(),fini=L.length===SOL.length;
-  $('ex-vus').innerHTML=L.map(k=>{const Q=SOL.find(s=>cle(s)===k),X=Q.map(p=>p[0]),Y=Q.map(p=>p[1]),m=(Math.min(...X)+Math.max(...X))/2,o=(Math.min(...Y)+Math.max(...Y))/2,t=n+.9;
-    return`<svg class="${k===ici?'ici':''}" role="img" aria-label="${[...k].map(i=>DIR[i][2]).join(', ')}" viewBox="${m-t/2} ${-o-t/2} ${t} ${t}"><path d="${trace(Q)}" fill="none" stroke="var(--b)" stroke-width="${t*.045}" stroke-linejoin="round" stroke-linecap="round"/><circle r="${t*.05}" fill="var(--ink)"/></svg>`}).join('');
-  $('ex-zero').hidden=!L.length;$('ex-aide').disabled=fini;$('ex-suite').hidden=!fini||n>=5;$('ex-suite').textContent=`Passer à la longueur ${n+1} →`;
-  $('ex-lens').innerHTML=[2,3,4,5].map(i=>`<button data-n="${i}" aria-pressed="${i===n}" aria-label="Longueur ${i}">${i}</button>`).join('');
-}
-const neuf=()=>{P=[[0,0],[0,1]];etat='cours'};
-const bilan=()=>{const k=vus().length;return k===SOL.length?`Tu as trouvé les ${k} chemins de longueur ${n}.`:k?`${pl(k,'chemin')} trouvé${k>1?'s':''}. Il en manque encore.`:`Trouve tous les chemins de longueur ${n}.`};
-function ouvrir(k){n=k;SOL=tous(n);ici='';neuf();$('ex-q').textContent=n===2?'Ajoute 1 trait pour finir le chemin.':`Ajoute ${n-1} traits pour finir le chemin.`;dire(bilan(),vus().length===SOL.length?'bien':'');dessiner();listes()}
-function juger(){
-  const k=cle(P),L=vus();ici=k;etat='juste';
-  if(L.includes(k))dire('Ce chemin est juste, mais tu l’as déjà trouvé. '+(L.length<SOL.length?'Il en manque encore.':''));
-  else{noter([...L,k]);const m=vus().length;
-    dire(m===SOL.length?`Bravo ! Tu as trouvé les ${m} chemins de longueur ${n}.`:`Juste ! ${pl(m,'chemin')} trouvé${m>1?'s':''}. Il en manque encore.`,'bien')}
-  listes();
-}
-/* rend vrai si le trait est posé et que le chemin peut encore continuer */
-function aller(q){
-  if(etat!=='cours'){neuf();ici='';dire(bilan());listes()}
-  const f=P.at(-1);if(egal(q,f)||Math.abs(q[0]-f[0])+Math.abs(q[1]-f[1])!==1){dessiner();return false}
-  if(egal(q,P.at(-2))){if(P.length>2)P.pop();dessiner();return true}   /* revenir d'un pas efface ce pas */
-  const e=faute(P,q);P.push(q);
-  if(e){etat='faux';dire(`Faux : ${e}. Recommence ce chemin.`,'faux')}else if(P.length===n+1)juger();
-  dessiner();return etat==='cours';
-}
-const S=$('ex-svg'),point=e=>{const m=S.getScreenCTM().inverse(),x=m.a*e.clientX+m.e,y=-(m.d*e.clientY+m.f),q=[Math.round(x)+0,Math.round(y)+0];
-  return Math.hypot(x-q[0],y-q[1])<(e.type==='pointerdown'?.49:.36)&&Math.abs(q[0])<n&&q[1]>=-1&&q[1]<=n?q:null};
-S.onpointerdown=e=>{const q=point(e);tire=true;try{S.setPointerCapture(e.pointerId)}catch(x){}if(q&&!aller(q)&&etat!=='cours')tire=false};
-S.onpointermove=e=>{if(!tire)return;const q=point(e);if(q&&!egal(q,P.at(-1))&&!aller(q)&&etat!=='cours')tire=false};
-S.onpointerup=S.onpointercancel=()=>{tire=false};
-S.onkeydown=e=>{const i=['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].indexOf(e.key);
-  if(e.key==='Backspace'){e.preventDefault();$('ex-undo').click();return}if(i<0)return;e.preventDefault();
-  if(etat!=='cours'){neuf();ici=''}const f=P.at(-1);aller([f[0]+DIR[i][0],f[1]+DIR[i][1]])};
-$('ex-undo').onclick=()=>{if(etat!=='cours'){neuf();ici='';dire(bilan());listes()}else if(P.length>2)P.pop();dessiner()};
-$('ex-aide').onclick=()=>{const L=vus(),m=SOL.find(s=>!L.includes(cle(s)));if(!m)return;neuf();dessiner();
-  dire(n===2?'Depuis le bout du premier trait, combien de directions sont possibles ?':`Il manque un chemin qui commence par : ${[...cle(m)].slice(0,-1).map(i=>DIR[i][2]).join(', ')}…`)};
-$('ex-lens').onclick=e=>{const k=+e.target.dataset.n;if(k){ouvrir(k);$('ex-lens').children[k-2].focus()}};
-$('ex-suite').onclick=()=>ouvrir(n+1);$('ex-zero').onclick=()=>{noter([]);ouvrir(n)};
-ouvrir(2);
-}</script></body></html>
+<script src="decor/chemins.js"></script></body></html>
