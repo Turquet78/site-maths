@@ -136,6 +136,10 @@ if(!location.hash.replace(/^#\/?/,"")){
   .nageoire{transform-origin:28px 10px;animation:nageoire 1.8s ease-in-out infinite alternate}@keyframes nageoire{from{transform:rotate(-16deg)}to{transform:rotate(26deg)}}
   .bulles i{position:absolute;bottom:12%;aspect-ratio:1;border-radius:50%;border:1.6px solid rgba(255,255,255,.9);animation:bulle linear infinite}@keyframes bulle{from{transform:none;opacity:0}10%{opacity:.9}to{transform:translate(8px,-90vh);opacity:0}}
   @media (prefers-reduced-motion:reduce){.rayon,.algue,.tortue,.nageoire,.bulles i{animation:none}.mer{transition:none}}
+  /* Les algues du bas de l'accueil (decor/algues.js), enracinées dans le pied de page */
+  #algues{display:none;height:clamp(150px,24vw,230px);margin-top:-3.5rem;pointer-events:none}
+  :is(.recif,.lagon) #algues{display:block}
+  #algues canvas{display:block;width:100%;height:100%}
   /* L'énigme du jour (decor/enigmes.js) */
   .enigme{margin-top:1.6rem;background:rgba(255,255,255,.95);border-radius:18px;font-size:1.25rem;line-height:1.45}
   .enigme[hidden],.enigme [hidden]{display:none}
@@ -319,6 +323,8 @@ if(!location.hash.replace(/^#\/?/,"")){
 </div>
 
 <main id="app"></main>
+
+<div id="algues" aria-hidden="true"><canvas></canvas></div>
 
 <footer>Ressources mises à disposition gratuitement pour les élèves</footer>
 
@@ -1125,6 +1131,13 @@ function enigmeAccueil(){
   document.head.append(s);
 }
 
+/* Les algues du bas : leur fichier ne se charge que sur l'accueil ; un raté laisse l'eau vide. */
+function alguesAccueil(){
+  if(document.getElementById("algues-js")) return;
+  const s=document.createElement("script"); s.id="algues-js"; s.src="decor/algues.js";
+  document.head.append(s);
+}
+
 /* ---------- Routeur ---------- */
 function router(){
   const app = document.getElementById("app");
@@ -1141,6 +1154,7 @@ function router(){
     try{ animerAccueil(app.querySelector(".vue-accueil")); }catch(e){ console.error(e); }
     classesAccueil();
     enigmeAccueil();
+    alguesAccueil();
     return; }
   if(sub==="fiches"){
     app.innerHTML = vueFiches(n);
