@@ -128,8 +128,8 @@ if(!location.hash.replace(/^#\/?/,"")){
   #fond svg,.toile{position:absolute;inset:0;width:100%;height:100%}
   .mer{opacity:0;transition:opacity 1s}.mer.prete{opacity:1}
   :is(.recif,.lagon) .figures{--papier:#fff;background:rgba(255,255,255,.86);border-radius:18px;padding:.6rem .8rem 0}
-  :is(.recif,.lagon) .valeurs{background:rgba(255,255,255,.93);border:0;border-radius:18px;padding:1.4rem 1.5rem 1.6rem;margin-top:1.6rem}
-  :is(.recif,.lagon) .cercles{border:0;margin-top:1.6rem;padding:1.4rem 1.5rem 1.6rem}
+  :is(.recif,.lagon) .valeurs{background:rgba(255,255,255,.93);border:0;border-radius:18px;padding:1.4rem 1.5rem 1.6rem;margin-top:.7rem}
+  :is(.recif,.lagon) .cercles{border:0;margin-top:1.6rem;padding:1.4rem 1.5rem 0}
   :is(.recif,.lagon) footer{background:var(--barre)}
   .recif :is(.hero h1,.hero .sub,.cercles h2,.cercles .bas p,.cercles label){color:#fff;text-shadow:0 1px 2px rgba(3,38,58,.95),0 0 6px rgba(3,48,72,.8),0 0 16px rgba(3,56,84,.7)}
   .recif :is(.hero .sub,.cercles .bas p){font-weight:700}
@@ -142,8 +142,9 @@ if(!location.hash.replace(/^#\/?/,"")){
   .bulles i{position:absolute;bottom:12%;aspect-ratio:1;border-radius:50%;border:1.6px solid rgba(255,255,255,.9);animation:bulle linear infinite}@keyframes bulle{from{transform:none;opacity:0}10%{opacity:.9}to{transform:translate(8px,-90vh);opacity:0}}
   @media (prefers-reduced-motion:reduce){.rayon,.algue,.tortue,.nageoire,.bulles i{animation:none}.mer{transition:none}}
   /* Les algues (decor/algues.js), sous le dessin par des cercles, enracinées dans leur explication */
-  .algues{margin-top:1.6rem}
-  .algues canvas{display:block;width:calc(100% + 3rem);height:clamp(150px,24vw,230px);margin:0 -1.5rem -12px;pointer-events:none}
+  .algues{margin-top:.7rem}
+  #algues{margin-top:-.5rem}   /* tout contre le dessin (Turquet, décembre 2026) */
+  .algues canvas{display:block;width:calc(100% + 3rem);height:clamp(125px,16vw,160px);margin:0 -1.5rem -12px;pointer-events:none}
   .algues>div{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.5rem;background:rgba(255,255,255,.95);border-radius:18px;padding:1.1rem 1.5rem 1.2rem}
   .algues p{flex:1 1 24rem;min-width:0;font-size:1.2rem;line-height:1.4;text-wrap:pretty}
   .algues a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem 1rem;border-radius:12px;background:#b23c20;color:#fff;font:700 1.1rem var(--craie);text-decoration:none}
