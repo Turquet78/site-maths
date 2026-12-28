@@ -1,5 +1,6 @@
 /* =====================================================================
-   Les algues du bas de l'accueil (Turquet, décembre 2026).
+   Les algues de l'accueil, sous le dessin par des cercles (Turquet, décembre 2026).
+   L'explication, pour les élèves : chemins.html.
    Chaque algue est une tige de TROIS segments qui passe, de façon continue, par les
    9 chemins sans boucle de longueur 3 du quadrillage qui partent du sable vers le haut
    et peuvent le retoucher sans le longer : du plus à gauche (haut, gauche, bas) au plus
@@ -9,18 +10,19 @@
    - « moins d'animations » : immobiles, chacune arrêtée sur l'un des 9 chemins.
    ===================================================================== */
 (()=>{
-const CV=document.querySelector('#algues canvas');if(!CV)return;
 const CALME=matchMedia('(prefers-reduced-motion:reduce)');
 /* direction, en degrés, des deuxième et troisième segments (le premier monte toujours) */
 const CHEMINS=[[180,270],[180,180],[180,90],[90,180],[90,90],[90,0],[0,90],[0,0],[0,-90]];
 const doux=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
 const COUL=[['#14594f','#4fb088'],['#2f6a3a','#93bf5a'],['#6b4a33','#c79a5b'],['#125560','#45a79f'],['#6d3558','#c67b9c']];
+window.ALGUES={ouvrir(CV){
 let W=0,H=0,g=null,A=[],id=0,av=0,vue=false;
 function planter(){
   W=CV.clientWidth;H=CV.clientHeight;if(!W||!H)return;
   const q=Math.min(2,devicePixelRatio||1);CV.width=W*q;CV.height=H*q;g=CV.getContext('2d');g.setTransform(q,0,0,q,0,0);
-  const pas=Math.min(118,W/4),n=Math.max(4,Math.round(W/pas));
-  A=[...Array(n)].map((_,i)=>({x:(i+.5+.22*Math.sin(i*2.4))*W/n,u:(H/3.35)*[1,.74,.9,.66,.84][i%5],c:COUL[(i*2+(i/5|0))%5],r:i*1.3,i}))
+  /* sur un grand écran, une marge : aucune algue ne se fait couper au bord de la toile */
+  const M=W>600?70:0,L=W-2*M,n=Math.max(4,Math.round(L/108));
+  A=[...Array(n)].map((_,i)=>({x:M+(i+.5+.22*Math.sin(i*2.4))*L/n,u:(H/3.35)*(M&&(!i||i===n-1)?.7:[1,.74,.9,.66,.84][i%5]),c:COUL[(i*2+(i/5|0))%5],r:i*1.3,i}))
     .sort((a,b)=>a.u-b.u);
 }
 /* où en est l'algue entre 0 (à gauche) et 8 (à droite) : l'aller, puis le retour */
@@ -43,10 +45,12 @@ function algue(a,t){
   g.beginPath();for(const [X,Y,c,d,l] of P)g.lineTo(X-d*large(l),Y+c*large(l));for(const [X,Y,c,d,l] of P.slice().reverse())g.lineTo(X+d*large(l),Y-c*large(l));g.closePath();g.fill();
 }
 function peindre(t){if(!g)return;g.clearRect(0,0,W,H);for(const a of A)algue(a,t)}
-const tr=ms=>{id=requestAnimationFrame(tr);if(ms-av<30)return;av=ms;peindre(ms/1000)};
+const tr=ms=>{if(!CV.isConnected)return finir();id=requestAnimationFrame(tr);if(ms-av<30)return;av=ms;peindre(ms/1000)};
 function regler(){cancelAnimationFrame(id);id=0;if(!vue||!g)return;if(CALME.matches)peindre(0);else id=requestAnimationFrame(tr)}
-new IntersectionObserver(e=>{vue=e[e.length-1].isIntersecting;regler()}).observe(CV);
-/* prévient aussi quand on quitte l'accueil (la toile n'a plus de taille) et quand on y revient */
-new ResizeObserver(()=>{if(CV.clientWidth!==W||CV.clientHeight!==H){g=null;planter();regler()}}).observe(CV);
+const IO=new IntersectionObserver(e=>{vue=e[e.length-1].isIntersecting;regler()});IO.observe(CV);
+const RO=new ResizeObserver(()=>{if(!CV.isConnected)return finir();if(CV.clientWidth!==W||CV.clientHeight!==H){g=null;planter();regler()}});RO.observe(CV);
 CALME.addEventListener('change',regler);
+/* l'accueil quitté, sa toile a disparu : plus rien ne tourne */
+function finir(){cancelAnimationFrame(id);IO.disconnect();RO.disconnect();CALME.removeEventListener('change',regler)}
+}};
 })();

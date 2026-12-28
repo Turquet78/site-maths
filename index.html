@@ -136,10 +136,14 @@ if(!location.hash.replace(/^#\/?/,"")){
   .nageoire{transform-origin:28px 10px;animation:nageoire 1.8s ease-in-out infinite alternate}@keyframes nageoire{from{transform:rotate(-16deg)}to{transform:rotate(26deg)}}
   .bulles i{position:absolute;bottom:12%;aspect-ratio:1;border-radius:50%;border:1.6px solid rgba(255,255,255,.9);animation:bulle linear infinite}@keyframes bulle{from{transform:none;opacity:0}10%{opacity:.9}to{transform:translate(8px,-90vh);opacity:0}}
   @media (prefers-reduced-motion:reduce){.rayon,.algue,.tortue,.nageoire,.bulles i{animation:none}.mer{transition:none}}
-  /* Les algues du bas de l'accueil (decor/algues.js), enracinées dans le pied de page */
-  #algues{display:none;height:clamp(150px,24vw,230px);margin-top:-3.5rem;pointer-events:none}
-  :is(.recif,.lagon) #algues{display:block}
-  #algues canvas{display:block;width:100%;height:100%}
+  /* Les algues (decor/algues.js), sous le dessin par des cercles, enracinées dans leur explication */
+  .algues{margin-top:1.6rem}
+  .algues canvas{display:block;width:calc(100% + 3rem);height:clamp(150px,24vw,230px);margin:0 -1.5rem;pointer-events:none}
+  .algues>div{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.5rem;background:rgba(255,255,255,.95);border-radius:18px;padding:1.1rem 1.5rem 1.2rem}
+  .algues p{flex:1 1 24rem;min-width:0;font-size:1.2rem;line-height:1.4;text-wrap:pretty}
+  .algues a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem 1rem;border-radius:12px;background:#b23c20;color:#fff;font:700 1.1rem var(--craie);text-decoration:none}
+  .algues a:hover{background:#97311a}
+  .algues a:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
   /* L'énigme du jour (decor/enigmes.js) */
   .enigme{margin-top:1.6rem;background:rgba(255,255,255,.95);border-radius:18px;font-size:1.25rem;line-height:1.45}
   .enigme[hidden],.enigme [hidden]{display:none}
@@ -324,8 +328,6 @@ if(!location.hash.replace(/^#\/?/,"")){
 
 <main id="app"></main>
 
-<div id="algues" aria-hidden="true"><canvas></canvas></div>
-
 <footer>Ressources mises à disposition gratuitement pour les élèves</footer>
 
 <script>
@@ -471,6 +473,11 @@ function vueAccueil(){
     </div>
     <section class="enigme" id="enigme" hidden></section>
     ${CERCLES}
+    <section class="algues" id="algues">
+      <canvas aria-hidden="true"></canvas>
+      <div><p>Ces algues représentent les <b>chemins auto-évitants</b> de longueur 3 : des chemins sur un quadrillage qui ne repassent jamais par le même point. Chaque algue passe de l’un à l’autre.</p>
+      <a href="chemins.html">En savoir plus →</a></div>
+    </section>
     <section class="valeurs">
       <p class="eyebrow">Ma façon d'enseigner</p>
       <div class="valeurs-grid">
@@ -1131,10 +1138,12 @@ function enigmeAccueil(){
   document.head.append(s);
 }
 
-/* Les algues du bas : leur fichier ne se charge que sur l'accueil ; un raté laisse l'eau vide. */
+/* Les algues : leur fichier ne se charge que sur l'accueil ; un raté laisse l'eau vide. */
 function alguesAccueil(){
+  const poser=()=>{ const c=document.querySelector("#algues canvas"); if(c && window.ALGUES) try{ ALGUES.ouvrir(c); }catch(e){ console.error(e); } };
+  if(window.ALGUES){ poser(); return; }
   if(document.getElementById("algues-js")) return;
-  const s=document.createElement("script"); s.id="algues-js"; s.src="decor/algues.js";
+  const s=document.createElement("script"); s.id="algues-js"; s.src="decor/algues.js"; s.onload=poser;
   document.head.append(s);
 }
 
