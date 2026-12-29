@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Les tables en cercle — M. Turquet</title>
+<meta name="description" content="Relie chaque nombre à son double sur un cercle : un cœur apparaît. Change la table, crée tes figures, puis démontre ce que tu observes.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- la page est claire : ni le navigateur ni une extension ne doit l'assombrir -->
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/tables.css?v=1"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section id="q1"><div><h1>Les tables en cercle</h1>
+<p class="regle">On place les nombres sur un cercle, puis on relie chaque nombre à son <b>double</b>. Après 9, on revient à 0 et on continue de compter.</p>
+<h2>Question 1. Dessine la table de 2 à la main</h2>
+<div class="jeu"><div class="cote"><p class="mot" id="a-mot" role="status"></p><p class="calculs" id="a-faits"></p><div class="bar"><button id="a-suite" class="plein" hidden>Avec plus de points ↓</button><button id="a-aide">Indice</button><button id="a-zero">Recommencer</button></div></div>
+<svg id="a-jeu" viewBox="-125 -125 250 250" role="group" aria-label="Dix points sur un cercle, numérotés de 0 à 9"></svg></div></div></section>
+<section class="band" id="q2"><div><h2>Question 2. Crée tes figures</h2>
+<p class="regle">La règle est la même, avec plus de points et la table de ton choix. Essaie beaucoup de réglages !</p>
+<div class="jeu"><div class="cote">
+<div class="regl"><label for="b-m">Table de <output id="b-mv"></output></label><div><button data-d="-1" data-r="b-m" aria-label="Table précédente">−</button><input type="range" id="b-m" min="2" max="100" value="2"><button data-d="1" data-r="b-m" aria-label="Table suivante">+</button></div></div>
+<div class="regl"><label for="b-n"><output id="b-nv"></output> points</label><div><button data-d="-1" data-r="b-n" aria-label="Un point de moins">−</button><input type="range" id="b-n" min="10" max="300" value="200"><button data-d="1" data-r="b-n" aria-label="Un point de plus">+</button></div></div>
+<div class="bar" id="b-coul" role="group" aria-label="Couleurs"><button data-c="0" aria-pressed="true">Arc-en-ciel</button><button data-c="1" aria-pressed="false">Océan</button><button data-c="2" aria-pressed="false">Corail</button></div>
+<div class="bar"><button id="b-film" class="plein">▶ Animer</button><button id="b-image">Enregistrer l’image</button></div>
+<p class="mot" id="b-mot" role="status"></p></div>
+<canvas id="b-plan" width="900" height="900" role="img" aria-label="La figure obtenue"></canvas></div>
+<h3 class="titre">Les défis</h3><p class="regle">Toutes ces figures ont <b>100 points</b>. Avec quelle table sont-elles faites ? Touche un défi, puis cherche avec le réglage du dessus.</p>
+<div id="b-defis"></div><p class="mot" id="b-dmot" role="status"></p></div></section>
+<section id="q3"><div><h2>Question 3. Compte les boucles</h2>
+<p class="regle">Voici les tables de 2, 3, 4 et 5 avec 200 points. Combien de boucles vois-tu à chaque fois ? Pour la table de 2, le cœur compte pour une seule boucle.</p>
+<form id="c-form"><div id="c-fig"></div><div class="bar"><button class="plein">Vérifier</button><button type="button" id="c-aide">Indice</button></div></form><p class="mot" id="c-mot" role="status"></p>
+<div class="conj" id="c-conj" hidden><h3>Ta conjecture</h3>
+<form id="c-form2"><p class="phrase">Avec la table de 10, il y aura <input type="text" inputmode="numeric" autocomplete="off" data-v="9" aria-label="nombre de boucles pour la table de 10"> boucles.</p>
+<p class="phrase">Avec la table de m, le nombre de boucles est m − <input type="text" inputmode="numeric" autocomplete="off" data-v="1" aria-label="nombre à enlever à m">.</p><div class="bar"><button class="plein">Vérifier</button><button type="button" id="c-voir" hidden>Voir la table de 10 ↑</button></div></form><p class="mot" id="c-verd" role="status"></p></div></div></section>
+<section class="band" id="q4"><div><h2>Question 4. Pourquoi m − 1 ?</h2>
+<p class="regle">Il y a N points, numérotés de 0 à N − 1. On relie chaque nombre k au point où tombe m × k. Faire un tour complet, c’est ajouter N : on retombe sur le même point.</p>
+<div class="two" id="etapes"></div>
+<div class="demo" id="demo" hidden><h3>La démonstration, rédigée</h3>
+<p>On suppose que m − 1 divise N, et on pose <span class="m">a = {N|m − 1}</span>.</p>
+<ul><li><b>Les points reliés à eux-mêmes.</b> Ce sont les nombres k tels que m × k − k = (m − 1) × k soit un multiple de N, donc tels que k soit un multiple de a. Entre 0 et N − 1, il y en a exactement <b>m − 1</b> : 0, a, 2a, 3a…</li>
+<li><b>La figure tourne sur elle-même.</b> m × (k + a) = m × k + (m − 1) × a + a = m × k + N + a. Or ajouter N, c’est faire un tour complet. Donc si k est relié à p, alors k + a est relié à p + a. Quand on tourne la figure de a points, elle ne change pas.</li></ul>
+<p>La figure est donc formée de <b>m − 1 parties identiques</b>, une pour chaque point relié à lui-même. Sur le dessin, chaque partie contient une boucle, et elle touche le cercle en ce point.</p>
+<svg id="d-fig" viewBox="-130 -130 260 260" role="img" aria-label="La table de 4 : trois boucles, qui touchent le cercle aux trois points reliés à eux-mêmes"></svg>
+<p class="petit">Table de 4 avec 120 points : a = 120 ÷ 3 = 40. Les points rouges 0, 40 et 80 sont reliés à eux-mêmes.</p>
+<p><b>Ce qui reste à prouver.</b> Pour démontrer qu’il y a une seule boucle dans chaque partie, il faut étudier la courbe que dessinent les traits. Cela demande des calculs qu’on fait après le lycée.</p></div></div></section>
+<section><div><h2>Des courbes dans ta tasse</h2><div class="ouvert"><p>La courbe de la table de 2 s’appelle une <b>cardioïde</b>, du mot grec qui veut dire « cœur ». Celle de la table de 3 s’appelle une <b>néphroïde</b>, du mot « rein ».</p>
+<p>Tu peux en voir au fond d’une tasse ! Quand le Soleil l’éclaire de côté, la lumière rebondit sur le bord rond et dessine un morceau de néphroïde.</p>
+<p>Pour dessiner avec des cercles qui tournent, va voir <a href="cercles.html">la page des cercles</a>.</p></div></div></section>
+<script src="decor/tables.js?v=1"></script></body></html>
