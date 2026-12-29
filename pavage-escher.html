@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Crée ton pavage — M. Turquet</title>
+<meta name="description" content="Déforme un carré à la manière d’Escher : ta pièce, un poisson ou un chat, recouvre tout le plan. Puis explique pourquoi avec les translations.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- la page est claire : ni le navigateur ni une extension ne doit l'assombrir -->
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/escher.css?v=1"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section id="q1"><div><h1>Crée ton pavage</h1>
+<p class="regle">Le dessinateur Escher recouvrait des feuilles entières avec des poissons ou des oiseaux, sans trou et sans superposition. Voici un de ses secrets : on part d’un carré et on déforme ses bords.</p>
+<h2>Question 1. Quel bord droit faut-il ?</h2>
+<p class="regle">On a déformé le bord gauche du carré. On veut poser une deuxième pièce, identique, juste à droite de la première. Choisis le bon bord droit.</p>
+<div id="a-choix"></div>
+<div class="etat"><svg id="a-fig" viewBox="-20 -8 244 116" role="img" aria-label="Deux pièces identiques côte à côte" hidden></svg><p class="mot" id="a-mot" role="status"></p></div></div></section>
+<section class="band" id="q2"><div><h2>Question 2. Invente ta pièce</h2>
+<p class="regle">Touche un bord et tire : le bord d’en face suit tout seul. Ajoute un œil, dessine des détails, et regarde ton pavage se construire.</p>
+<div class="atelier"><div><div class="bar" id="b-outil" role="group" aria-label="Outil"><button data-o="tirer" aria-pressed="true">Déformer</button><button data-o="crayon" aria-pressed="false">Crayon</button><button data-o="oeil" aria-pressed="false">Œil</button></div>
+<svg id="b-piece" viewBox="-60 -60 220 220" role="group" aria-label="Ta pièce : touche un bord et tire"></svg>
+<p class="mot" id="b-mot" role="status"></p>
+<div class="bar"><button id="b-annuler">Annuler</button><button id="b-moins">Enlever ce point</button><button id="b-forme" aria-pressed="true">Bords arrondis</button></div></div>
+<div><div class="bar" id="b-modele" role="group" aria-label="Modèles"><span>Partir de :</span><button data-m="carre">Carré</button><button data-m="poisson">Poisson</button><button data-m="chat">Chat</button><button data-m="vague">Vague</button></div>
+<svg id="b-mur" viewBox="0 0 600 440" role="img" aria-label="Le plan recouvert par ta pièce"></svg>
+<div class="bar"><div id="b-pal" class="palettes" role="group" aria-label="Couleurs"></div><button id="b-image" class="plein">Enregistrer l’image</button></div></div></div></div></section>
+<section id="q3"><div><h2>Question 3. L’aire de ta pièce</h2>
+<div class="jeu"><div class="cote"><p class="gros">Le carré de départ a une aire de <b>100 carreaux</b>. Quelle est l’aire de ta pièce ?</p>
+<form class="formule essai" id="c-form"><input type="text" inputmode="decimal" autocomplete="off" data-v="100" aria-label="aire de ta pièce, en carreaux"><span>carreaux</span><button>Vérifier</button></form>
+<p class="mot" id="c-mot" role="status"></p><p class="leg"><i style="background:#8fd0a6"></i> ajouté au carré <i style="background:#f3a79d"></i> enlevé au carré</p></div>
+<svg id="c-fig" viewBox="-60 -60 220 220" role="img" aria-label="Ta pièce et le carré de départ sur un quadrillage"></svg></div></div></section>
+<section class="band" id="q4"><div><h2>Question 4. D’une pièce à l’autre</h2>
+<p class="regle">On fait glisser la pièce rouge, sans la tourner : c’est une <b>translation</b>. Le vecteur <span class="vec">u</span> va d’une pièce à sa voisine de droite, et le vecteur <span class="vec">v</span> à sa voisine du dessus. Quelle translation amène la pièce rouge sur chaque pièce ?</p>
+<div class="jeu"><form class="cote" id="d-form"></form><svg id="d-fig" viewBox="0 0 560 440" role="img" aria-label="Un morceau de ton pavage, avec la pièce rouge et les pièces A, B et C"></svg></div>
+<div class="demo" id="demo" hidden><h3>Pourquoi ta pièce recouvre-t-elle tout le plan ?</h3>
+<ol><li><b>Les carrés recouvrent le plan.</b> On les obtient tous à partir d’un seul, par les translations de vecteur a<span class="vec">u</span> + b<span class="vec">v</span>, où a et b sont des entiers, positifs ou négatifs.</li>
+<li><b>On déforme le bord gauche.</b> Le bord droit est son image par la translation de vecteur <span class="vec">u</span>. Ce qu’on enlève à gauche d’une pièce est donc exactement ce qu’on ajoute à droite de sa voisine de gauche.</li>
+<li><b>C’est pareil pour le haut et le bas</b>, avec le vecteur <span class="vec">v</span>.</li>
+<li>Deux pièces voisines ont donc exactement le même bord commun : <b>il n’y a ni trou, ni superposition</b>.</li></ol>
+<p>Une condition : les bords ne doivent pas se croiser. C’est pour cela que la page t’arrête parfois quand tu tires un point.</p>
+<p><b>Et l’aire ?</b> On enlève et on ajoute des morceaux de même aire, car une translation conserve les aires. L’aire de la pièce reste donc celle du carré.</p></div></div></section>
+<section id="q5"><div><h2>Ils ont inventé des pavages sans être mathématiciens</h2>
+<div class="paire"><div><h3 class="nom">Maurits Cornelis Escher</h3>
+<p>Dessinateur néerlandais (1898-1972). À l’Alhambra de Grenade, en Espagne, il découvre des murs couverts de motifs géométriques. Il y retourne en 1936 et les recopie pendant plusieurs jours.</p>
+<div class="theo f"><b>Ce qu’il a fait</b>Il a appris les règles des pavages dans des articles de mathématiques, puis il a rempli ses cahiers de 137 dessins : des poissons, des oiseaux, des lézards qui recouvrent le plan.</div></div>
+<div><h3 class="nom">Marjorie Rice</h3>
+<p>Américaine (1923-2017), mère de cinq enfants. Elle n’avait pas fait d’études de mathématiques. En 1975, elle lit dans un magazine un article sur les pavages par des pentagones, et elle se met à chercher.</p>
+<div class="theo f"><b>Ce qu’elle a découvert</b>Quatre nouvelles familles de pentagones convexes qui recouvrent le plan. Des spécialistes avaient pourtant cru la liste complète !</div></div></div>
+<p class="regle">En 2017, le mathématicien français Michaël Rao a démontré, avec l’aide d’un ordinateur, qu’il existe exactement <b>15 familles</b> de pentagones convexes qui recouvrent le plan. Les quatre de Marjorie Rice en font partie.</p>
+<p class="regle">Et une pièce qui recouvre le plan <b>sans jamais se répéter</b> ? Elle existe : c’est <a href="chapeau.html">le chapeau</a>.</p></div></section>
+<script src="decor/escher.js?v=1"></script></body></html>
