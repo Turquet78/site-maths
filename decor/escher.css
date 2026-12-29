@@ -12,3 +12,4 @@
 #d-fig text{font-family:'Patrick Hand',cursive;text-anchor:middle;dominant-baseline:central}
 .demo p,.demo li{font-size:1.25rem}.demo ol{padding-left:1.3em;margin:0 0 14px}.paire{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin-bottom:16px}.paire p{font-size:1.3rem}.theo.f{font-size:1.35rem}#q5 a{color:var(--b)}
 @media(max-width:760px){.atelier,.paire,.etat{grid-template-columns:minmax(0,1fr)}#a-choix{gap:10px}#a-choix button{padding:4px}}
+.visage{margin:4px 0 14px}.visage img{display:block;width:min(100%,290px);height:255px;object-fit:cover;border-radius:14px}.visage.escher img{object-position:28% 50%}.visage figcaption{margin-top:6px;font-size:1.05rem;color:var(--soft)}
