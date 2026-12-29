@@ -8,19 +8,21 @@
    - l'énigme OUVERTE reste hors de l'eau, même quand la souris s'en va ; refermée, elle y rentre ;
    - au survol, l'eau s'ouvre du centre vers les bords ; quand la souris s'en va, elle
      rentre par les bords, se referme au centre et une onde en repart ;
+   - à la souris, la toile s'agrandit de LARGE px le temps d'une onde : les vagues s'éteignent d'elles-mêmes
+     au lieu d'être coupées par un cadre (Turquet, décembre 2026). Au repos, et au doigt, rien ne change ;
    - sans WebGL, les cartes ordinaires ; « moins d'animations » : l'eau est immobile.
    ===================================================================== */
 (()=>{
 const VERT='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FRAG=`precision highp float;
-uniform vec2 S;uniform float t,v,d,age,z,ouv,fil,clos;uniform vec2 P;uniform sampler2D I;
-/* S taille de la toile, v eau 0..1, z enfoncement 0..1, ouv l'ouverture de l'eau 0..1 (elle s'ouvre du centre à la sortie, rentre par les bords à l'entrée), fil la force du bourrelet, clos secondes depuis que l'eau s'est refermée, age secondes depuis le passage de la surface, P pointeur */
+uniform vec2 S;uniform float t,v,d,age,z,ouv,fil,clos,X;uniform vec2 P;uniform sampler2D I;
+/* S taille du bloc et de ses 64 px, X ce que la toile a de plus de chaque côté pendant une onde, v eau 0..1, z enfoncement 0..1, ouv l'ouverture de l'eau 0..1 (elle s'ouvre du centre à la sortie, rentre par les bords à l'entrée), fil la force du bourrelet, clos secondes depuis que l'eau s'est refermée, age secondes depuis le passage de la surface, P pointeur */
 float caust(vec2 p){vec2 i=p;float c=1.;for(int k=0;k<4;k++){float T=t*.7*(1.-3.5/float(k+1));
  i=p+vec2(cos(T-i.x)+sin(T+i.y),sin(T-i.y)+cos(T+i.x));c+=1./length(vec2(p.x/(sin(i.x+T)/.005),p.y/(cos(i.y+T)/.005)));}
  c/=4.;c=1.17-pow(c,1.4);return min(pow(abs(c),8.),1.3);}
 float boite(vec2 q){vec2 c=abs(q)-(S*.5-64.)+18.;return length(max(c,0.))+min(max(c.x,c.y),0.)-18.;}
 void main(){
- vec2 p=vec2(gl_FragCoord.x,S.y*d-gl_FragCoord.y)/d,q=p-S*.5;
+ vec2 p=vec2(gl_FragCoord.x,(S.y+2.*X)*d-gl_FragCoord.y)/d-X,q=p-S*.5;
  float b=boite(q);
  /* l'onde que fait la carte en passant : elle part du bord, vers l'extérieur et vers l'intérieur */
  float x=abs(b)-age*62.,onde=sin(x*.32)*exp(-x*x*.0035)*exp(-age*1.5)*step(0.,age);
@@ -51,9 +53,9 @@ void main(){
  /* le voile d'eau couvre moins les tons sombres : le nom de la classe reste lisible */
  float clair=smoothstep(.12,.75,dot(c.rgb,vec3(.3,.59,.11)));
  col=mix(col*mix(1.,mix(.72,1.,clair),v),eau*c.a,mix(.1,.36,clair)*v);
- col+=vec3(.72,1.,.95)*caust(mod((p+o)*.02,6.2831)-250.)*.5*v*c.a;
+ if(c.a>0.)col+=vec3(.72,1.,.95)*caust(mod((p+o)*.02,6.2831)-250.)*.5*v*c.a;
  /* la surface, vue de dessus : crêtes claires, creux sombres, éteintes avant le bord de la toile */
- vec2 m=min(p,S-p);float bord=smoothstep(0.,26.,min(m.x,m.y));
+ float bord=1.-smoothstep(38.,62.+X,b);
  float l=max(onde,0.)*.75*bord,s=max(-onde,0.)*.28*bord;
  float eclat=exp(-(f+3.)*(f+3.)*.09)*marche,ventre=exp(-(f-9.)*(f-9.)*.012)*marche;
  l+=(eclat*.95+ventre*.22+max(suite,0.)*.5)*bord;s+=(exp(-(f+13.)*(f+13.)*.02)*marche*.3+max(-suite,0.)*.2)*bord;l+=max(ride,0.)*.75*bord;s+=max(-ride,0.)*.34*bord;l=min(l,1.);
@@ -61,7 +63,7 @@ void main(){
  gl_FragColor=vec4(min(col,vec3(A)),A);}`;
 /* les blocs plongent l'un après l'autre : la page répond entre deux */
 let tour=Promise.resolve();const image=()=>new Promise(requestAnimationFrame);
-const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,M=64;
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,M=64,LARGE=calme||!matchMedia('(hover:hover) and (pointer:fine)').matches?0:220;
 /* Recopie un élément de la page, et tout ce qu'il contient, sur la toile g (déjà à l'échelle d) ;
    R est le coin haut gauche de la toile dans la fenêtre. Ne sait faire que ce que l'accueil montre. */
 function recopier(g,racine,R,d){
@@ -117,10 +119,10 @@ function equiper(a,vif){
   const boite=document.createElement('span'),fin=new AbortController(),ecoute={signal:fin.signal};boite.className='eau';boite.setAttribute('aria-hidden','true');
   boite.style.inset=-(M+(parseFloat(getComputedStyle(a).borderTopWidth)||0))+'px';a.appendChild(boite);
   const photo=a.querySelector('img');
-  let gl=null,U={},c=null,k=null,taille='',vise=1,v=1,z=1,ouv=0,fil=1,vit=.85,ferme=-1e9,id=0,av=0,choc=-1e9,vu=true,lent=0,allege=ALLEGE.niveau>1?2:0,P=[-999,-999];
+  let gl=null,U={},c=null,k=null,taille='',marge=0,vise=1,v=1,z=1,ouv=0,fil=1,vit=.85,ferme=-1e9,id=0,av=0,choc=-1e9,vu=true,lent=0,allege=ALLEGE.niveau>1?2:0,P=[-999,-999];
   /* le bloc tel qu'il est à l'écran ; .dessous, qui le cache, est ôté le temps de lire son cadre */
   function copie(d){
-    const W=c.width,H=c.height;k=k||document.createElement('canvas');if(k.width!==W||k.height!==H){k.width=W;k.height=H}
+    const W=Math.round(boite.clientWidth*d),H=Math.round(boite.clientHeight*d);k=k||document.createElement('canvas');if(k.width!==W||k.height!==H){k.width=W;k.height=H}
     const g=k.getContext('2d'),cache=a.classList.contains('dessous');
     g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.scale(d,d);
     if(cache)a.classList.remove('dessous');
@@ -140,7 +142,7 @@ function equiper(a,vif){
     if(!a.isConnected||!g.getProgramParameter(pr,g.LINK_STATUS))return false;g.useProgram(pr);
     g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
     g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
-    for(const k of['S','t','v','d','P','age','z','ouv','fil','clos'])U[k]=g.getUniformLocation(pr,k);
+    for(const k of['S','t','v','d','P','age','z','ouv','fil','clos','X'])U[k]=g.getUniformLocation(pr,k);
     g.bindTexture(g.TEXTURE_2D,g.createTexture());g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
     for(const[k,w]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,w);
     c.addEventListener('webglcontextlost',finir);boite.appendChild(c);a.classList.add('eau-ok');gl=g;return true;
@@ -169,13 +171,17 @@ function equiper(a,vif){
     }
     const g=gl,W=boite.clientWidth,H=boite.clientHeight,d=allege?1:Math.min(vif?1.5:2,devicePixelRatio||1),age=calme||!vise?9:(t-choc)/1000;
     const fini=!vise&&v<=0,neuf=taille!==W+'/'+H+'/'+d;
-    if(neuf){taille=W+'/'+H+'/'+d;c.width=Math.round(W*d);c.height=Math.round(H*d)}
+    /* la toile n'est grande que le temps d'une onde : au repos, elle ne coûte rien de plus */
+    const X=LARGE&&!allege&&!fini&&(ouv>0||t-choc<3500||t-ferme<2300)?LARGE:0,large=Math.round((W+2*X)*d),haut=Math.round((H+2*X)*d);
+    if(X!==marge){marge=X;c.style.cssText=X?`width:${W+2*X}px;height:${H+2*X}px;margin:${-X}px`:''}
+    if(c.width!==large||c.height!==haut){c.width=large;c.height=haut}
+    if(neuf)taille=W+'/'+H+'/'+d;
     if(!fini&&(neuf||vif>1||(vif&&!repos)))g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,copie(d));
     else if(neuf)taille='';
     a.classList.toggle('dessous',!fini);
     g.viewport(0,0,c.width,c.height);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);
     if(fini)return;
-    g.uniform2f(U.S,W,H);g.uniform1f(U.t,calme?3:t/1000%600);g.uniform1f(U.v,v*v*(3-2*v));g.uniform1f(U.z,z*z*(3-2*z));g.uniform1f(U.fil,fil);g.uniform1f(U.clos,calme?9:Math.min(9,(t-ferme)/1000));g.uniform1f(U.ouv,1-Math.pow(1-ouv,1.35));g.uniform1f(U.d,d);g.uniform1f(U.age,age);g.uniform2f(U.P,P[0],P[1]);
+    g.uniform2f(U.S,W,H);g.uniform1f(U.X,X);g.uniform1f(U.t,calme?3:t/1000%600);g.uniform1f(U.v,v*v*(3-2*v));g.uniform1f(U.z,z*z*(3-2*z));g.uniform1f(U.fil,fil);g.uniform1f(U.clos,calme?9:Math.min(9,(t-ferme)/1000));g.uniform1f(U.ouv,1-Math.pow(1-ouv,1.35));g.uniform1f(U.d,d);g.uniform1f(U.age,age);g.uniform2f(U.P,P[0],P[1]);
     g.drawArrays(g.TRIANGLES,0,3);
     if(!calme&&!(repos&&allege>1))id=requestAnimationFrame(trace);
   }

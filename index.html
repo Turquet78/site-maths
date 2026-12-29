@@ -101,7 +101,9 @@ if(!location.hash.replace(/^#\/?/,"")){
   /* La figure : à droite du titre ; sous les cartes quand l'écran est étroit */
   .accueil{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.5rem;align-items:center}
   .accueil .levels{grid-column:1/-1}
-  main:has(.vue-accueil){overflow-x:clip}   /* l'eau autour des blocs ne fait pas défiler la page de côté */
+  /* l'eau autour des blocs ne fait défiler la page ni de côté ni en bas ; main prend toute la largeur
+     (la colonne reste à 1000px) : une onde s'étend jusqu'aux bords de la fenêtre */
+  main:has(.vue-accueil){max-width:none;padding-inline:max(1.5rem,calc(50% - 500px + 1.5rem));overflow:clip}
   .figures>svg{display:block;width:100%;height:auto;overflow:visible}
   .figures text{font-family:var(--craie);user-select:none;-webkit-user-select:none}
   #ac-svg *{pointer-events:none}
@@ -231,7 +233,7 @@ if(!location.hash.replace(/^#\/?/,"")){
   a.classe.eau-ok:hover{transform:none}
   a.classe.eau-ok:not(.dessous):hover{background:var(--fond)}   /* sous la toile, jamais : un cadre blanc l'entourait (au doigt, le survol reste après le toucher) */
   .eau{position:absolute;pointer-events:none}
-  .eau canvas{display:block;width:100%;height:100%}
+  .eau canvas{display:block;width:100%;height:100%;margin:0}
   .dessous.dessous.dessous{z-index:0;background:none;border-color:transparent}
   .dessous>:not(.eau){filter:opacity(0)}
 
