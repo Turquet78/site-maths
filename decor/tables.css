@@ -1,6 +1,6 @@
 /* tables-en-cercle.html ; le reste vient de chemins, couleurs, recurrence, hanoi et chapeau.css */
 #a-jeu{display:block;width:100%;max-width:min(100%,72vh);background:#fff;border:2px solid var(--bord);border-radius:14px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-#a-jeu text,#d-fig text{font-family:'Patrick Hand',cursive;text-anchor:middle;dominant-baseline:central}#a-jeu .n{cursor:pointer}#a-jeu .n:focus-visible{outline:none}#a-jeu .n:focus-visible circle{stroke:#d3202f;stroke-width:3}
+#a-jeu text,#d-fig text{font-family:'Patrick Hand',cursive;text-anchor:middle;dominant-baseline:central}#a-jeu .n{cursor:pointer}#a-jeu .n:focus{outline:none}#a-jeu .n:focus-visible circle{stroke:#d3202f;stroke-width:3}
 .calculs{font-size:1.25rem;line-height:1.6;margin:12px 0 0;min-height:4.8em}
 .jeu #b-plan{width:min(100%,78vh);height:auto;aspect-ratio:1;cursor:default;background:#fff}
 .regl{margin-bottom:14px}.regl label{font-size:1.35rem;font-weight:700}.regl output{color:var(--b);font-size:1.7rem}.regl>div{display:flex;gap:8px;align-items:center}.regl input{flex:1;height:44px;accent-color:var(--b)}.regl button{width:48px;padding:0;font-size:1.5rem;line-height:1}

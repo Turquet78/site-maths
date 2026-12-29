@@ -19,15 +19,15 @@ const lever=(I,m)=>I.forEach(i=>{i.oninput=()=>{i.classList.remove('bad');mot(m,
 {let k,rate;const L=$('a-jeu'),dire=(t,c)=>mot($('a-mot'),t,c);
 const voir=()=>{let d='<circle r="92" fill="none" stroke="#a9bae0" stroke-width="1.5"/>';
   for(let i=1;i<k;i++){const a=pos(i/10,92),b=pos(2*i%10/10,92);d+=`<path d="M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}" stroke="#1746c4" stroke-width="2.2"/>`}
-  for(let i=0;i<10;i++){const[x,y]=pos(i/10,92),v=i===k;d+=`<g class="n" data-i="${i}" tabindex="0" role="button" aria-label="Point ${i}"><circle cx="${f(x)}" cy="${f(y)}" r="21" fill="#fff" fill-opacity="0"/><circle cx="${f(x)}" cy="${f(y)}" r="14" fill="${v?'#f8dc7a':'#fff'}" stroke="#1e2a4a" stroke-width="1.6"/><text x="${f(x)}" y="${f(y)}" font-size="17" fill="#1e2a4a">${i}</text></g>`}
+  for(let i=0;i<10;i++){const[x,y]=pos(i/10,92),v=i===k;d+=`<g class="n" data-i="${i}" tabindex="0" role="button" aria-label="Point ${i}, et aussi ${i+10}"><circle cx="${f(x)}" cy="${f(y)}" r="21" fill="#fff" fill-opacity="0"/><circle cx="${f(x)}" cy="${f(y)}" r="14" fill="${v?'#f8dc7a':'#fff'}" stroke="#1e2a4a" stroke-width="1.6"/><text x="${f(x)}" y="${f(y)}" font-size="17" fill="#1e2a4a">${i}</text><text x="${f(pos(i/10,119)[0])}" y="${f(pos(i/10,119)[1])}" font-size="16" fill="#1746c4">${i+10}</text></g>`}
   L.innerHTML=d;$('a-faits').innerHTML=Array.from({length:Math.max(0,Math.min(k,10)-1)},(_,j)=>j+1).map(i=>`<span style="white-space:nowrap">2 × ${i} = ${2*i}${i>4?` → ${2*i-10}`:''}</span>`).join(', ');
   $('a-suite').hidden=k<10;$('a-aide').disabled=k>9};
-const demande=()=>dire(k<5?`2 × ${k} = ${2*k}. Touche le point ${2*k}.`:k===5?'2 × 5 = 10. Après 9, on revient à 0. Sur quel point tombe-t-on ?':`2 × ${k} = ${2*k}. Sur quel point tombe-t-on ?`);
+const demande=()=>dire(k<5?`2 × ${k} = ${2*k}. Touche le point ${2*k}.`:k===5?'2 × 5 = 10. Après 9, on revient à 0 : où est 10 ? Touche son point.':`2 × ${k} = ${2*k}. Touche le point où se trouve ${2*k}.`);
 const poser=()=>{k++;voir();if(k<10)demande();else dire('Bravo ! Et 0 reste seul, car 2 × 0 = 0. Avec beaucoup plus de points, une figure surprenante apparaît…','bien')};
-const essai=i=>{if(k>9)return;if(i===2*k%10)poser();else dire(k<5?`Non. 2 × ${k} = ${2*k}.`:`Non. Pour arriver à ${2*k}, on fait un tour complet (10), puis on avance encore de ${2*k-10}.`,'faux')};
+const essai=i=>{if(k>9)return;if(i===2*k%10)poser();else dire(k<5?`Non. 2 × ${k} = ${2*k}.`:`Non. Cherche ${2*k} en bleu, à l’extérieur du cercle.`,'faux')};
 L.onclick=e=>{const g=e.target.closest('.n');if(g)essai(+g.dataset.i)};
 L.onkeydown=e=>{const g=e.target.closest('.n');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const i=g.dataset.i;essai(+i);L.querySelector(`[data-i="${i}"]`).focus({preventScroll:true})}};
-$('a-aide').onclick=()=>dire(k<5?`Le double de ${k} est ${2*k}.`:`${2*k} = 10 + ${2*k-10} : un tour complet, puis ${2*k-10}. Touche le point ${2*k-10}.`,'presque');
+$('a-aide').onclick=()=>dire(k<5?`Le double de ${k} est ${2*k}.`:`${2*k} = 10 + ${2*k-10} : un tour complet, puis ${2*k-10}. Donc ${2*k} est au même endroit que ${2*k-10}.`,'presque');
 $('a-zero').onclick=()=>{k=1;voir();demande()};$('a-suite').onclick=()=>vers('q2');k=1;voir();demande()}
 
 /* ---- question 2 : l'atelier */
