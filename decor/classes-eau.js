@@ -10,6 +10,8 @@
      rentre par les bords, se referme au centre et une onde en repart ;
    - à la souris, la toile s'agrandit de LARGE px le temps d'une onde : les vagues s'éteignent d'elles-mêmes
      au lieu d'être coupées par un cadre (Turquet, décembre 2026). Au repos, et au doigt, rien ne change ;
+   - un navigateur ne garde qu'environ 16 toiles 3D et coupe les autres sans prévenir : un bloc n'en a
+     une que près de l'écran (approche, lacher) ; elle passe d'un bloc à l'autre (libres), 13 au plus ;
    - sans WebGL, les cartes ordinaires ; « moins d'animations » : l'eau est immobile.
    ===================================================================== */
 (()=>{
@@ -61,6 +63,9 @@ void main(){
  l+=(eclat*.95+ventre*.22+max(suite,0.)*.5)*bord;s+=(exp(-(f+13.)*(f+13.)*.02)*marche*.3+max(-suite,0.)*.2)*bord;l+=max(ride,0.)*.75*bord;s+=max(-ride,0.)*.34*bord;l=min(l,1.);
  float A=c.a;col=col*(1.-s)+vec3(.9,1.,1.)*l*(1.-.4*A);A=min(1.,A+(l+s)*(1.-A));
  gl_FragColor=vec4(min(col,vec3(A)),A);}`;
+/* les toiles 3D que plus aucun bloc n'occupe, prêtes à resservir, et le nombre de celles qui vivent */
+const libres=[],PLAFOND=13;let vivantes=0;
+const jeter=t=>{t.g.getExtension('WEBGL_lose_context')?.loseContext()};
 /* les blocs plongent l'un après l'autre : la page répond entre deux */
 let tour=Promise.resolve();const image=()=>new Promise(requestAnimationFrame);
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,M=64,LARGE=calme||!matchMedia('(hover:hover) and (pointer:fine)').matches?0:220;
@@ -119,7 +124,7 @@ function equiper(a,vif){
   const boite=document.createElement('span'),fin=new AbortController(),ecoute={signal:fin.signal};boite.className='eau';boite.setAttribute('aria-hidden','true');
   boite.style.inset=-(M+(parseFloat(getComputedStyle(a).borderTopWidth)||0))+'px';a.appendChild(boite);
   const photo=a.querySelector('img');
-  let gl=null,U={},c=null,k=null,taille='',marge=0,vise=1,v=1,z=1,ouv=0,fil=1,vit=.85,ferme=-1e9,id=0,av=0,choc=-1e9,vu=true,lent=0,allege=ALLEGE.niveau>1?2:0,P=[-999,-999];
+  let toile=null,gl=null,U={},c=null,k=null,taille='',marge=0,vise=1,v=1,z=1,ouv=0,fil=1,vit=.85,ferme=-1e9,id=0,av=0,choc=-1e9,vu=true,lent=0,pres=false,prepare=false,pertes=0,allege=ALLEGE.niveau>1?2:0,P=[-999,-999];
   /* le bloc tel qu'il est à l'écran ; .dessous, qui le cache, est ôté le temps de lire son cadre */
   function copie(d){
     const W=Math.round(boite.clientWidth*d),H=Math.round(boite.clientHeight*d);k=k||document.createElement('canvas');if(k.width!==W||k.height!==H){k.width=W;k.height=H}
@@ -130,27 +135,48 @@ function equiper(a,vif){
     if(cache)a.classList.add('dessous');
     return k;
   }
-  async function ouvrir(){
-    c=document.createElement('canvas');const g=c.getContext('webgl',{premultipliedAlpha:true,antialias:false});
-    if(!g)return false;
+  /* une toile prête à dessiner ; null : pas de 3D ici ; false : pas maintenant */
+  async function fabriquer(){
+    if(vivantes>=PLAFOND)return false;
+    const c=document.createElement('canvas'),g=c.getContext('webgl',{premultipliedAlpha:true,antialias:false}),U={},t={c,g,U,perdue:null,morte:false};
+    if(!g)return null;
+    vivantes++;c.addEventListener('webglcontextlost',()=>{if(t.morte)return;t.morte=true;vivantes--;const n=libres.indexOf(t);if(n>=0)libres.splice(n,1);t.perdue?.()});
     const pr=g.createProgram();
     for(const[ty,sr]of[[g.VERTEX_SHADER,VERT],[g.FRAGMENT_SHADER,FRAG]]){const s=g.createShader(ty);g.shaderSource(s,sr);g.compileShader(s);g.attachShader(pr,s)}
     g.bindAttribLocation(pr,0,'a');g.linkProgram(pr);
     /* préparé en arrière-plan quand le navigateur le permet : demander l'état trop tôt figerait la page */
     const para=g.getExtension('KHR_parallel_shader_compile');
     while(para&&a.isConnected&&!g.isContextLost()&&!g.getProgramParameter(pr,para.COMPLETION_STATUS_KHR))await image();
-    if(!a.isConnected||!g.getProgramParameter(pr,g.LINK_STATUS))return false;g.useProgram(pr);
+    if(!a.isConnected||!g.getProgramParameter(pr,g.LINK_STATUS)){jeter(t);return false}g.useProgram(pr);
     g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
     g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
     for(const k of['S','t','v','d','P','age','z','ouv','fil','clos','X'])U[k]=g.getUniformLocation(pr,k);
     g.bindTexture(g.TEXTURE_2D,g.createTexture());g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
     for(const[k,w]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,k,w);
-    c.addEventListener('webglcontextlost',finir);boite.appendChild(c);a.classList.add('eau-ok');gl=g;return true;
+    return t;
   }
-  function finir(){fin.abort();cancelAnimationFrame(id);id=0;oeil.disconnect();gl=null;a.classList.remove('eau-ok','dessous');boite.remove()}
+  async function ouvrir(){
+    const t=libres.pop()||await fabriquer();if(!t)return t;
+    toile=t;c=t.c;U=t.U;gl=t.g;c.style.cssText='';gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    t.perdue=()=>{lacher();if(++pertes<9)setTimeout(approche,600)};
+    boite.replaceChildren(c);a.classList.add('eau-ok');return true;
+  }
+  /* rend la toile 3D : le bloc redevient un cadre ordinaire, hors de l'écran */
+  function lacher(){const t=toile;toile=gl=null;cancelAnimationFrame(id);id=0;taille='';marge=0;a.classList.remove('dessous');boite.replaceChildren();if(t){t.perdue=null;if(!t.morte)libres.push(t)}}
+  function finir(){fin.abort();lacher();oeil.disconnect();loin.disconnect();a.classList.remove('eau-ok');boite.remove();
+    if(!document.querySelector('.eau'))libres.splice(0).forEach(jeter)}   /* l'accueil a été quitté */
+  /* près de l'écran, le bloc prend une toile 3D ; les blocs plongent l'un après l'autre */
+  function approche(){
+    if(!pres||gl||prepare||fin.signal.aborted)return;prepare=true;
+    tour=tour.then(()=>pres&&a.isConnected?ouvrir():false).catch(()=>false).then(ok=>image().then(()=>{
+      prepare=false;if(ok===null||!a.isConnected)return finir();
+      if(!ok){if(pres)setTimeout(approche,600);return}
+      if(!pres)return lacher();
+      lance();
+      if(photo)for(const s of[1000,4000])setTimeout(()=>{taille='';lance()},s)}))}   /* Safari peut rendre une photo vide à la première copie */
   function trace(t){
-    id=0;if(!a.isConnected){const g=gl;finir();g.getExtension('WEBGL_lose_context')?.loseContext();return}   /* l'accueil a été quitté */
-    if(!vu)return;                                       /* hors de l'écran : rien ne se calcule */
+    id=0;if(!a.isConnected){finir();return}   /* l'accueil a été quitté */
+    if(!vu&&taille)return;                                       /* hors de l'écran : rien ne se calcule */
     const repos=vise&&ouv===0&&z>=1&&t-choc>3500;   /* au repos sous l'eau : 30 images par seconde suffisent */
     if(repos&&t-av<30){id=requestAnimationFrame(trace);return}
     /* un appareil qui peine l'allège tout seul : moins de points, puis l'eau immobile au repos */
@@ -188,12 +214,12 @@ function equiper(a,vif){
   const lance=()=>{if(gl&&!id){av=performance.now();id=requestAnimationFrame(trace)}};
   const plonge=o=>{o=o?1:0;if(vise===o)return;vise=o;choc=performance.now();taille='';lance()};   /* le bloc se recopie à chaque passage : une photo manquée au départ revient */
   const oeil=new IntersectionObserver(l=>{vu=l[l.length-1].isIntersecting;if(vu)lance()});
+  let depart=0;
+  const loin=new IntersectionObserver(l=>{pres=l[l.length-1].isIntersecting;clearTimeout(depart);
+    if(!a.isConnected)finir();else if(pres)approche();else depart=setTimeout(()=>{if(gl)lacher()},250)},{rootMargin:'200px 0px'});
   /* dès que la photo et l'écriture sont là, la carte est sous l'eau */
   Promise.all([photo?photo.decode().catch(()=>{}):0,Promise.race([Promise.all(['700 28px Kalam','400 28px Kalam','400 18px "Patrick Hand"'].map(p=>document.fonts.load(p,'Seconde f′(x) θ'))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{})])
-    .then(()=>tour=tour.then(()=>a.isConnected&&ouvrir()).catch(()=>false).then(ok=>image().then(()=>ok)))
-    .then(ok=>{if(!ok||!a.isConnected){c?.getContext('webgl')?.getExtension('WEBGL_lose_context')?.loseContext();gl=null;fin.abort();boite.remove();return}
-      addEventListener('resize',lance,ecoute);oeil.observe(a);lance();
-      if(photo)for(const s of[1000,4000])setTimeout(()=>{taille='';lance()},s)});   /* Safari peut rendre une photo vide à la première copie */
+    .then(()=>{if(!a.isConnected)return finir();addEventListener('resize',lance,ecoute);oeil.observe(a);loin.observe(a)});
   /* hors de l'eau : sous la souris, touché du doigt, atteint au clavier, ou ouvert (l'énigme) */
   let souris=false,doigt=false,clavier=false;
   const juger=()=>plonge(!(souris||doigt||clavier||a.querySelector('.en-tete[aria-expanded=true]')));
