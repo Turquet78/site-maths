@@ -10,3 +10,4 @@
 @media(max-width:760px){.paire{grid-template-columns:minmax(0,1fr)}}
 .pui{white-space:nowrap}.pui>i{display:inline-block;font:400 2.1em/1 'Patrick Hand',cursive;vertical-align:middle;margin:0 -.06em}.pui>sup{position:relative;top:-.75em;vertical-align:baseline;font-size:.8em}
 .duo img{aspect-ratio:1;object-fit:cover;max-height:none}
+.visage{margin:4px 0 14px}.visage img{display:block;width:min(100%,260px);height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px}.visage figcaption{margin-top:6px;font-size:1.05rem;color:var(--soft)}
