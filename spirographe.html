@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
 <style>@view-transition{navigation:auto}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/tables.css?v=3"><link rel="stylesheet" href="decor/fractales.css?v=2"><link rel="stylesheet" href="decor/spiro.css?v=2"></head><body>
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/tables.css?v=3"><link rel="stylesheet" href="decor/fractales.css?v=2"><link rel="stylesheet" href="decor/spiro.css?v=3"></head><body>
 <header><a href="./">← Accueil</a></header>
 <section id="q1"><div><h1>Le spirographe</h1>
 <p class="regle">Une roue dentée tourne à l’intérieur d’un anneau, sans glisser. Un stylo est fixé sur la roue : il dessine une rosace. En 1965, un ingénieur anglais, Denys Fisher, en a fait un jouet célèbre.</p>
@@ -14,22 +14,28 @@
 <p class="regle">Le stylo est le point rouge, au bord de la roue. <b>Il touche l’anneau à chaque fois que toutes les dents de la roue sont passées.</b> Où va-t-il le toucher ? Compte les dents de l’anneau.</p>
 <div class="jeu"><div class="cote"><div class="bar" id="a-tours" role="group" aria-label="Exemple"><button data-i="0" aria-pressed="true">Exemple 1</button><button data-i="1" aria-pressed="false">Exemple 2</button></div><p class="gros" id="a-regle"></p><p class="mot" id="a-mot" role="status"></p><p class="calculs" id="a-faits"></p><div class="bar"><button id="a-suite" class="plein" hidden></button><button id="a-aide">Indice</button><button id="a-zero">Recommencer</button></div></div>
 <svg id="a-jeu" viewBox="-1.36 -1.36 2.72 2.72" role="group" aria-label="L’anneau et la roue"></svg></div></div></section>
-<section class="band" id="q2"><div><h2>Question 2. Crée tes rosaces</h2>
-<p class="regle">Choisis l’anneau, la roue et la place du stylo, puis regarde la roue rouler et dessiner. Tu peux superposer plusieurs tracés de couleurs différentes.</p>
+<section class="band" id="q2"><div><h2>Question 2. Choisis tes roues</h2>
+<p class="regle">Change l’anneau, la roue ou la place du stylo, puis regarde la roue rouler et dessiner. En rouge, les dents de l’anneau devant lesquelles se trouve un pétale.</p>
+<div class="jeu"><div class="cote"><div class="bar serre" id="g-anneau" role="group" aria-label="Anneau"><span>Anneau :</span><button data-n="12" aria-pressed="true">12 dents</button><button data-n="16" aria-pressed="false">16 dents</button><button data-n="20" aria-pressed="false">20 dents</button><button data-n="24" aria-pressed="false">24 dents</button></div><div class="regl"><label for="g-d">Roue <output id="g-dv"></output></label><div><button data-d="-1" data-r="g-d" aria-label="Roue : moins">−</button><input type="range" id="g-d" min="3" max="10" step="1" value="9"><button data-d="1" data-r="g-d" aria-label="Roue : plus">+</button></div></div><div class="regl"><label for="g-h">Stylo <output id="g-hv"></output></label><div><button data-d="-10" data-r="g-h" aria-label="Stylo : moins">−</button><input type="range" id="g-h" min="10" max="100" step="10" value="100"><button data-d="10" data-r="g-h" aria-label="Stylo : plus">+</button></div></div>
+<div class="bar serre"><button id="g-film" class="plein">▶ Tracer</button><button id="g-suite">Un grand spirographe ↓</button></div>
+<p class="gros" id="g-compte"></p><p class="mot" id="g-mot" role="status"></p></div>
+<canvas id="g-plan" width="900" height="900" role="img" aria-label="La roue roule dans l’anneau"></canvas></div></div></section>
+<section id="q3"><div><h2>Question 3. Crée tes rosaces</h2>
+<p class="regle">Voici un grand spirographe, avec beaucoup de dents. La rosace apparaît tout de suite. Tu peux superposer plusieurs tracés de couleurs différentes.</p>
 <div class="jeu"><div class="cote"><div class="bar serre" id="b-anneau" role="group" aria-label="Anneau"><span>Anneau :</span><button data-n="96" aria-pressed="true">96 dents</button><button data-n="105" aria-pressed="false">105 dents</button></div>
 <div class="regl"><label for="b-d">Roue <output id="b-dv"></output></label><div><button data-d="-1" data-r="b-d" aria-label="Roue : moins">−</button><input type="range" id="b-d" min="10" max="90" step="1" value="36"><button data-d="1" data-r="b-d" aria-label="Roue : plus">+</button></div></div><div class="regl"><label for="b-h">Stylo <output id="b-hv"></output></label><div><button data-d="-5" data-r="b-h" aria-label="Stylo : moins">−</button><input type="range" id="b-h" min="10" max="100" step="5" value="80"><button data-d="5" data-r="b-h" aria-label="Stylo : plus">+</button></div></div>
 <div class="bar serre" id="b-coul" role="group" aria-label="Couleur du tracé"></div>
 <div class="bar serre"><button id="b-film" class="plein">▶ Tracer</button><button id="b-plus">Ajouter un tracé</button><button id="b-vide">Tout effacer</button><button id="b-hasard">Hasard</button><button id="b-image">Enregistrer l’image</button></div>
-<p class="gros" id="b-compte"></p><p class="mot" id="b-mot" role="status"></p></div>
+<p class="mot" id="b-mot" role="status"></p></div>
 <canvas id="b-plan" width="900" height="900" role="img" aria-label="Ta rosace"></canvas></div>
 <h3 class="titre">Les défis</h3><p class="regle">Compte les pétales, c’est-à-dire les endroits où la courbe est le plus près de l’anneau. Puis trouve une roue qui en donne autant. Il y a parfois plusieurs réponses&nbsp;!</p>
 <div id="b-defis"></div><p class="mot" id="b-dmot" role="status"></p></div></section>
-<section id="q3"><div><h2>Question 3. Combien de pétales ?</h2>
+<section class="band" id="q4"><div><h2>Question 4. Combien de pétales ?</h2>
 <p class="regle">Voici quatre rosaces faites avec l’anneau de 96 dents. Simplifie chaque fraction le plus possible, puis compte les pétales.</p>
 <div id="c-fig"></div>
 <form id="c-form"><table class="etapes"><thead><tr><th scope="col">Roue</th><th scope="col">Fraction simplifiée</th><th scope="col">Pétales</th><th scope="col">Tours de l’anneau</th></tr></thead><tbody><tr><th scope="row">24 dents</th><td><span class="fr"><span>96</span><span>24</span></span> = <span class="fr"><span><input type="text" inputmode="numeric" autocomplete="off" data-v="4" aria-label="numérateur simplifié, roue de 24 dents"></span><span><input type="text" inputmode="numeric" autocomplete="off" data-v="1" aria-label="dénominateur simplifié, roue de 24 dents"></span></span></td><td><input type="text" inputmode="numeric" autocomplete="off" data-v="4" aria-label="nombre de pétales, roue de 24 dents"></td><td>1</td></tr><tr><th scope="row">64 dents</th><td><span class="fr"><span>96</span><span>64</span></span> = <span class="fr"><span><input type="text" inputmode="numeric" autocomplete="off" data-v="3" aria-label="numérateur simplifié, roue de 64 dents"></span><span><input type="text" inputmode="numeric" autocomplete="off" data-v="2" aria-label="dénominateur simplifié, roue de 64 dents"></span></span></td><td><input type="text" inputmode="numeric" autocomplete="off" data-v="3" aria-label="nombre de pétales, roue de 64 dents"></td><td>2</td></tr><tr><th scope="row">36 dents</th><td><span class="fr"><span>96</span><span>36</span></span> = <span class="fr"><span><input type="text" inputmode="numeric" autocomplete="off" data-v="8" aria-label="numérateur simplifié, roue de 36 dents"></span><span><input type="text" inputmode="numeric" autocomplete="off" data-v="3" aria-label="dénominateur simplifié, roue de 36 dents"></span></span></td><td><input type="text" inputmode="numeric" autocomplete="off" data-v="8" aria-label="nombre de pétales, roue de 36 dents"></td><td>3</td></tr><tr><th scope="row">60 dents</th><td><span class="fr"><span>96</span><span>60</span></span> = <span class="fr"><span><input type="text" inputmode="numeric" autocomplete="off" data-v="8" aria-label="numérateur simplifié, roue de 60 dents"></span><span><input type="text" inputmode="numeric" autocomplete="off" data-v="5" aria-label="dénominateur simplifié, roue de 60 dents"></span></span></td><td><input type="text" inputmode="numeric" autocomplete="off" data-v="8" aria-label="nombre de pétales, roue de 60 dents"></td><td>5</td></tr></tbody></table><div class="bar"><button class="plein">Vérifier</button><button type="button" id="c-aide">Indice</button></div><p class="mot" id="c-mot" role="status"></p></form>
 <div class="two" id="c-etapes"></div></div></section>
-<section class="band" id="q4"><div><h2>Question 4. Pourquoi ?</h2>
+<section id="q5"><div><h2>Question 5. Pourquoi ?</h2>
 <p class="regle">L’anneau a N dents et la roue a d dents. On écrit <span class="m">{N|d} = {p|q}</span>, où <span class="m">{p|q}</span> est <b>irréductible</b> : on ne peut plus la simplifier.</p>
 <div class="two" id="d-etapes"></div>
 <div class="demo" id="d-demo" hidden><h3>La démonstration, rédigée</h3>
@@ -38,7 +44,7 @@
 <li><b>On simplifie.</b> Soit g le plus grand diviseur commun de N et d : N = p × g et d = q × g. La condition devient : k × q est un multiple de p.</li>
 <li><b>On conclut.</b> p et q n’ont pas de diviseur commun, à part 1. D’après le théorème de Gauss, k est un multiple de p. Le plus petit possible est <b>k = p</b>.</li></ul>
 <div class="theo"><b>Le résultat</b>Si <span class="m">{N|d} = {p|q}</span>, fraction irréductible, la rosace a <b class="ici">p pétales</b> et la roue fait <b class="ici">q tours</b> de l’anneau.</div></div></div></section>
-<section id="q5"><div><h2>Des roues qui tournent, dans l’histoire</h2>
+<section class="band" id="q6"><div><h2>Des roues qui tournent, dans l’histoire</h2>
 <div class="paire"><div><h3 class="nom">Nasir al-Din al-Tusi</h3>
 <p>Savant persan (1201-1274), mathématicien et astronome. Pour décrire le mouvement des planètes, il fait rouler un cercle dans un autre.</p>
 <div class="theo f"><b>Son théorème (1247)</b>Quand un cercle roule sans glisser à l’intérieur d’un cercle deux fois plus grand, chaque point de son bord se déplace en ligne droite.</div>
@@ -49,4 +55,4 @@
 <div class="theo f"><b>Son théorème (1888)</b>On connaissait deux sortes de toupies dont on savait calculer exactement le mouvement : celle d’Euler et celle de Lagrange. Elle en découvre une troisième, dont le centre de gravité n’est pas sur l’axe.</div>
 <p>Son travail reçoit un prix de l’Académie des sciences de Paris. Le jury le trouve si remarquable qu’il augmente la récompense de 3 000 à 5 000 francs.</p></div></div>
 <p class="regle">Tu aimes les figures dans un cercle ? Va voir <a href="tables-en-cercle.html">les tables en cercle</a>.</p></div></section>
-<script src="decor/spiro.js?v=2"></script></body></html>
+<script src="decor/spiro.js?v=3"></script></body></html>
