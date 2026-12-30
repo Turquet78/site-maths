@@ -83,10 +83,10 @@ void main(){vec3 rd=dirr();float t=.6,ok=0.;for(int i=0;i<170;i++){vec3 p=ro+rd*
 const RECIF_2=RECIF_C+`uniform float T;uniform sampler2D A,B;
 float ca(vec2 u,float t){vec2 p=mod(u*6.2832,6.2832)-250.,i=p;float c=1.;for(int n=0;n<4;n++){float k=t*(1.-3.5/float(n+1));i=p+vec2(cos(k-i.x)+sin(k+i.y),sin(k-i.y)+cos(k+i.x));c+=1./length(vec2(p.x/(sin(i.x+k)/.005),p.y/(cos(i.y+k)/.005)));}c/=4.;c=1.17-pow(c,1.4);return min(1.6,pow(abs(c),8.));}
 void main(){vec3 rd=dirr();vec2 s=v*.5+.5;vec4 b=texture2D(B,s);float t=(b.r*255.+b.g)/255.*28.;
- float h=clamp(rd.y*1.5+.18,0.,1.);vec3 eau=mix(vec3(.035,.33,.47),vec3(.16,.62,.74),smoothstep(0.,.55,h));eau=mix(eau,vec3(.34,.76,.83),smoothstep(.5,1.2,h));
+ float h=clamp(rd.y*1.5+.18,0.,1.);vec3 eau=mix(vec3(.22,.64,.73),vec3(.42,.83,.88),smoothstep(0.,.55,h));eau=mix(eau,vec3(.58,.90,.93),smoothstep(.5,1.2,h));
  eau+=vec3(.10,.17,.15)*exp(-3.*length((v-vec2(-.25,1.15))*vec2(.8*asp/1.4,1.)));vec3 c=eau;
  if(b.b>.5){vec3 p=ro+rd*t;c=pow(texture2D(A,s).rgb,vec3(1.33));vec2 q=(p.xz+p.y*vec2(.25,.35))*.17;float k=ca(q,T*.55+20.)+ca(q*.61+.4,T*.4+7.)*.6;c*=.78+2.1*k*exp(-t*.09);
-  c*=exp(-t*vec3(.085,.022,.016));c=mix(eau,c,exp(-t*.088));}
+  c*=exp(-t*vec3(.052,.014,.010));c=mix(eau,c,exp(-t*.076));}
  else if(rd.y>.12){/* la surface, vue d'en dessous */float d=2.6/rd.y;vec2 q=rd.xz*d*.075;float k=ca(q,T*.5+3.);c+=vec3(.55,.6,.55)*k*smoothstep(.16,.8,rd.y)*.55;}
  /* rayons */vec2 o=v-vec2(-.35,1.9);float an=atan(o.x*max(.75,asp*.75),-o.y);float ra=ns(vec2(an*11.+T*.10,T*.13))*ns(vec2(an*23.-T*.16,3.+T*.09));c+=vec3(.52,.72,.68)*pow(ra,1.5)*smoothstep(-1.05,.9,v.y)*.72;
  /* particules */vec2 g=vec2(v.x*asp,v.y)*17.+vec2(T*.12,-T*.07);vec2 i=floor(g);float z=hs(i);c+=vec3(.5,.6,.6)*smoothstep(.075,0.,length(fract(g)-.2-.6*vec2(hs(i+3.),hs(i+8.))))*step(.72,z)*.5*(.6+.4*sin(T+z*40.));
