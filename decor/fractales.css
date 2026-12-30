@@ -1,0 +1,12 @@
+/* arbre-flocon.html ; le reste vient de chemins, couleurs, recurrence, hanoi, chapeau et tables.css */
+.etapes{border-collapse:collapse;background:#fff;font-size:1.3rem;margin:12px 0;width:100%}.etapes th,.etapes td{border:2px solid var(--bord);padding:5px 8px;text-align:center;font-weight:400;line-height:1.2}.etapes thead th{font-size:1.1rem}
+.etapes input,.etape input{font:inherit;width:68px;height:42px;text-align:center;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}.etapes .fr input{margin-top:3px}.etapes sup input{width:44px;height:34px;font-size:1.1rem}
+.etapes .ok,.etape input.ok{color:var(--b);border-color:var(--b);opacity:1}.etapes .bad,.etape input.bad{color:var(--r);border-color:var(--r)}
+#c-dess{display:block;width:100%;max-width:min(100%,72vh);background:#fff;border:2px solid var(--bord);border-radius:14px}#c-n{font-size:1.3rem;align-self:center;white-space:nowrap}
+#a-form .mot,#c-form .mot{min-height:2.8em}.serre{margin:0 0 12px;gap:8px 10px;font-size:1.1rem}.serre span{display:contents}.regl{margin-bottom:8px}#b-modele{margin:0 0 14px}#c-etapes{margin-top:22px}
+.etape .bar{align-items:center}.demo{line-height:1.5}.demo .fr,.etape .fr,.etapes .fr{margin:3px .1em}.demo sup,.etape sup{line-height:0}
+.paire{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin-bottom:16px}.paire p{font-size:1.3rem}.paire p.petit{font-size:1.1rem}.theo.f{font-size:1.35rem}#q5 a{color:var(--b)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}.duo figure{margin:0}.duo img{display:block;width:100%;height:auto;border:2px solid var(--bord);border-radius:12px;box-sizing:border-box}.duo figcaption{font-size:1.05rem;margin-top:5px;color:var(--soft)}
+@media(max-width:760px){.paire{grid-template-columns:minmax(0,1fr)}}
+.pui{white-space:nowrap}.pui>i{display:inline-block;font:400 2.1em/1 'Patrick Hand',cursive;vertical-align:middle;margin:0 -.06em}.pui>sup{position:relative;top:-.75em;vertical-align:baseline;font-size:.8em}
+.duo img{aspect-ratio:1;object-fit:cover;max-height:none}
