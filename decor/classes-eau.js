@@ -39,14 +39,14 @@ void main(){
  float rc=length(q),xc=rc-clos*225.,force=exp(-clos*.75)*step(0.,clos)*(1.-smoothstep(1.5,2.2,clos));
  float ride=(xc<0.?cos(xc*.17)*exp(xc*.03):exp(-xc*xc*.006))*force;
  vec2 g=p-P;float r=length(g);
- vec2 o=vec2(sin(p.y*.042+t*1.9)+.5*sin(p.y*.1-t*2.6),sin(p.x*.036+t*1.6)+.4*sin(p.x*.09+t*2.3))*2.9*v;
- o+=g/(r+1.)*sin(r*.13-t*6.)*3.*exp(-r*.018)*v;
+ vec2 o=vec2(sin(p.y*.042+t*1.9)+.5*sin(p.y*.1-t*2.6),sin(p.x*.036+t*1.6)+.4*sin(p.x*.09+t*2.3))*1.15*v;
+ o+=g/(r+1.)*sin(r*.13-t*6.)*1.5*exp(-r*.018)*v;
  o+=normalize(q+.01)*onde*7.;
  o-=q/(rc+6.)*ride*8.;
  o-=normalize(q+.01)*crete*sign(f)*(1.-exp(-abs(f)*.2))*13.;
  vec2 u=(q/(1.-.065*z)+o)/S+.5;
  vec4 c=texture2D(I,u);
- float e=.0016*v;c.r=texture2D(I,u+vec2(e,0.)).r;c.b=texture2D(I,u-vec2(e,0.)).b;
+ float e=.0007*v;c.r=texture2D(I,u+vec2(e,0.)).r;c.b=texture2D(I,u-vec2(e,0.)).b;
  float h=clamp(p.y/S.y,0.,1.);
  vec3 eau=mix(vec3(.55,.90,.94),vec3(.36,.78,.86),h);
  vec3 col=c.rgb*mix(vec3(1.),vec3(.86,.98,1.),v);
