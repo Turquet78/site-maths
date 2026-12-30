@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
 <style>@view-transition{navigation:auto}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/tables.css?v=3"><link rel="stylesheet" href="decor/fractales.css?v=2"><link rel="stylesheet" href="decor/spiro.css?v=3"></head><body>
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/tables.css?v=3"><link rel="stylesheet" href="decor/fractales.css?v=2"><link rel="stylesheet" href="decor/spiro.css?v=4"></head><body>
 <header><a href="./">← Accueil</a></header>
 <section id="q1"><div><h1>Le spirographe</h1>
 <p class="regle">Une roue dentée tourne à l’intérieur d’un anneau, sans glisser. Un stylo est fixé sur la roue : il dessine une rosace. En 1965, un ingénieur anglais, Denys Fisher, en a fait un jouet célèbre.</p>
@@ -19,7 +19,9 @@
 <div class="jeu"><div class="cote"><div class="bar serre" id="g-anneau" role="group" aria-label="Anneau"><span>Anneau :</span><button data-n="12" aria-pressed="true">12 dents</button><button data-n="16" aria-pressed="false">16 dents</button><button data-n="20" aria-pressed="false">20 dents</button><button data-n="24" aria-pressed="false">24 dents</button></div><div class="regl"><label for="g-d">Roue <output id="g-dv"></output></label><div><button data-d="-1" data-r="g-d" aria-label="Roue : moins">−</button><input type="range" id="g-d" min="3" max="10" step="1" value="9"><button data-d="1" data-r="g-d" aria-label="Roue : plus">+</button></div></div><div class="regl"><label for="g-h">Stylo <output id="g-hv"></output></label><div><button data-d="-10" data-r="g-h" aria-label="Stylo : moins">−</button><input type="range" id="g-h" min="10" max="100" step="10" value="100"><button data-d="10" data-r="g-h" aria-label="Stylo : plus">+</button></div></div>
 <div class="bar serre"><button id="g-film" class="plein">▶ Tracer</button><button id="g-suite">Un grand spirographe ↓</button></div>
 <p class="gros" id="g-compte"></p><p class="mot" id="g-mot" role="status"></p></div>
-<canvas id="g-plan" width="900" height="900" role="img" aria-label="La roue roule dans l’anneau"></canvas></div></div></section>
+<canvas id="g-plan" width="900" height="900" role="img" aria-label="La roue roule dans l’anneau"></canvas></div>
+<h3 class="titre">Les défis</h3><p class="regle">Touche un défi : l’anneau est déjà choisi. À toi de trouver la bonne roue !</p>
+<div id="g-defis"></div><p class="mot" id="g-dmot" role="status"></p></div></section>
 <section id="q3"><div><h2>Question 3. Crée tes rosaces</h2>
 <p class="regle">Voici un grand spirographe, avec beaucoup de dents. La rosace apparaît tout de suite. Tu peux superposer plusieurs tracés de couleurs différentes.</p>
 <div class="jeu"><div class="cote"><div class="bar serre" id="b-anneau" role="group" aria-label="Anneau"><span>Anneau :</span><button data-n="96" aria-pressed="true">96 dents</button><button data-n="105" aria-pressed="false">105 dents</button></div>
@@ -55,4 +57,4 @@
 <div class="theo f"><b>Son théorème (1888)</b>On connaissait deux sortes de toupies dont on savait calculer exactement le mouvement : celle d’Euler et celle de Lagrange. Elle en découvre une troisième, dont le centre de gravité n’est pas sur l’axe.</div>
 <p>Son travail reçoit un prix de l’Académie des sciences de Paris. Le jury le trouve si remarquable qu’il augmente la récompense de 3 000 à 5 000 francs.</p></div></div>
 <p class="regle">Tu aimes les figures dans un cercle ? Va voir <a href="tables-en-cercle.html">les tables en cercle</a>.</p></div></section>
-<script src="decor/spiro.js?v=3"></script></body></html>
+<script src="decor/spiro.js?v=4"></script></body></html>

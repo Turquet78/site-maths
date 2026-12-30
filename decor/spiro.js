@@ -59,13 +59,23 @@ const peindre=()=>{const[N,d,h]=lire(),q=tours(N,d),t=Math.min(ou,PI2*q),r=d/N,a
   $('g-dv').textContent=d+' dents';$('g-hv').textContent=h===1?'au bord':`à ${Math.round(h*100)} % du rayon`;$('g-compte').innerHTML=`Pétales : <b>${n}</b> &nbsp; Tours de l’anneau : <b>${Math.floor(t/PI2+1e-6)}</b>`;
   $('g-anneau').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===N))};
 const arret=()=>{clearTimeout(attente);if(film){cancelAnimationFrame(film);film=0}$('g-film').textContent='▶ Tracer'};
-const finir=()=>{const[N,d]=lire();arret();ou=PI2*tours(N,d);peindre();mot($('g-mot'),'La courbe est fermée : le stylo est revenu à son point de départ.','bien')};
+const finir=()=>{const[N,d]=lire();arret();ou=PI2*tours(N,d);peindre();mot($('g-mot'),'La courbe est fermée : le stylo est revenu à son point de départ.','bien');juge()};
 const tracer=()=>{arret();mot($('g-mot'),'');if(calme()){finir();return}const[N,d]=lire(),q=tours(N,d),dur=1000*Math.min(20,1.5+q*2);$('g-film').textContent='Voir la fin ▶▶';let t0;
   const pas=t=>{t0??=t;const u=(t-t0)/dur;if(u<1){ou=PI2*q*u;peindre();film=requestAnimationFrame(pas)}else finir()};ou=0;film=requestAnimationFrame(pas)};
 const poser=()=>{arret();ou=0;mot($('g-mot'),'');peindre()},regler=()=>{poser();attente=setTimeout(tracer,700)};
 RD.oninput=RH.oninput=regler;$('g-film').onclick=()=>film?finir():tracer();
 $('g-anneau').onclick=e=>{const b=e.target.closest('button');if(b){N=+b.dataset.n;RD.max=N-2;regler()}};
-$('g-suite').onclick=()=>vers('q3');poser();mot($('g-mot'),'Appuie sur « Tracer » : la roue va rouler dans l’anneau.');document.fonts?.ready.then(()=>{if(!film)peindre()})}
+/* les défis : l'anneau est donné, l'élève cherche la roue ; jugés quand la rosace est finie. p : pétales, q : tours possibles */
+const DG=[{N:12,d:4,p:3,t:'Un triangle',i:'Il faut 3 pétales. Partage les 12 dents en 3 parts égales.',ok:'la courbe touche l’anneau 3 fois'},{N:16,d:4,p:4,t:'4 pétales',i:'Il faut 4 pétales. Partage les 16 dents en 4 parts égales.',ok:'la courbe touche l’anneau 4 fois'},{N:20,d:8,p:5,q:[2,3],t:'Une étoile',i:'Il faut 5 pétales, et des traits qui se croisent. À chaque pétale, le stylo saute une branche.',ok:'il y a 5 branches, et les traits se croisent'},{N:12,d:5,p:12,t:'Toutes les dents',i:'Les 12 dents de l’anneau doivent devenir rouges. Essaie plusieurs roues !',ok:'les 12 dents sont rouges'}],faits=new Set,dm=$('g-dmot');let df=-1;
+const cartes=()=>{$('g-defis').innerHTML=DG.map((D,i)=>`<button data-i="${i}" aria-pressed="${i===df}" class="${faits.has(i)?'ok':''}">${mini(D.N,D.d,1)}Défi ${i+1} : ${D.t}${faits.has(i)?' ✓':''}</button>`).join('')};
+function juge(){if(df<0||faits.has(df))return;const D=DG[df],[N,d]=lire(),p=petales(N,d),non=t=>{mot(dm,t,'presque');mot($('g-mot'),t,'presque')};
+  if(N!==D.N)non(`Pour ce défi, garde l’anneau de ${D.N} dents.`);
+  else if(p!==D.p)non(`Pas encore : la roue de ${d} dents donne ${p} pétales. Il en faut ${D.p}.`);
+  else if(D.q&&!D.q.includes(tours(N,d)))non('Presque ! Il y a bien 5 pétales, mais les traits ne se croisent pas comme sur l’étoile.');
+  else{faits.add(df);cartes();mot(dm,`Bravo ! Avec la roue de ${d} dents, ${D.ok}.`+(faits.size===DG.length?' Tu as réussi tous les défis !':''),'bien');mot($('g-mot'),`Défi ${df+1} réussi !`,'bien')}}
+$('g-defis').onclick=e=>{const b=e.target.closest('button');if(!b)return;df=+b.dataset.i;cartes();if(faits.has(df)){mot(dm,'Défi déjà réussi.','bien');return}
+  const D=DG[df];N=D.N;RD.max=N-2;RD.value=3;RH.value=100;poser();mot(dm,`Défi ${df+1} : ${D.i}`);mot($('g-mot'),`Défi ${df+1} : l’anneau a ${N} dents. Choisis la roue.`);vers('q2')};
+cartes();$('g-suite').onclick=()=>vers('q3');poser();mot($('g-mot'),'Appuie sur « Tracer » : la roue va rouler dans l’anneau.');document.fonts?.ready.then(()=>{if(!film)peindre()})}
 
 /* ---- question 3 : l'atelier, sans les roues : la rosace apparaît tout de suite */
 const C=$('b-plan'),X=C.getContext('2d'),RD=$('b-d'),RH=$('b-h'),COUL=['#1746c4','#d3202f','#2c8a4b','#8a3fc0','#e0702a','#1a9aa8'];let N=96,coul=0,film=0,calques=[],defi=-1;
