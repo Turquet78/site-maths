@@ -44,40 +44,46 @@ $('a-aide').onclick=()=>{if(anim)return;const[N,d]=EX[e],p=K[e]*d%N;dire(p+d<N?`
 $('a-zero').onclick=()=>{K[e]=0;choisir(e)};$('a-suite').onclick=()=>e?vers('q2'):choisir(1);choisir(0)}
 
 /* ---- question 2 : l'atelier */
-const C=$('b-plan'),X=C.getContext('2d'),RD=$('b-d'),RH=$('b-h'),COUL=['#1746c4','#d3202f','#2c8a4b','#8a3fc0','#e0702a','#1a9aa8'];let N=96,coul=0,film=0,calques=[],defi=-1;
+const C=$('b-plan'),X=C.getContext('2d'),RD=$('b-d'),RH=$('b-h'),COUL=['#1746c4','#d3202f','#2c8a4b','#8a3fc0','#e0702a','#1a9aa8'];let N=96,coul=0,film=0,calques=[],defi=-1,ou=0,attente=0;
 const Z=C.width*.46,lire=()=>({N,d:+RD.value,h:+RH.value/100,c:coul});
-const trait=(P,c)=>{X.strokeStyle=c;X.lineWidth=2.4;X.lineJoin='round';X.beginPath();P.forEach((p,i)=>X[i?'lineTo':'moveTo'](p[0]*Z,p[1]*Z));X.stroke()};
+const trait=(P,c)=>{X.strokeStyle=c;X.lineWidth=3.2;X.lineJoin='round';X.beginPath();P.forEach((p,i)=>X[i?'lineTo':'moveTo'](p[0]*Z,p[1]*Z));X.stroke()};
 const fond=()=>{X.setTransform(1,0,0,1,0,0);X.fillStyle='#fff';X.fillRect(0,0,C.width,C.width);X.translate(C.width/2,C.width/2);calques.forEach(q=>trait(q.P??=courbe(q.N,q.d,q.h),COUL[q.c]))};
-/* t : la roue est posée et la courbe s'arrête là ; sans t, la rosace entière */
-function peindre(t){const E=lire();fond();trait(dente(1.012,E.N,.018).concat([[0,-.994]]),'#a9bae0');trait(courbe(E.N,E.d,E.h,0,t),COUL[E.c]);
-  if(t!==undefined){const r=E.d/E.N,p=stylo(E.N,E.d,E.h,t);X.save();X.translate((1-r)*Math.sin(t)*Z,-(1-r)*Math.cos(t)*Z);X.rotate(-(E.N-E.d)/E.d*t);X.beginPath();dente(r,E.d,.018).forEach((q,i)=>X[i?'lineTo':'moveTo'](q[0]*Z,q[1]*Z));X.closePath();X.fillStyle='rgba(157,189,242,.3)';X.fill();X.strokeStyle='#5b78bd';X.lineWidth=2;X.stroke();X.restore();X.fillStyle=COUL[E.c];X.beginPath();X.arc(p[0]*Z,p[1]*Z,9,0,7);X.fill()}
+/* ou : l'angle parcouru par la roue ; Infinity : la rosace est finie, la roue s'en va */
+function peindre(){const E=lire(),fini=ou===Infinity,t=fini?undefined:ou;fond();trait(dente(1.012,E.N,.018).concat([[0,-.994]]),'#a9bae0');if(ou)trait(courbe(E.N,E.d,E.h,0,t),COUL[E.c]);
+  if(t!==undefined){const r=E.d/E.N,p=stylo(E.N,E.d,E.h,t);X.save();X.translate((1-r)*Math.sin(t)*Z,-(1-r)*Math.cos(t)*Z);X.rotate(-(E.N-E.d)/E.d*t);X.beginPath();dente(r,E.d,.018).forEach((q,i)=>X[i?'lineTo':'moveTo'](q[0]*Z,q[1]*Z));X.closePath();X.fillStyle='rgba(157,189,242,.3)';X.fill();X.strokeStyle='#5b78bd';X.lineWidth=2;X.stroke();X.beginPath();X.moveTo(0,0);X.lineTo(0,-r*E.h*Z);X.stroke();X.fillStyle='#5b78bd';X.beginPath();X.arc(0,0,7,0,7);X.fill();X.restore();X.fillStyle=COUL[E.c];X.beginPath();X.arc(p[0]*Z,p[1]*Z,12,0,7);X.fill()}
+  const n=fini?petales(E.N,E.d):Math.floor(ou*E.N/E.d/PI2+1e-9);$('b-compte').innerHTML=`Pétales : <b>${n}</b> &nbsp; Tours de l’anneau : <b>${fini?tours(E.N,E.d):Math.floor(ou/PI2+1e-9)}</b>`;
   $('b-dv').textContent=E.d+' dents';$('b-hv').textContent=E.h===1?'au bord':`à ${Math.round(E.h*100)} % du rayon`;
   $('b-coul').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===coul));$('b-anneau').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===N));$('b-vide').disabled=!calques.length}
-const arret=()=>{if(film){cancelAnimationFrame(film);film=0}$('b-film').textContent='▶ Tracer'};
-const regler=()=>{arret();mot($('b-mot'),'');peindre();juge()};
+const arret=()=>{clearTimeout(attente);if(film){cancelAnimationFrame(film);film=0}$('b-film').textContent='▶ Tracer'};
+const finir=()=>{arret();ou=Infinity;peindre();juge()};
+/* la roue roule, comme à la question 1 ; de plus en plus vite quand il y a beaucoup de tours */
+const tracer=()=>{arret();if(calme()){finir();return}const E=lire(),q=tours(E.N,E.d),fin=PI2*q,dur=1000*Math.min(16,2.5+q*1.6);$('b-film').textContent='Voir la fin ▶▶';let t0;
+  const pas=t=>{t0??=t;const u=(t-t0)/dur;if(u<1){ou=fin*u;peindre();film=requestAnimationFrame(pas)}else finir()};ou=0;film=requestAnimationFrame(pas)};
+/* un réglage change : la roue se replace au départ, puis elle se met à rouler */
+const poser=()=>{arret();ou=0;mot($('b-mot'),'');peindre()};
+const regler=()=>{poser();attente=setTimeout(tracer,700)};
 RD.oninput=RH.oninput=regler;
 document.querySelectorAll('.regl button').forEach(b=>{b.onclick=()=>{const r=$(b.dataset.r);r.value=+r.value+ +b.dataset.d;regler()}});
 const anneau=n=>{N=n;RD.max=n-6};
 $('b-anneau').onclick=v=>{const b=v.target.closest('button');if(b){anneau(+b.dataset.n);regler()}};
 $('b-coul').innerHTML=COUL.map((c,i)=>`<button data-c="${i}" style="background:${c}" aria-label="Couleur ${i+1}"></button>`).join('');
-$('b-coul').onclick=v=>{const b=v.target.closest('button');if(b){coul=+b.dataset.c;arret();peindre()}};
-$('b-film').onclick=()=>{if(film){arret();peindre();return}if(calme()){peindre();return}const E=lire(),fin=PI2*tours(E.N,E.d),dur=1000*Math.min(14,2+tours(E.N,E.d)*.9);$('b-film').textContent='❚❚ Arrêter';mot($('b-mot'),'');let t0;
-  const pas=t=>{t0??=t;const u=(t-t0)/dur;if(u<1){peindre(fin*u);film=requestAnimationFrame(pas)}else{arret();peindre()}};film=requestAnimationFrame(pas)};
-$('b-plus').onclick=()=>{arret();if(calques.length>=8){mot($('b-mot'),'8 tracés, c’est le maximum.','presque');return}calques.push(lire());coul=(coul+1)%COUL.length;peindre();mot($('b-mot'),'Tracé gardé. Change la roue ou le stylo pour dessiner par-dessus.','bien')};
-$('b-vide').onclick=()=>{arret();calques=[];peindre();mot($('b-mot'),'')};
+$('b-coul').onclick=v=>{const b=v.target.closest('button');if(b){coul=+b.dataset.c;peindre()}};
+$('b-film').onclick=()=>{mot($('b-mot'),'');film?finir():tracer()};
+$('b-plus').onclick=()=>{arret();if(calques.length>=8){mot($('b-mot'),'8 tracés, c’est le maximum.','presque');return}calques.push(lire());coul=(coul+1)%COUL.length;ou=0;peindre();mot($('b-mot'),'Tracé gardé. Change la roue ou le stylo pour dessiner par-dessus.','bien')};
+$('b-vide').onclick=()=>{calques=[];poser()};
 const h=(u,v)=>u+Math.floor(Math.random()*(v-u+1));
 $('b-hasard').onclick=()=>{let d;do d=h(15,N-10);while(petales(N,d)>48);RD.value=d;RH.value=5*h(8,20);coul=h(0,5);regler()};
-$('b-image').onclick=()=>{arret();fond();trait(courbe(N,+RD.value,RH.value/100),COUL[coul]);C.toBlob(async k=>{peindre();const F=new File([k],'ma-rosace.png',{type:'image/png'});
+$('b-image').onclick=()=>{arret();ou=Infinity;fond();trait(courbe(N,+RD.value,RH.value/100),COUL[coul]);C.toBlob(async k=>{peindre();const F=new File([k],'ma-rosace.png',{type:'image/png'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[F]})){try{await navigator.share({files:[F]})}catch{}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(k);a.download='ma-rosace.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);mot($('b-mot'),'Image enregistrée dans tes téléchargements.','bien')})};
 const DEFIS=[[64,1],[36,.8],[56,.7],[48,1]],gagnes=new Set,MINI=DEFIS.map(([d,s])=>mini(96,d,s)),but=i=>petales(96,DEFIS[i][0]),droit=i=>DEFIS[i][0]===48;
 const defis=()=>{$('b-defis').innerHTML=DEFIS.map((_,i)=>`<button data-i="${i}" aria-pressed="${i===defi}" class="${gagnes.has(i)?'ok':''}">${MINI[i]}${gagnes.has(i)?(droit(i)?'Segment':but(i)+' pétales')+' ✓':`Défi ${i+1}`}</button>`).join('')};
 function juge(){if(defi<0||gagnes.has(defi))return;const E=lire(),m=$('b-dmot'),p=petales(E.N,E.d);
   if(p===but(defi)&&(!droit(defi)||E.h===1)){gagnes.add(defi);defis();mot(m,(droit(defi)?`Bravo ! La roue de ${E.d} dents est deux fois plus petite que l’anneau : le stylo va tout droit !`:`Bravo ! La roue de ${E.d} dents donne ${p} pétales.`)+(gagnes.size===DEFIS.length?' Tu as réussi tous les défis !':''),'bien');mot($('b-mot'),`Défi ${defi+1} réussi !`,'bien')}
-  else mot(m,droit(defi)?p===2?'Presque ! Où faut-il mettre le stylo ?':`Défi ${defi+1} : une courbe qui est un segment ! Elle ne touche l’anneau qu’en 2 endroits.`:`Défi ${defi+1} : compte les pétales du dessin. Avec ta roue, combien y en a-t-il ?`)}
+  else mot(m,droit(defi)?p===2?'Presque ! Où faut-il mettre le stylo ?':`Défi ${defi+1} : une courbe qui est un segment ! Elle ne touche l’anneau qu’en 2 endroits.`:`Défi ${defi+1} : compte les pétales du dessin. Choisis une roue, puis regarde combien elle en trace.`)}
 $('b-defis').onclick=v=>{const b=v.target.closest('button');if(!b)return;defi=+b.dataset.i;defis();if(gagnes.has(defi)){mot($('b-dmot'),'Défi déjà réussi.','bien');return}
-  calques=[];anneau(96);RD.value=20;RH.value=80;regler();mot($('b-mot'),`Défi ${defi+1} : trouve une roue.`);vers('q2')};
-defis();peindre();
+  calques=[];anneau(96);RD.value=20;RH.value=80;poser();juge();mot($('b-mot'),`Défi ${defi+1} : choisis une roue.`);vers('q2')};
+defis();poser();mot($('b-mot'),'Appuie sur « Tracer » : la roue va rouler dans l’anneau.');
 
 /* des questions qui s'ouvrent l'une après l'autre : un choix (c) ou un nombre (v) */
 function etapes(boite,L,fin,i=0){if(i===L.length){fin();return}const E=L[i],d=document.createElement('div');d.className='etape';boite.append(d);
