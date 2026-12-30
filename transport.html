@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Le transport le moins cher — M. Turquet</title>
+<meta name="description" content="Quel tas de sable envoyer dans quel trou pour faire le moins de chemin possible ? Joue, démontre, puis découvre le théorème de Wilfrid Gangbo, mathématicien né au Bénin.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- la page est claire : ni le navigateur ni une extension ne doit l'assombrir -->
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/transport.css?v=1"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section id="q1"><div><h1>Le transport le moins cher</h1>
+<p class="regle">Sur un chantier, il y a des tas de sable et des trous à boucher. Chaque tas remplit exactement un trou. <b>Quel tas envoyer dans quel trou pour faire le moins de chemin possible ?</b></p>
+<h2>Question 1. Trouve la distance totale la plus petite</h2>
+<p class="regle">Touche un tas, puis un trou : un trajet les relie. Si le trou est déjà pris, les deux tas échangent leurs trous.</p>
+<div class="jeu"><div class="cote"><div class="bar" id="a-niv" role="group" aria-label="Nombre de tas"></div><p class="gros" id="a-total"></p><p class="mot" id="a-mot" role="status"></p><div class="bar"><button id="a-suite" class="plein" hidden></button><button id="a-aide">Indice</button><button id="a-zero">Recommencer</button></div></div>
+<svg id="a-jeu" viewBox="0 0 90 60" role="group" aria-label="Le chantier : les tas de sable et les trous"></svg></div></div></section>
+<section class="band" id="q2"><div><h2>Question 2. Pourquoi deux trajets ne se croisent-ils jamais ?</h2>
+<p class="regle">Dans la meilleure solution, tu n’as vu aucun croisement. Ce n’est pas un hasard. Suppose que les trajets [AD] et [BC] se croisent en un point O, et compare avec [AC] et [BD].</p>
+<div class="jeu"><svg class="fig" id="b-fig" viewBox="0 0 100 66" role="img" aria-label="A et B à gauche, C et D à droite. Les trajets AD et BC se croisent en O."></svg><div class="etape"><div id="b-q"></div><div class="bar choix" id="b-choix"></div><p class="mot" id="b-mot" role="status"></p></div></div>
+<div class="demo" id="b-fin" hidden><h3>La démonstration, rédigée</h3>
+<p>Les trajets [AD] et [BC] se croisent en O, et les points ne sont pas alignés. La ligne droite est le chemin le plus court, donc :</p>
+<ul><li>AC &lt; AO + OC</li><li>BD &lt; BO + OD</li></ul>
+<p>On ajoute : AC + BD &lt; (AO + OD) + (BO + OC). Comme O est sur [AD] et sur [BC], on obtient :</p>
+<p class="formule">AC + BD &lt; AD + BC</p>
+<p>Quand deux trajets se croisent, on fait donc moins de chemin en échangeant les deux trous.</p></div>
+<div class="demo avec" id="b-piege" hidden><div><h3>Attention à la réciproque !</h3><p>Sans croisement, la solution n’est pas toujours la meilleure. Sur ce rectangle de 4 sur 3, aucune des deux solutions n’a de croisement, mais l’une fait 8 de chemin et l’autre seulement 6.</p></div>
+<svg viewBox="0 0 116 46" role="img" aria-label="Le même rectangle, avec deux solutions sans croisement : 8 à gauche, 6 à droite"><g id="b-deux"></g></svg></div></div></section>
+<section id="q3"><div><h2>Question 3. Décale les livres</h2>
+<p class="regle">On veut décaler ces 4 livres d’une place vers la droite. On ne s’occupe pas de l’ordre des livres. Voici deux méthodes. Regarde-les, puis complète le tableau.</p>
+<div class="bar" id="c-choix" role="group" aria-label="Méthode"><button data-m="0" aria-pressed="false">▶ Méthode 1 : chaque livre avance d’une place</button><button data-m="1" aria-pressed="false">▶ Méthode 2 : le premier livre saute au bout</button></div>
+<svg id="c-jeu" viewBox="0 0 540 170" role="img" aria-label="Une étagère de 5 places, avec 4 livres dans les 4 premières"></svg>
+<form id="c-form"><table class="compte"><thead><tr><th scope="col"></th><th scope="col">Somme des distances</th><th scope="col">Somme des carrés<br>des distances</th></tr></thead><tbody>
+<tr><th scope="row">Méthode 1</th><td><input type="text" inputmode="numeric" autocomplete="off" data-v="4" aria-label="méthode 1, somme des distances"></td><td><input type="text" inputmode="numeric" autocomplete="off" data-v="4" aria-label="méthode 1, somme des carrés des distances"></td></tr>
+<tr><th scope="row">Méthode 2</th><td><input type="text" inputmode="numeric" autocomplete="off" data-v="4" aria-label="méthode 2, somme des distances"></td><td><input type="text" inputmode="numeric" autocomplete="off" data-v="16" aria-label="méthode 2, somme des carrés des distances"></td></tr></tbody></table>
+<div class="bar"><button class="plein">Vérifier</button><button type="button" id="c-aide">Indice</button></div><p class="mot" id="c-mot" role="status"></p></form>
+<div class="theo" id="c-fin" hidden><b>Ce qu’on remarque</b>Avec la distance, les deux méthodes sont à égalité. Avec le carré de la distance, la méthode 1 gagne : un long trajet coûte très cher.</div></div></section>
+<section class="band" id="q4"><div><p class="oral">Prolongement pour le grand oral</p>
+<h2>Question 4. Sur une route droite, il faut garder l’ordre</h2>
+<p class="regle">Deux tas sont aux abscisses <i class="x">a</i> &lt; <i class="x">b</i>, deux trous aux abscisses <i class="x">c</i> &lt; <i class="x">d</i>. Un trajet coûte le <b>carré</b> de sa longueur. Démontre qu’il faut envoyer <i class="x">a</i> vers <i class="x">c</i> et <i class="x">b</i> vers <i class="x">d</i>.</p>
+<svg class="fig route" viewBox="0 0 200 74" role="img" aria-label="Sur une droite : a et b à gauche, c et d à droite. En vert, a vers c au-dessus de la droite et b vers d en dessous."><path class="axe" d="M4 40H196"/><path class="bon" d="M25 40Q70 4 115 40M60 40Q117 98 175 40"/><g id="d-pts"></g></svg>
+<div class="etape"><div id="d-q"></div><div class="bar choix" id="d-choix"></div><p class="mot" id="d-mot" role="status"></p></div>
+<div class="demo" id="d-fin" hidden><h3>La démonstration, rédigée</h3>
+<p>On calcule la différence entre le coût en échangeant et le coût en gardant l’ordre :</p>
+<div class="suite"><span>[(<i class="x">a</i> − <i class="x">d</i>)² + (<i class="x">b</i> − <i class="x">c</i>)²] − [(<i class="x">a</i> − <i class="x">c</i>)² + (<i class="x">b</i> − <i class="x">d</i>)²]</span><span>= 2<i class="x">ac</i> + 2<i class="x">bd</i> − 2<i class="x">ad</i> − 2<i class="x">bc</i></span><span>= 2(<i class="x">b</i> − <i class="x">a</i>)(<i class="x">d</i> − <i class="x">c</i>)</span></div>
+<p>Comme <i class="x">a</i> &lt; <i class="x">b</i> et <i class="x">c</i> &lt; <i class="x">d</i>, cette différence est strictement positive. Échanger coûte donc toujours plus cher : <b>la meilleure solution est de garder l’ordre, et c’est la seule</b>.</p></div></div></section>
+<section id="gangbo"><div><h2>Du sable de Monge au théorème de Gangbo</h2>
+<div class="hist"><div class="ouvert"><h3 class="nom">Wilfrid Gangbo</h3>
+<p>Mathématicien né au <b>Bénin</b>, en Afrique de l’Ouest. Il part étudier en Suisse, mais il ne peut pas obtenir ses relevés de notes : on le remet au niveau du lycée. Il s’accroche, et obtient son doctorat à Lausanne en 1992.</p>
+<p>Il est aujourd’hui professeur à l’université de Californie à Los Angeles (UCLA). Depuis une trentaine d’années, il forme et conseille aussi de jeunes mathématiciens au Bénin.</p>
+<div class="theo"><b>Le théorème de Gangbo et McCann (1996)</b>On étale du sable sur le sol. Si le coût d’un trajet augmente de plus en plus vite avec la distance, il n’y a qu’une seule façon de tout transporter au coût minimal. Et le sable pris à un endroit n’est jamais partagé entre plusieurs trous.</div>
+<p>Le carré de la distance est un exemple d’un tel coût. Avec la distance toute simple, il peut y avoir plusieurs meilleures solutions : l’exemple des livres vient de leur article.</p></div>
+<figure class="portrait sable"><svg viewBox="-4 -4 196 110" role="img" aria-label="Un carré de sable partagé en quatre régions, chacune envoyée dans un trou"><g stroke="#1e2a4a" stroke-width="1" stroke-linejoin="round"><path fill="#f8dc7a" d="M0 0L74.9 0L44.9 40L0 44.5Z"/><path fill="#9dbdf2" d="M74.9 0L100 0L100 55.9L56.3 60L44.9 40Z"/><path fill="#8fd0a6" d="M23.3 100L0 100L0 44.5L44.9 40L56.3 60Z"/><path fill="#f2a987" d="M100 55.9L100 100L23.3 100L56.3 60Z"/><circle cx="135" cy="12" r="7" fill="#f8dc7a"/><circle cx="175" cy="42" r="7" fill="#9dbdf2"/><circle cx="140" cy="62" r="7" fill="#8fd0a6"/><circle cx="180" cy="95" r="7" fill="#f2a987"/></g><path fill="none" stroke="#1e2a4a" stroke-width="1.3" stroke-dasharray="4 3" d="M30 21L126 12.6M76 31L166 41.2M26 69L131 62.5M72 80L171 94"/></svg><figcaption>À gauche, un carré de sable. À droite, quatre trous de même taille. Voici la meilleure solution quand le coût est le carré de la distance : chaque région va dans le trou de sa couleur.</figcaption></figure></div>
+<ul class="dates"><li><b>1781</b><span>Le Français Gaspard Monge pose le problème : comment déplacer de la terre avec le moins de travail possible ?</span></li>
+<li><b>1942</b><span>Le Russe Leonid Kantorovitch permet de partager un tas entre plusieurs trous, et le problème devient plus facile. Il reçoit en 1975 le prix Nobel d’économie.</span></li>
+<li><b>1987</b><span>Le Français Yann Brenier trouve la forme de la meilleure solution quand le coût est le carré de la distance.</span></li>
+<li><b>1996</b><span>Wilfrid Gangbo et le Canadien Robert McCann l’obtiennent pour toute une famille de coûts.</span></li></ul>
+<p class="regle">Aujourd’hui, le « transport optimal » sert aussi en économie, en physique, et pour comparer des images.</p></div></section>
+<section class="band" id="ouvert"><div><div class="pb"><h2>Un problème ouvert</h2>
+<p>Pour la question 1, on connaît une méthode rapide : un ordinateur trouve la meilleure solution même avec des centaines de tas.</p>
+<p><b>Mais avec un seul camion ?</b> Il doit passer une fois par chaque chantier, puis revenir à son point de départ. Existe-t-il une méthode rapide qui trouve toujours le trajet le plus court ? <b>Personne ne le sait.</b> Celui qui le démontrera, dans un sens ou dans l’autre, gagnera un million de dollars.</p></div></div></section>
+<script src="decor/transport.js"></script></body></html>
