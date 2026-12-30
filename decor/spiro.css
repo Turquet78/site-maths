@@ -3,4 +3,5 @@
 #b-coul button{width:44px;height:44px;padding:0;border-radius:50%;border-color:var(--ink)}#b-coul button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--b)}
 #c-fig{margin-bottom:16px}#t-fig{display:block;width:min(100%,250px);margin:6px 0 10px}.theo b.ici{display:inline;font:inherit;font-weight:700;color:inherit}
 @media(max-width:760px){.etapes th,.etapes td{padding:5px 3px}.etapes thead th{font-size:1rem}#c-form input{width:54px}}
-#b-compte{font-variant-numeric:tabular-nums;margin:0 0 6px}#q2 #b-mot{min-height:2.8em}
+#g-compte{font-variant-numeric:tabular-nums;margin:0 0 6px}#g-mot{min-height:2.8em}#q3 #b-mot{min-height:1.4em}#q6 a{color:var(--b)}
+#g-plan{display:block;width:min(100%,78vh);height:auto;aspect-ratio:1;background:#fff;border:2px solid var(--bord);border-radius:14px}
