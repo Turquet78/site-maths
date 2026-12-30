@@ -1,0 +1,21 @@
+/* transport.html ; le reste vient de chemins, couleurs, recurrence, hanoi et chapeau.css */
+#a-jeu,.fig,#c-jeu{display:block;width:100%;background:#fff;border:2px solid var(--bord);border-radius:14px;user-select:none;-webkit-user-select:none}
+#a-jeu{max-width:calc(74vh*1.5);touch-action:manipulation}#a-jeu .p{cursor:pointer}#a-jeu .p:focus{outline:none}#a-jeu .p:focus-visible .halo{stroke:var(--r);stroke-width:.8}
+#a-jeu text,.fig text,#b-piege text,#c-jeu text{font-family:'Patrick Hand',cursive;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.halo{fill:transparent;stroke:none}.sel .halo{fill:#ffe9a8;stroke:var(--b);stroke-width:.7}
+.tas{fill:#f0c65a;stroke:var(--ink);stroke-width:.5;stroke-linejoin:round}.trou{fill:#5b4636;stroke:var(--ink);stroke-width:.5}#a-jeu .trou+text{fill:#fff}
+.traj{stroke:var(--b);stroke-width:.9;stroke-linecap:round;fill:none}.gagne .traj{stroke:var(--g)}.croix{fill:none;stroke:var(--r);stroke-width:.8}
+.gros{font-size:1.35rem;margin:0 0 8px;font-variant-numeric:tabular-nums}.gros b{font-size:1.6rem}.jeu .cote .mot{margin-top:0}
+#a-niv button{min-width:74px;padding:0 10px}
+#q2 .jeu{grid-template-columns:repeat(2,minmax(0,1fr))}#q2 .etape,#q4 .etape{background:#fff}#q4 .etape{max-width:60rem;margin-top:16px}.etape p{font-size:1.25rem;margin-bottom:8px}.etape .mot{min-height:2.7em}.choix button:disabled:not(.ok){display:none}
+.bon{stroke:var(--g);fill:none;stroke-width:1.2;stroke-linecap:round}.mauvais{stroke:var(--r);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:3 2.2}.axe{stroke:var(--ink);stroke-width:1;fill:none}
+.fig .vise{stroke-width:2.6}.route{max-width:60rem}.route .bon{stroke-width:1.6}
+.demo{background:#fff;font-size:1.25rem}.avec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 30px;align-items:center}.avec p{margin:0}.avec svg{display:block;width:100%}
+.x{font-family:'KaTeX_Math','Times New Roman',serif;font-style:italic}
+#c-jeu{max-width:900px;margin-bottom:18px}#c-jeu .livre{transition:transform .7s ease}
+#c-form input{font:inherit;width:84px;height:48px;text-align:center;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}#c-form input.ok{color:var(--b);border-color:var(--b);opacity:1}#c-form input.bad{color:var(--r);border-color:var(--r)}#c-form .mot{min-height:1.5em}
+.suite{display:grid;gap:6px;font-size:1.45rem;margin:0 0 14px;line-height:1.5}
+.sable svg{background:#fff;border:2px solid var(--bord);border-radius:14px;padding:6px}#gangbo .hist{grid-template-columns:minmax(0,46rem) minmax(0,23rem)}.portrait.sable{max-width:28rem}
+@media(max-width:800px){#gangbo .hist,#q2 .jeu,.avec{grid-template-columns:minmax(0,1fr)}.suite{font-size:1.2rem}}
+@media(max-width:480px){#c-form th,#c-form td{padding:6px 7px;font-size:1.1rem}#c-form input{width:70px}}
+@media(prefers-reduced-motion:reduce){#c-jeu .livre{transition:none}}
