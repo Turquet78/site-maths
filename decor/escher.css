@@ -3,7 +3,7 @@
 .etat{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:8px 28px;align-items:center}.etat .mot{min-height:1.5em}
 .atelier{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px 30px;align-items:start}
 #b-piece,#b-mur,#c-fig,#d-fig{display:block;width:100%;background:#fff;border:2px solid var(--bord);border-radius:14px;user-select:none;-webkit-user-select:none}
-#b-piece{touch-action:none;cursor:default}#b-piece .bord{cursor:copy}#b-piece .pt{cursor:grab}#b-piece.crayon,#b-piece.oeil{cursor:crosshair}#b-piece.crayon *,#b-piece.oeil *{pointer-events:none}
+#b-piece{touch-action:none;cursor:default}#b-piece .bord{cursor:copy}#b-piece .pt{cursor:grab}#b-piece.crayon,#b-piece.gomme,#b-piece.oeil{cursor:crosshair}#b-piece.crayon *,#b-piece.gomme *,#b-piece.oeil *{pointer-events:none}
 .atelier .bar{margin-block:0 12px;gap:8px 10px;font-size:1.15rem}.atelier svg+.bar{margin-top:12px}.atelier .mot{min-height:2.8em;margin:10px 0!important}
 .palettes{display:flex;gap:8px;margin-right:auto}.palettes button{width:52px;height:44px;padding:0;border-color:var(--ink)}.palettes button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--b)}
 #c-fig{max-width:min(100%,70vh)}.gros{font-size:1.35rem}.leg{margin-top:14px}.leg i{display:inline-block;width:1em;height:1em;border:1.5px solid var(--ink);border-radius:3px;vertical-align:-.12em}.leg i+i{margin-left:10px}
