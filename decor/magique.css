@@ -1,0 +1,15 @@
+/* carre-magique.html ; le reste vient de chemins, couleurs, recurrence, hanoi, chapeau et transport.css */
+.jetons{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;margin-bottom:14px}.jetons button{width:50px;height:50px;padding:0;border-radius:50%;background:#f8dc7a;font-weight:700;font-size:1.35rem;border:2px solid var(--ink)}.jetons button[aria-pressed=true]{background:var(--b);color:#fff}
+.carre{display:grid;gap:5px;user-select:none;-webkit-user-select:none}.carre button{min-height:0;padding:0;aspect-ratio:1;background:#fff;border:2px solid var(--ink);border-radius:8px;line-height:1;touch-action:manipulation}
+.c3{grid-template-columns:repeat(4,minmax(0,1fr));max-width:min(100%,460px)}.c3 button{font-size:clamp(1.8rem,8vw,3rem);font-weight:700}.c3 .donne{background:#eef2fb;opacity:1}.c3 .sel{background:#ffe9a8;border-color:var(--b)}
+.c3 .som{display:grid;min-height:44px;place-items:center;font-size:clamp(1.15rem,5vw,1.6rem);color:var(--soft)}.c3 .som.ok{color:var(--g);font-weight:700}.c3.gagne button{background:#dff3e6;opacity:1}
+.mini{display:flex;flex-wrap:wrap;gap:12px}.mini svg{width:92px;height:92px}.mini rect,.huit rect,.brem rect{fill:#fff;stroke:var(--ink);stroke-width:.8}.mini .c,.huit .c{fill:#f8dc7a}
+.mini text,.huit text,.brem text,.plan3 text{font-family:'Patrick Hand',cursive;font-size:10px;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.mini .ici{outline:3px solid var(--b);outline-offset:3px;border-radius:2px}
+#a-nb{font-size:1.3rem}.plan3{max-width:360px}#q2 .jeu{grid-template-columns:minmax(0,22rem) minmax(0,1fr)}
+.jeu>div:has(>.grand){container-type:inline-size}
+.regles-m{font-size:1.2rem;padding-left:1.3em;margin:0 0 10px}.regles-m li{margin:5px 0}
+.grand{grid-template-columns:repeat(var(--n),minmax(0,1fr));max-width:min(100%,74vh);gap:3px}.grand button{border-width:1.5px;border-radius:6px;font-size:min(1.9rem,calc(46cqw/var(--n)))}.grand .der{background:#ffe9a8}.grand .but{background:#cfe0ff;border-color:var(--b)}.grand.fini button{opacity:1;background:#dff3e6}.grand.fini .centre{background:#f8dc7a}.grand button:disabled{opacity:1}
+#d-form .compte td{color:var(--ink);font-weight:400}#d-form input{font:inherit;width:84px;height:44px;text-align:center;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}#d-form input.ok{color:var(--b);border-color:var(--b);opacity:1}#d-form input.bad{color:var(--r);border-color:var(--r)}#d-form .mot{min-height:1.5em}
+#histoire .hist{grid-template-columns:minmax(0,46rem) minmax(0,23rem)}.huit{max-width:28rem}.pb .avec{margin:0 0 14px}.brem .non{fill:#f7bd8a}
+@media(max-width:800px){#histoire .hist,#q2 .jeu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#d-form th,#d-form td{padding:6px 5px;font-size:1.1rem}#d-form input{width:62px}}
