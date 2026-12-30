@@ -37,7 +37,12 @@ const MOD={carre:{g:[],h:[],d:[],rond:true},
 const PAL=[['#9dbdf2','#f8dc7a'],['#8fd0a6','#f4b6cc'],['#f2a987','#cdb4ec'],['#ffffff','#c9d5ef']];
 const cop=x=>JSON.parse(JSON.stringify(x));let E=cop(MOD.carre),H=[],outil='tirer',sel=null,pal=0,main=null;
 const S=$('b-piece'),dire=(t,c)=>mot($('b-mot'),t,c),garder=()=>{H.push(cop(E));if(H.length>60)H.shift()};
-const AIDE={tirer:'Touche un bord et tire.',crayon:'Dessine sur la pièce : le dessin se répète partout.',oeil:'Touche la pièce pour poser un œil.'};
+const AIDE={tirer:'Touche un bord et tire.',crayon:'Dessine sur la pièce : le dessin se répète partout.',gomme:'Passe sur un trait ou un œil pour l’effacer.',oeil:'Touche la pièce pour poser un œil.'};
+/* la gomme : tout détail (trait entier ou œil) que touche le passage du point a au point b disparaît ; un geste = un seul « Annuler » */
+const pres=(p,a,b)=>{const u=b[0]-a[0],v=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*u+(p[1]-a[1])*v)/(u*u+v*v||1)));return Math.hypot(a[0]+t*u-p[0],a[1]+t*v-p[1])};
+function gommer(a,b){const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3)||1,P=[...Array(n+1)].map((_,k)=>[a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n]);
+  const R=E.d.filter(d=>!P.some(p=>d.o?pres(p,d.o,d.o)<9:d.t.some((q,i)=>pres(p,q,d.t[i+1]||q)<6)));
+  if(R.length<E.d.length){if(!main.neuf){garder();main.neuf=1}E.d=R;voir()}}
 /* le mur : une seule pièce définie, recopiée par translation ; deux voisines n'ont jamais la même couleur */
 $('b-mur').innerHTML=`<defs><g id="tuile"><path stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/></g><g id="deco"></g></defs><g id="b-cop"></g>`;
 const copies=(I,J)=>{let a='',b='';for(let j=-2;j<J;j++)for(let i=-2;i<I;i++){a+=`<use href="#tuile" x="${i*100}" y="${j*100+20}" fill="${PAL[pal][(i+j)&1]}"/>`;b+=`<use href="#deco" x="${i*100}" y="${j*100+20}"/>`}return a+b};
@@ -53,6 +58,7 @@ const pt=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(S.getScre
 S.onpointerdown=e=>{if(main||e.button)return;const p=pt(e);
   if(outil==='oeil'){garder();E.d.push({o:p});tout();return}
   if(outil==='crayon'){garder();E.d.push({t:[p]});main={id:e.pointerId,t:E.d[E.d.length-1].t};S.setPointerCapture(e.pointerId);voir();return}
+  if(outil==='gomme'){main={id:e.pointerId,z:p};S.setPointerCapture(e.pointerId);gommer(p,p);return}
   const q=e.target.closest('.pt'),b=e.target.closest('.bord');let c,i,s;
   if(q){c=q.dataset.c;i=+q.dataset.i;s=+q.dataset.s}
   else if(b){c=b.dataset.c[0];s=+b.dataset.c[1];if(E[c].length>=7){dire('7 points par bord, c’est le maximum.','presque');return}
@@ -64,6 +70,7 @@ S.onpointerdown=e=>{if(main||e.button)return;const p=pt(e);
 const borne=(v,creux)=>Math.max(-50,Math.min(creux?50:130,v));
 S.onpointermove=e=>{if(!main||e.pointerId!==main.id)return;const p=pt(e);
   if(main.t){const z=main.t[main.t.length-1];if(Math.hypot(z[0]-p[0],z[1]-p[1])>1.5&&main.t.length<400){main.t.push(p.map(f));voir()}return}
+  if(main.z){gommer(main.z,p);main.z=p;return}
   if(!main.neuf){garder();main.neuf=1}const A=cop(E);A[main.c][main.i]=[borne(p[0]-main.o[0],main.c==='g'),borne(p[1]-main.o[1],main.c==='h')];
   if(croise(contour(A))){dire('Stop : les bords se croiseraient.','presque');return}dire('');E=A;voir()};
 S.onpointerup=S.onpointercancel=e=>{if(main&&e.pointerId===main.id){main=null;tout()}};
