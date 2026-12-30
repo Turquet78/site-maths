@@ -1,0 +1,18 @@
+/* pompons.html ; le reste vient de chemins, couleurs, recurrence, hanoi, chapeau et transport.css */
+:root{--c0:#e2574c;--c1:#f6c945;--c2:#56b56f;--c3:#5b93e0;--c4:#a479d3;--c5:#f08c3a;--c6:#f3a6c4}
+#q1 .palette{margin:4px 0 0}#q1 .palette button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 7px var(--ink)}#q1 .palette button{font-weight:700}
+#a-niv button{padding:0 12px}
+.pompons{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px}.pompons svg{display:block;width:100%;background:#fff;border:2px solid var(--bord);border-radius:12px}.pompons .ici{border-color:var(--b);background:#e3ebff}.pompons .ici.deja{border-color:var(--r);background:#fdecec}
+#a-gal{align-content:start;min-height:220px}
+.past{display:inline-grid;place-items:center;width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;background:var(--t);font-weight:700}
+#q2 .jeu{grid-template-columns:auto minmax(0,1fr)}.compte td:last-child{color:inherit;font-weight:400}.compte .tot th,.compte .tot td{border-top:3px solid var(--ink);font-weight:700}
+.compte td{padding:4px 10px}.compte input,.egal input{font:inherit;width:72px;height:42px;text-align:center;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}
+.compte .ok,.egal .ok{color:var(--b);border-color:var(--b);opacity:1}.compte .bad,.egal .bad{color:var(--r);border-color:var(--r)}
+.expl{margin-top:0}.expl .pompons{max-width:300px}#b-form .mot,#d-form .mot{min-height:1.5em}
+.bin{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;padding:.05em .38em;position:relative;white-space:nowrap}.bin::before,.bin::after{content:'';position:absolute;top:0;bottom:0;width:.3em;border:solid currentColor;border-width:0 0 0 .08em}.bin::before{left:.05em;border-radius:60%/50%}.bin::after{right:.05em;border-width:0 .08em 0 0;border-radius:60%/50%}
+#q3 .etape,#q4 .etape{background:#fff;max-width:60rem;margin-top:14px}.choix button{padding-block:6px}.demo li{line-height:1.7}.demo p{line-height:1.6}
+.egal{font-size:1.6rem!important;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0!important}
+.tri{max-width:420px;justify-self:center}.tri circle{fill:#fff;stroke:var(--bord);stroke-width:1}.tri text{font-family:'Patrick Hand',cursive;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.tri .ici circle{fill:#ffe9a8;stroke:var(--ink)}.tri .but circle{fill:var(--g);stroke:var(--ink)}.tri .but text{fill:#fff}
+#histoire .hist{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.second{border-left:2px solid var(--bord);padding-left:30px}.second p+p{margin-top:14px}.pb .bin{font-size:.95em}
+@media(max-width:800px){#q2 .jeu,#histoire .hist{grid-template-columns:minmax(0,1fr)}.second{border-left:0;padding:20px 0 0;border-top:2px solid var(--bord)}}
+@media(max-width:480px){.egal{font-size:1.35rem!important;gap:5px}.egal input{width:54px}}
