@@ -7,3 +7,4 @@
 #g-plan{display:block;width:min(100%,78vh);height:auto;aspect-ratio:1;background:#fff;border:2px solid var(--bord);border-radius:14px}
 #g-defis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}#g-defis button{height:auto;padding:8px;border:2px solid var(--bord);border-radius:14px;background:#fff;color:var(--ink);font-size:1.15rem}#g-defis button[aria-pressed=true]{border-color:var(--b);box-shadow:0 0 0 2px var(--b)}#g-defis button.ok{border-color:var(--g);box-shadow:none}#g-defis svg{display:block;width:100%}
 @media(max-width:760px){#g-defis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.visage.roue{margin:0 0 14px}.visage.roue img{display:block;width:200px;height:281px;aspect-ratio:auto;max-height:none;object-fit:cover;border-radius:14px}
