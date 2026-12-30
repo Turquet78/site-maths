@@ -48,11 +48,11 @@ void main(){
  vec4 c=texture2D(I,u);
  float e=.0016*v;c.r=texture2D(I,u+vec2(e,0.)).r;c.b=texture2D(I,u-vec2(e,0.)).b;
  float h=clamp(p.y/S.y,0.,1.);
- vec3 eau=mix(vec3(.24,.68,.77),vec3(.08,.43,.56),h);
- vec3 col=c.rgb*mix(vec3(1.),vec3(.66,.93,1.),v);
+ vec3 eau=mix(vec3(.55,.90,.94),vec3(.36,.78,.86),h);
+ vec3 col=c.rgb*mix(vec3(1.),vec3(.86,.98,1.),v);
  /* le voile d'eau couvre moins les tons sombres : le nom de la classe reste lisible */
  float clair=smoothstep(.12,.75,dot(c.rgb,vec3(.3,.59,.11)));
- col=mix(col*mix(1.,mix(.72,1.,clair),v),eau*c.a,mix(.1,.36,clair)*v);
+ col=mix(col*mix(1.,mix(.86,1.,clair),v),eau*c.a,mix(.07,.32,clair)*v);
  if(c.a>0.)col+=vec3(.72,1.,.95)*caust(mod((p+o)*.02,6.2831)-250.)*.5*v*c.a;
  /* la surface, vue de dessus : crêtes claires, creux sombres, éteintes avant le bord de la toile */
  float bord=1.-smoothstep(38.,62.+X,b);
