@@ -126,10 +126,11 @@ function bancReel(){const al=Math.random;let P=null,Z=[],zt=-1;return aimant((g,
 
 /* Le lagon dessiné, pour un appareil sans 3D */
 function lagon(){genre('lagon');FD.innerHTML=ocean();return poissonsAnime(true)}
+const image=(debout=innerHeight>innerWidth)=>`decor/recif-${debout?'haut':'large'}.webp`;
 /* Le récif en image, pour un appareil lent ; si elle manque, le bleu du lagon */
 function recifImage(){
   genre('recif');FD.innerHTML='<img class="toile mer" alt="">'+TOILE();
-  const i=FD.querySelector('.mer');i.style.objectFit='cover';i.onload=()=>i.classList.add('prete');i.src=`decor/recif-${innerHeight>innerWidth?'haut':'large'}.webp`;
+  const i=FD.querySelector('.mer');i.style.objectFit='cover';i.onload=()=>i.classList.add('prete');i.src=image();
   return bancReel()}
 /* La visite d'avant a-t-elle figé ? Range la réponse de celle-ci ; après deux de suite, on repart de zéro */
 function figeeAvant(oui){try{const a=!!localStorage.getItem('recifFige');if(oui&&!a)localStorage.setItem('recifFige','1');else localStorage.removeItem('recifFige');return a}catch(e){return false}}
@@ -169,9 +170,14 @@ function recif(){
   cv.addEventListener('webglcontextlost',x=>{x.preventDefault();if(!fini)setTimeout(()=>{if(!fini){pertes++;relancer()}},400)});
   return()=>{fini=true;document.removeEventListener('visibilitychange',cachee);cancelAnimationFrame(id);fin();G.getExtension('WEBGL_lose_context')?.loseContext()}}
 let arret=null,pertes=0,large=0;
-function fermer(){if(arret)arret();arret=null;FD.innerHTML='';genre('')}
+function fermer(){if(arret)arret();arret=null;FD.innerHTML='';FD.style.background='';genre('')}
 function relancer(){fermer();large=innerWidth;arret=pertes>2?lagon():recif()}
 /* seule la LARGEUR compte : la barre d'adresse d'une tablette qui se replie ne refait pas la scène */
-let att=0;addEventListener('resize',()=>{if(!arret||innerWidth===large)return;clearTimeout(att);att=setTimeout(()=>{if(arret)relancer()},250)});
+let att=0;addEventListener('resize',()=>{if(!arret||innerWidth===large)return;clearTimeout(att);att=setTimeout(()=>{if(!arret)return;relancer();
+  /* une tablette qu'on tourne : la même scène, en image, tient la place pendant le calcul — sans elle,
+     les coraux disparaissaient une seconde (Turquet, décembre 2026) */
+  FD.style.background=`url("${image()}") center/cover`},250)});
+/* au doigt, l'image de l'autre sens est prête avant qu'on tourne */
+const avance=new Image();if(matchMedia('(pointer:coarse)').matches)setTimeout(()=>{if(arret)avance.src=image(innerHeight<=innerWidth)},4000);
 window.RECIF={ouvrir(){if(!arret)try{relancer()}catch(e){console.error(e);fermer()}},fermer};
 })();
