@@ -1,0 +1,5 @@
+/* spirographe.html ; le reste vient de chemins, couleurs, recurrence, hanoi, chapeau, tables et fractales.css */
+.gros{font-size:1.3rem;margin:0 0 8px}#c-form{max-width:46rem}#c-form td{white-space:nowrap}
+#b-coul button{width:44px;height:44px;padding:0;border-radius:50%;border-color:var(--ink)}#b-coul button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--b)}
+#c-fig{margin-bottom:16px}#t-fig{display:block;width:min(100%,250px);margin:6px 0 10px}.theo b.ici{display:inline;font:inherit;font-weight:700;color:inherit}
+@media(max-width:760px){.etapes th,.etapes td{padding:5px 3px}.etapes thead th{font-size:1rem}#c-form input{width:54px}}
