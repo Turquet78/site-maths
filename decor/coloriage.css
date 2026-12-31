@@ -1,0 +1,13 @@
+/* coloriages.html ; le reste vient de chemins, couleurs, recurrence, hanoi, chapeau et transport.css */
+.m{white-space:nowrap}.m sup{font-size:.68em;line-height:0;vertical-align:.55em}.fort{font-weight:700}
+.lien{fill:none;stroke:var(--ink);stroke-width:2.4}.pt{fill:#fff;stroke:var(--ink);stroke-width:2}.c1{fill:#5b93e0}.c2{fill:#f6c945}.c3{fill:#e2675c}.bat{fill:#5b93e0;stroke:var(--ink);stroke-width:.8}.lien.mal{stroke:var(--r);stroke-width:4}.lien.non{stroke:var(--soft);stroke-dasharray:5 4;stroke-width:1.6}
+.fig .et,.carre4 .et{font:11px 'Patrick Hand',cursive;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#k-fig [data-i],#j2-fig [data-i]{cursor:pointer;touch-action:manipulation}#k-fig [data-i]:focus-visible .pt,#j2-fig [data-i]:focus-visible .pt{stroke:var(--b);stroke-width:4}#k-fig,#j2-fig{outline:none}[data-i]{outline:none}.pt.choisi{stroke:var(--b);stroke-width:4;fill:#dbe7ff}
+#k-fig{max-width:640px;max-height:66vh}#k-liste{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:52px}#k-liste svg{width:62px;height:46px;border:1px solid var(--bord);border-radius:8px;background:#fff}.score{font-size:1.25rem;margin:0 0 10px}#k-mot{min-height:2.8em}
+.compte input{font:inherit;width:78px;height:44px;text-align:center;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}.compte .ok{color:var(--b);border-color:var(--b);opacity:1}.compte .bad{color:var(--r);border-color:var(--r)}
+.compte td,.compte td:last-child{color:var(--ink);font-weight:400;padding:6px 12px}.compte tbody th span{display:block;font-size:1rem;line-height:1.2}.mini{width:74px;height:50px;display:block;margin:0 auto 2px}#n2-form .mot{min-height:2.8em}
+#q3 .jeu{grid-template-columns:minmax(0,22rem) minmax(0,1fr)}#q3 .etape{background:#fff}.choix button{padding-block:6px}.demo li{line-height:1.75}
+#q4 .jeu{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}#j2-pol{font-size:1.25rem;min-height:3.2em;margin:10px 0 0}#j2-mot{min-height:1.5em}
+#huh .hist{grid-template-columns:minmax(0,46rem) minmax(0,23rem)}#huh p a{color:var(--b)}
+@media(max-width:800px){#huh .hist,#q3 .jeu,#q4 .jeu{grid-template-columns:minmax(0,1fr)}#j2-fig{max-width:22rem}}
+@media(max-width:480px){.compte th,.compte td{padding:5px 4px!important;font-size:1.05rem}.compte input{width:60px}.compte tbody th span{font-size:.92rem}}
