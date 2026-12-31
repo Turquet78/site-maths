@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Les oranges — M. Turquet</title>
+<meta name="description" content="Fais entrer 12 pièces dans la boîte, compare deux rangements, puis découvre Maryna Viazovska, médaille Fields pour les empilements de boules.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- la page est claire : ni le navigateur ni une extension ne doit l'assombrir -->
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/transport.css?v=1"><link rel="stylesheet" href="decor/oranges.css?v=1"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section id="q1"><div><h1>Les oranges</h1>
+<p class="regle">Au marché, comment ranger des oranges pour perdre le moins de place possible ? On commence à plat, avec des pièces.</p>
+<h2>Question 1. Fais entrer 12 pièces dans la boîte</h2>
+<p class="regle">Avec trois rangées bien droites, on en met 9. Ajoute des pièces et déplace-les avec le doigt ou la souris. Elles peuvent se toucher, mais pas se chevaucher.</p>
+<div class="jeu"><div class="cote"><p class="gros"><b id="w-nb">9</b> pièces sur 12</p><p class="mot" id="w-mot" role="status"></p><div class="bar"><button id="w-plus" class="plein">Ajouter une pièce</button><button id="w-aide">Indice</button><button id="w-zero">Recommencer</button></div></div>
+<div><svg class="fig" id="w-jeu" viewBox="-4 -4 81 83" role="img" aria-label="Une boîte et des pièces à déplacer"></svg></div></div>
+<div class="theo" id="w-fin" hidden><b>Ce qu’on remarque</b>Quand on <span class="fort">décale</span> une rangée sur deux, les pièces descendent dans les creux. On gagne assez de place pour une rangée de plus.</div></div></section>
+<section class="band" id="q2"><div><h2>Question 2. Quel rangement est le meilleur ?</h2>
+<p class="regle">Les pièces ont pour rayon 1. On relie les centres des pièces voisines, et on cherche quelle part du carré bleu, puis du triangle bleu, est couverte par les pièces. Arrondis les pourcentages à l’unité.</p>
+<form id="d2-form"><div class="deux2"><div><h3>Rangées droites</h3><svg class="fig" viewBox="-1.25 -1.25 4.5 4.5" role="img" aria-label="Quatre pièces en carré, et le carré qui relie leurs centres"><circle class="piece" cx="0" cy="0" r="1"/><circle class="piece" cx="0" cy="2" r="1"/><circle class="piece" cx="2" cy="0" r="1"/><circle class="piece" cx="2" cy="2" r="1"/><path class="maille" d="M0 0H2V2H0Z"/></svg>
+<p>Les 4 quarts de disque forment <input type="text" inputmode="decimal" autocomplete="off" data-a="1" data-b="1" aria-label="nombre de disques entiers"> disque.</p><p>Aire du disque : π × 1² ≈ 3,14</p><p>Aire du carré, de côté 2 : <input type="text" inputmode="decimal" autocomplete="off" data-a="4" data-b="4" aria-label="aire du carré"></p><p>Part couverte : <input type="text" inputmode="decimal" autocomplete="off" data-a="78" data-b="79" aria-label="part couverte dans le carré, en pour cent"> %</p></div>
+<div><h3>Rangées décalées</h3><svg class="fig" viewBox="-1.25 -1.63 4.5 4.5" role="img" aria-label="Trois pièces qui se touchent, et le triangle qui relie leurs centres"><g transform="translate(0 1.492)"><circle class="piece" cx="0" cy="0" r="1"/><circle class="piece" cx="2" cy="0" r="1"/><circle class="piece" cx="1" cy="-1.732" r="1"/><path class="maille" d="M0 0H2L1 -1.732Z"/></g></svg>
+<p>Chaque angle du triangle mesure <input type="text" inputmode="decimal" autocomplete="off" data-a="60" data-b="60" aria-label="angle du triangle, en degrés">°.</p><p>Les 3 morceaux forment <input type="text" inputmode="decimal" autocomplete="off" data-a="0.5" data-b="0.5" aria-label="part de disque formée par les trois morceaux"> disque.</p><p>Leur aire : ≈ 1,57 &nbsp; Aire du triangle : ≈ 1,73</p><p>Part couverte : <input type="text" inputmode="decimal" autocomplete="off" data-a="90" data-b="91" aria-label="part couverte dans le triangle, en pour cent"> %</p></div></div>
+<div class="bar"><button class="plein">Vérifier</button><button type="button" id="d2-aide">Indice</button></div><p class="mot" id="d2-mot" role="status"></p></form>
+<div class="theo" id="d2-fin" hidden><b>Ce qu’on remarque</b>Les rangées décalées couvrent environ 91 % de la place, contre 79 % pour les rangées droites. À plat, on a démontré qu’<span class="fort">aucun rangement ne fait mieux</span>.</div></div></section>
+<section id="q3"><div><h2>Question 3. Combien de pièces autour d’une pièce ?</h2>
+<p class="regle">Toutes les pièces ont pour rayon 1. Démontre qu’une pièce ne peut pas en toucher plus de 6.</p>
+<div class="jeu"><svg class="fig" id="y-fig" viewBox="-3.2 -3.2 6.4 6.4" role="img" aria-label="Une pièce au centre et les pièces qui la touchent"></svg><div class="etape"><div id="y-q"></div><div class="bar choix" id="y-choix"></div><p class="mot" id="y-mot" role="status"></p></div></div>
+<div class="demo" id="y-fin" hidden><h3>La démonstration, rédigée</h3>
+<ul><li>Soit O le centre de la pièce du milieu, et A, B les centres de deux pièces voisines qui la touchent. Alors OA = OB = 2.</li>
+<li>Les pièces A et B ne se chevauchent pas, donc AB ⩾ 2. [AB] est donc le plus grand côté du triangle OAB, et l’angle en O est au moins de 60°.</li>
+<li>Le tour complet fait 360°, et 360 ÷ 60 = 6. Il y a donc <b>au plus 6 pièces</b> autour.</li></ul></div>
+<div class="theo" id="y-plus" hidden><b>Et avec des boules ?</b>Dans l’espace, une boule peut en toucher <span class="fort">12</span> autres. En dimension 8, elle peut en toucher <span class="fort">240</span>.</div></div></section>
+<section class="band" id="q4"><div><p class="oral">Prolongement pour le grand oral</p>
+<h2>Question 4. La petite boule qui sort de la boîte</h2>
+<p class="regle">À plat, un point a 2 coordonnées. Dans l’espace, il en a 3. En dimension <span class="m"><i class="x">n</i></span>, il en a <span class="m"><i class="x">n</i></span>, et on calcule de la même façon. On range des boules de rayon 1 dans tous les coins d’une boîte de côté 4, et on glisse une petite boule au milieu.</p>
+<div class="jeu"><div><svg class="fig" id="z-fig" viewBox="-2.6 -2.6 5.2 5.2" role="img" aria-label="La boîte vue de face, avec la boule du milieu"></svg></div>
+<div><label class="gliss" for="z-n">Dimension : <b id="z-nb">2</b></label><input type="range" id="z-n" min="2" max="10" step="1" value="2"><p class="mot" id="z-dit" role="status"></p>
+<div class="etape"><div id="z-q"></div><div class="bar choix" id="z-choix"></div><p class="mot" id="z-mot" role="status"></p></div></div></div>
+<div class="demo" id="z-fin" hidden><h3>La démonstration, rédigée</h3>
+<p>On place l’origine au centre de la boîte.</p>
+<ul><li>Le centre d’une boule de coin a toutes ses coordonnées égales à 1 ou −1. Sa distance à l’origine est donc <span class="rac" role="img" aria-label="racine de n"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L2.5 10.5L5.5 18.5L9.6 .8H10"/></svg><span><span class="m"><i class="x">n</i></span></span></span>, comme avec le théorème de Pythagore.</li>
+<li>La petite boule touche les boules de rayon 1. Son rayon est donc <span class="rac" role="img" aria-label="racine de n"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L2.5 10.5L5.5 18.5L9.6 .8H10"/></svg><span><span class="m"><i class="x">n</i></span></span></span> − 1.</li>
+<li>Les parois sont à la distance 2 du centre. La petite boule les touche quand <span class="rac" role="img" aria-label="racine de n"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L2.5 10.5L5.5 18.5L9.6 .8H10"/></svg><span><span class="m"><i class="x">n</i></span></span></span> − 1 = 2, donc quand <span class="m"><i class="x">n</i> = 9</span>. À partir de la <b>dimension 10</b>, elle dépasse de la boîte !</li></ul></div></div></section>
+<section id="viazovska"><div><h2>La boule en dimension 8</h2>
+<div class="hist"><div class="ouvert"><h3 class="nom">Maryna Viazovska</h3>
+<p>Elle naît à Kyiv, en <b>Ukraine</b>, en 1984. Elle est aujourd’hui professeure à Lausanne, en Suisse.</p>
+<p>En 2016, elle démontre quel est le meilleur empilement de boules <b>en dimension 8</b>. Beaucoup de mathématiciens cherchaient la fonction « magique » qui manquait à la preuve. Elle la trouve. Très vite, avec quatre collègues, elle résout aussi la dimension 24.</p>
+<p>En 2022, elle reçoit la médaille Fields. C’est la <b>deuxième femme</b> à l’obtenir, après <a href="billard.html">Maryam Mirzakhani</a>.</p></div>
+<figure class="portrait pyra"><svg viewBox="-62 -80 124 96" role="img" aria-label="Une pyramide d’oranges"><circle class="orange" cx="-42.0" cy="0.0" r="14"/><circle class="reflet3" cx="-46.5" cy="-5.0" r="2.6"/><circle class="orange" cx="-14.0" cy="0.0" r="14"/><circle class="reflet3" cx="-18.5" cy="-5.0" r="2.6"/><circle class="orange" cx="14.0" cy="0.0" r="14"/><circle class="reflet3" cx="9.5" cy="-5.0" r="2.6"/><circle class="orange" cx="42.0" cy="0.0" r="14"/><circle class="reflet3" cx="37.5" cy="-5.0" r="2.6"/><circle class="orange" cx="-28.0" cy="-21.5" r="14"/><circle class="reflet3" cx="-32.5" cy="-26.5" r="2.6"/><circle class="orange" cx="0.0" cy="-21.5" r="14"/><circle class="reflet3" cx="-4.5" cy="-26.5" r="2.6"/><circle class="orange" cx="28.0" cy="-21.5" r="14"/><circle class="reflet3" cx="23.5" cy="-26.5" r="2.6"/><circle class="orange" cx="-14.0" cy="-43.0" r="14"/><circle class="reflet3" cx="-18.5" cy="-48.0" r="2.6"/><circle class="orange" cx="14.0" cy="-43.0" r="14"/><circle class="reflet3" cx="9.5" cy="-48.0" r="2.6"/><circle class="orange" cx="0.0" cy="-64.5" r="14"/><circle class="reflet3" cx="-4.5" cy="-69.5" r="2.6"/></svg><figcaption>Dans l’espace, la pyramide du marchand est la meilleure. Kepler l’affirme en 1611. Thomas Hales le démontre en 1998, avec l’aide d’un ordinateur.</figcaption></figure>
+<div class="ouvert"><div class="theo"><b>Pourquoi la dimension 8 ?</b>Plus la dimension est grande, plus les trous entre les boules grandissent. En dimension 8, on peut ranger des boules en damier, et les trous sont juste assez grands pour y glisser d’autres boules, <span class="fort">aussi grosses</span>. On obtient l’empilement E₈, celui qu’elle étudie.</div>
+<p>Ce n’est pas qu’un jeu. Ces empilements sont liés aux codes qui corrigent les erreurs dans les messages, comme ceux envoyés par la sonde Voyager.</p></div></div></div></section>
+<section class="band" id="ouvert"><div><div class="pb"><h2>Un problème ouvert</h2>
+<p><b>Quel est le meilleur empilement de boules en dimension 4 ?</b></p>
+<p>On a un très bon candidat, mais personne n’a démontré qu’il est le meilleur. Au-delà de l’espace ordinaire, on connaît la réponse pour deux dimensions seulement : <b>8 et 24</b>. Pour toutes les autres, on cherche encore.</p></div></div></section>
+<script src="decor/oranges.js"></script></body></html>

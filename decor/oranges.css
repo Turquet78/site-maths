@@ -1,0 +1,15 @@
+/* oranges.html ; le reste vient de chemins, couleurs, recurrence, hanoi, chapeau et transport.css */
+.m{white-space:nowrap}.fort{font-weight:700}#w-jeu{touch-action:none;max-width:600px;max-height:76vh}
+.boite{fill:#fdf6ea;stroke:#7a4a24;stroke-width:2}.piece{fill:#ffc862;stroke:#8a5200;stroke-width:.05}#w-jeu .piece{stroke-width:.7;cursor:grab}#w-jeu .piece.trop{fill:#f7b0a8;stroke:var(--r)}#w-jeu .piece.gagne{fill:#8fd3a6;stroke:var(--g)}
+.place{fill:none;stroke:var(--b);stroke-width:.7;stroke-dasharray:2 1.6;pointer-events:none}.maille{fill:rgba(22,70,196,.16);stroke:var(--b);stroke-width:.06;stroke-linejoin:round}
+.deux2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:12px}.deux2>div{min-width:0}.deux2 svg{max-width:300px;margin-bottom:10px}.deux2 p{font-size:1.25rem;margin:0 0 8px}
+#d2-form input{font:inherit;width:84px;height:44px;text-align:center;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}#d2-form input.ok{color:var(--b);border-color:var(--b);opacity:1}#d2-form input.bad{color:var(--r);border-color:var(--r)}form .mot{min-height:2.8em}
+#q3 .jeu,#q4 .jeu{grid-template-columns:minmax(0,24rem) minmax(0,1fr)}#q3 .etape{background:#fff}#y-plus{margin-top:16px}#q4 .etape{margin-top:8px}
+.lien2{stroke:var(--b);stroke-width:.07;fill:none;stroke-linecap:round}.lien2.ab{stroke:var(--r)}.angle{fill:rgba(12,122,62,.25);stroke:var(--g);stroke-width:.05}.fig .let{font:.5px 'Patrick Hand',cursive;fill:var(--ink);text-anchor:middle;dominant-baseline:central}.point2{fill:var(--ink)}.piece.mil{fill:#ffe7b8}
+.gliss{display:block;font-size:1.2rem}input[type=range]{width:100%;max-width:420px;height:44px;margin:0 0 6px;accent-color:var(--b);touch-action:pan-y}#z-fig .boite{stroke-width:.08}.petite{fill:rgba(22,70,196,.45);stroke:var(--b);stroke-width:.05}.petite.sort{fill:rgba(200,40,40,.42);stroke:var(--r)}#z-dit{min-height:2.8em}
+.etape .rac svg{width:.55em;margin:0}
+#viazovska .hist{grid-template-columns:minmax(0,46rem) minmax(0,23rem)}.pyra{max-width:24rem}.orange{fill:#f79a2e;stroke:#a65200;stroke-width:.8}.reflet3{fill:#ffd9a3}
+/* la place du message est gardée : sans elle, la boîte bouge sous le doigt quand il s'efface */
+@media(max-width:800px){#w-mot{min-height:4.2em}#viazovska .hist,#q3 .jeu,#q4 .jeu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.deux2{grid-template-columns:minmax(0,1fr)}}
+#viazovska p a{color:var(--b)}
