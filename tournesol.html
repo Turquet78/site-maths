@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Les graines de tournesol — M. Turquet</title>
+<meta name="description" content="Une fleur pose ses graines en tournant toujours du même angle. Lequel remplit tout sans laisser de vide ? Cherche-le, compte les spirales, et découvre le théorème de Vera Sós.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- la page est claire : ni le navigateur ni une extension ne doit l'assombrir -->
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/tables.css?v=3"><link rel="stylesheet" href="decor/fractales.css?v=2"><link rel="stylesheet" href="decor/spiro.css?v=5"><link rel="stylesheet" href="decor/outils.css?v=1"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section id="q1"><div><h1>Les graines de tournesol</h1>
+<p class="regle">Pour dessiner une fleur, on pose des graines une par une. À chaque graine, on tourne du même angle, et on s’éloigne un peu du centre.</p>
+<h2>Question 1. Pose les graines</h2>
+<div class="jeu"><div class="cote"><div class="bar" id="a-tours" role="group" aria-label="Exemple"><button data-i="0" aria-pressed="true">Exemple 1</button><button data-i="1" aria-pressed="false">Exemple 2</button></div><p class="gros" id="a-regle"></p><p class="mot" id="a-mot" role="status"></p><p class="calculs" id="a-faits"></p><div class="bar"><button id="a-suite" class="plein" hidden></button><button id="a-zero">Recommencer</button></div></div>
+<svg id="a-jeu" viewBox="-1.36 -1.36 2.72 2.72" role="group" aria-label="Les douze directions"></svg></div></div></section>
+<section class="band" id="q2"><div><h2>Question 2. Cherche le meilleur angle</h2>
+<p class="regle">Les graines sont aussi grosses que possible, sans se chevaucher. Si l’angle est mal choisi, elles restent minuscules et la fleur est pleine de vide.</p>
+<div class="jeu"><div class="cote"><div class="regl" data-id="b-a" data-nom="Angle" data-min="1" data-max="180" data-pas="0.1" data-val="120" data-gros="1"></div><div class="regl" data-id="b-n" data-nom="Graines" data-min="50" data-max="500" data-pas="50" data-val="300"></div>
+<p class="jauge"><label for="b-jauge">Fleur remplie à</label> <meter id="b-jauge" min="0" max="100" value="0"></meter> <b id="b-pc"></b></p>
+<div class="bar serre"><button id="b-film" class="plein">▶ Faire pousser</button><button id="b-image">Enregistrer l’image</button></div>
+<p class="mot" id="b-mot" role="status"></p></div>
+<canvas id="b-plan" class="plan" width="900" height="900" role="img" aria-label="Ta fleur"></canvas></div>
+<h3 class="titre">Les défis</h3><p class="regle">Ils vont du plus facile au plus difficile. Les boutons ‹ et › changent l’angle de 0,1°.</p>
+<div id="b-defis"></div><p class="mot" id="b-dmot" role="status"></p></div></section>
+<section id="q3"><div><h2>Question 3. Compte les spirales</h2>
+<p class="regle">Voici la fleur la mieux remplie. On relie chaque graine à une graine posée plus tard : par exemple, chaque graine à la 10<sup>e</sup> suivante.</p>
+<div class="jeu"><div class="cote"><div class="bar serre" id="s-k" role="group" aria-label="Relier chaque graine à la suivante numéro"><span>Relier de</span><button data-k="10">10 en 10</button><button data-k="13">13 en 13</button><button data-k="17">17 en 17</button><button data-k="21">21 en 21</button><button data-k="30">30 en 30</button><button data-k="34">34 en 34</button></div>
+<form id="s-form"><p class="phrase">On voit de belles spirales pour <input type="text" inputmode="numeric" autocomplete="off" aria-label="premier nombre"> , <input type="text" inputmode="numeric" autocomplete="off" aria-label="deuxième nombre"> et <input type="text" inputmode="numeric" autocomplete="off" aria-label="troisième nombre"></p><div class="bar"><button class="plein">Vérifier</button></div></form><p class="mot" id="s-mot" role="status"></p></div>
+<canvas id="s-plan" class="plan" width="900" height="900" role="img" aria-label="Les graines reliées"></canvas></div>
+<div class="two" id="s-etapes"></div></div></section>
+<section class="band" id="q4"><div><h2>Question 4. D’où vient cet angle ?</h2>
+<div class="two" id="d-etapes"></div>
+<div class="demo" id="d-demo" hidden><h3>Ce qu’on a démontré</h3>
+<ul><li>Si l’angle est une fraction <span class="m">{p|q}</span> de tour, alors après q graines on a tourné de p tours entiers : <b>on retombe sur la même direction</b>. Toutes les graines sont sur q lignes, et il y a du vide entre les lignes.</li>
+<li>Il faut donc un angle qui n’est <b>aucune fraction de tour</b>, et qui n’est pas trop près d’une fraction simple.</li></ul>
+<div class="theo"><b>Le nombre d’or</b>Le nombre d’or, <span class="m">{1 + <span class="rac"><svg viewBox="0 0 10 20" preserveAspectRatio="none" role="img" aria-label="racine carrée de"><path d="M0 12L2.5 10.5L5.5 18.5L9.6 .8H10"/></svg><span>5</span></span>|2}</span> ≈ 1,618, est l’un des nombres les plus difficiles à approcher par des fractions. Il donne l’angle d’or : environ 137,5°.</div>
+<p>Ses meilleures fractions sont justement <span class="m">{13|8}, {21|13}, {34|21}, {55|34}</span>… : on y retrouve les nombres de Fibonacci, donc les spirales de la fleur.</p></div></div></section>
+<section id="q5"><div><h2>Question 5. Les trois distances</h2>
+<p class="regle">Regardons seulement les directions des graines, sur un cercle. Entre deux points voisins, il y a un arc. Les arcs de même longueur ont la même couleur. <b>Peux-tu obtenir quatre longueurs différentes ?</b> Essaie !</p>
+<div class="jeu"><div class="cote"><div class="regl" data-id="e-a" data-nom="Angle" data-min="1" data-max="180" data-pas="1" data-val="100"></div><div class="regl" data-id="e-n" data-nom="Points" data-min="2" data-max="40" data-pas="1" data-val="5"></div><ul class="leg" id="e-leg"></ul></div>
+<svg id="e-fig" viewBox="-1.15 -1.15 2.3 2.3" role="img" aria-label="Les points sur le cercle et les arcs en couleur"></svg></div>
+<div class="two" id="e-etapes"></div></div></section>
+<section class="band fin" id="q6"><div><h2>Des fleurs et des théorèmes</h2>
+<div class="paire"><div><h3 class="nom">Vera Sós</h3>
+<p>Mathématicienne hongroise (1930-2023). Elle enseigne pendant plus de cinquante ans à l’université de Budapest. Dans les années 1950, elle démontre une conjecture du Polonais Hugo Steinhaus. Stanisław Świerczkowski et János Surányi la démontrent aussi, chacun de son côté.</p>
+<div class="theo f"><b>Le théorème des trois distances</b>On place des points sur un cercle en tournant toujours du même angle. Quel que soit l’angle, et quel que soit le nombre de points, il y a au plus trois longueurs d’arc différentes entre deux points voisins. S’il y en a trois, la plus grande est la somme des deux autres.</div></div>
+<div><h3 class="nom">Helmut Vogel</h3>
+<p>En 1979, il publie la règle très simple que tu as utilisée pour dessiner la fleur.</p>
+<div class="theo f"><b>Son modèle (1979)</b>La graine numéro n est dans la direction n × 137,5°, à une distance du centre proportionnelle à <span class="rac"><svg viewBox="0 0 10 20" preserveAspectRatio="none" role="img" aria-label="racine carrée de"><path d="M0 12L2.5 10.5L5.5 18.5L9.6 .8H10"/></svg><span>n</span></span>.</div>
+<p>Grâce à la racine carrée, chaque graine a la même place : le disque qui contient n graines a une aire proportionnelle à n.</p></div></div>
+<p class="regle">Les nombres de Fibonacci se cachent aussi dans <a href="dominos.html">les pavages avec des dominos</a>.</p></div></section>
+<script src="decor/outils.js?v=1"></script><script src="decor/tournesol.js?v=1"></script></body></html>
