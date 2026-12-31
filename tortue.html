@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>La tortue qui dessine — M. Turquet</title>
+<meta name="description" content="Avance, tourne, répète : programme une tortue pour dessiner un carré, une étoile ou une spirale. Quel angle faut-il ? Trouve la règle, démontre-la, puis écris-la en Python.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- la page est claire : ni le navigateur ni une extension ne doit l'assombrir -->
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/tables.css?v=3"><link rel="stylesheet" href="decor/fractales.css?v=2"><link rel="stylesheet" href="decor/spiro.css?v=5"><link rel="stylesheet" href="decor/outils.css?v=1"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section id="q1"><div><h1>La tortue qui dessine</h1>
+<p class="regle">Une tortue tient un crayon. Elle ne connaît que deux ordres : <b>avancer</b> et <b>tourner</b>. En les répétant, elle peut dessiner des étoiles.</p>
+<h2>Question 1. Programme la tortue</h2>
+<div class="jeu"><div class="cote"><div class="bar serre" id="a-ex" role="group" aria-label="Figure à dessiner"><button data-i="0" aria-pressed="true">Carré</button><button data-i="1" aria-pressed="false">Triangle équilatéral</button><button data-i="2" aria-pressed="false">Pentagone régulier</button></div>
+<form id="a-form"><div class="prog"><p>Répète <input type="text" inputmode="numeric" autocomplete="off" id="a-n" aria-label="nombre de répétitions"> fois :</p><div class="dans"><p>avance de 100 pas</p><p>tourne à droite de <input type="text" inputmode="numeric" autocomplete="off" id="a-a" aria-label="angle en degrés">°</p></div></div>
+<div class="bar serre"><button class="plein">▶ Dessiner</button><button type="button" id="a-aide">Indice</button><button type="button" id="a-suite" hidden></button></div></form><p class="mot" id="a-mot" role="status"></p></div>
+<canvas id="a-plan" class="plan" width="900" height="900" role="img" aria-label="Le dessin de la tortue"></canvas></div></div></section>
+<section class="band" id="q2"><div><h2>Question 2. Crée tes figures</h2>
+<p class="regle">Change l’angle et le nombre de répétitions. Si le pas grandit à chaque fois, la tortue dessine une spirale.</p>
+<div class="jeu"><div class="cote"><div class="regl" data-id="b-a" data-nom="Tourne de" data-min="1" data-max="180" data-pas="1" data-val="100"></div><div class="regl" data-id="b-n" data-nom="Répète" data-min="2" data-max="120" data-pas="1" data-val="18"></div><div class="regl" data-id="b-g" data-nom="Le pas grandit de" data-min="0" data-max="20" data-pas="1" data-val="0"></div>
+<div class="bar serre" id="b-coul" role="group" aria-label="Couleur du tracé"></div>
+<div class="bar serre"><button id="b-film" class="plein">▶ Dessiner</button><button id="b-hasard">Hasard</button><button id="b-image">Enregistrer l’image</button></div>
+<p class="mot" id="b-mot" role="status"></p></div>
+<canvas id="b-plan" class="plan" width="900" height="900" role="img" aria-label="Ta figure"></canvas></div>
+<h3 class="titre">Les défis</h3><p class="regle">Refais ces figures. Elles vont de la plus facile à la plus difficile.</p>
+<div id="b-defis"></div><p class="mot" id="b-dmot" role="status"></p></div></section>
+<section id="q3"><div><h2>Question 3. Combien la tortue a-t-elle tourné ?</h2>
+<p class="regle">Voici quatre figures fermées. La tortue est revenue à son départ, et elle regarde dans la même direction qu’au début. Complète le tableau.</p>
+<div id="c-fig"></div><form id="c-form"></form><div class="two" id="c-etapes"></div></div></section>
+<section class="band" id="q4"><div><h2>Question 4. Pourquoi ?</h2>
+<p class="regle">La tortue avance toujours du même pas et tourne toujours du même angle a, un nombre entier de degrés entre 1 et 359.</p>
+<div class="two" id="d-etapes"></div>
+<div class="demo" id="d-demo" hidden><h3>La démonstration, rédigée</h3>
+<ul><li><b>« Avancer puis tourner » est une rotation.</b> C’est toujours la même : son angle est a, et son centre est le milieu O de la figure.</li>
+<li><b>Après k répétitions,</b> la tortue a donc fait une rotation de centre O et d’angle k × a.</li>
+<li><b>La figure se ferme</b> quand cette rotation ramène tout à sa place, donc quand k × a est un multiple de 360.</li>
+<li><b>On simplifie.</b> Soit g le plus grand diviseur commun de 360 et a. On écrit 360 = p × g et a = q × g. La condition devient : k × q est un multiple de p.</li>
+<li><b>On conclut.</b> p et q n’ont pas de diviseur commun, à part 1. D’après le théorème de Gauss, k est un multiple de p. Le plus petit possible est <b>k = p</b>.</li></ul>
+<div class="theo"><b>Le résultat</b>Si <span class="m">{360|a} = {p|q}</span>, fraction irréductible, la figure a <b class="ici">p côtés</b> et la tortue fait <b class="ici">q tours</b> sur elle-même.</div></div></div></section>
+<section id="q5"><div><h2>Question 5. En Python</h2>
+<p class="regle">La tortue existe vraiment en Python. Complète ce programme pour qu’il dessine un <b>octogone régulier</b> (8 côtés).</p>
+<form id="p-form"><div class="py">from turtle import *
+for i in range(<input type="text" inputmode="numeric" autocomplete="off" data-v="8" aria-label="nombre de répétitions">):
+    forward(100)
+    right(<input type="text" inputmode="numeric" autocomplete="off" data-v="45" aria-label="angle">)
+done()</div><div class="bar"><button class="plein">Vérifier</button></div><p class="mot" id="p-mot" role="status"></p></form>
+<h3>Ta figure de la question 2, en Python</h3><p class="regle">Copie ce programme dans Python sur un ordinateur : la même figure se dessine.</p>
+<pre class="py" id="p-code"></pre><div class="bar"><button id="p-copie">Copier le programme</button></div><p class="mot" id="p-cmot" role="status"></p></div></section>
+<section class="band fin" id="q6"><div><h2>Qui a inventé la tortue ?</h2>
+<div class="paire"><div><h3 class="nom">Cynthia Solomon</h3>
+<p>Informaticienne américaine. En 1967, avec Seymour Papert et Wallace Feurzeig, elle crée <b>Logo</b>, un des tout premiers langages de programmation pensés pour les enfants. Elle a ensuite enseigné et écrit des livres sur les enfants et les ordinateurs.</p>
+<div class="theo f"><b>L’idée de Logo</b>Un enfant n’a pas besoin qu’un ordinateur lui pose des questions : c’est lui qui donne les ordres à l’ordinateur.</div></div>
+<div><h3 class="nom">Seymour Papert</h3>
+<p>Mathématicien né en Afrique du Sud (1928-2016). Il ajoute la tortue à Logo : d’abord un petit robot à roulettes qui dessine sur le sol, puis un dessin sur l’écran.</p>
+<div class="theo f"><b>Le théorème de la tortue</b>Si la tortue revient à son départ, dans la même direction qu’au début, elle a tourné en tout d’un multiple de 360°.</div></div></div>
+<p class="regle">Tu aimes les étoiles ? Va voir <a href="spirographe.html">le spirographe</a> et <a href="arbre-flocon.html">l’arbre et le flocon</a>.</p></div></section>
+<script src="decor/outils.js?v=1"></script><script src="decor/tortue.js?v=1"></script></body></html>
