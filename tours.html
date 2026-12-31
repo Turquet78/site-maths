@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Tours et dames sur l’échiquier — M. Turquet</title>
+<meta name="description" content="Place des tours, puis des dames, sans qu’elles s’attaquent. Compte les façons, et découvre un problème de 1848 qui résiste encore.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- la page est claire : ni le navigateur ni une extension ne doit l'assombrir -->
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/tables.css?v=3"><link rel="stylesheet" href="decor/fractales.css?v=2"><link rel="stylesheet" href="decor/spiro.css?v=5"><link rel="stylesheet" href="decor/outils.css?v=1"><link rel="stylesheet" href="decor/compter.css?v=1"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section id="q1"><div><h1>Tours et dames sur l’échiquier</h1>
+<p class="regle">Pas besoin de savoir jouer aux échecs !</p>
+<h2>Question 1. Trois tours qui s’ignorent</h2>
+<div class="jeu"><div class="cote"><div class="bar" id="a-niv" role="group" aria-label="Niveau"></div><p class="gros" id="a-cons"></p><p class="mot" id="a-mot" role="status"></p><div class="bar serre"><button id="a-zero">Effacer</button></div>
+<p class="gros" id="a-compte"></p><div class="bar serre"><button id="a-tous">Je les ai tous</button><button id="a-indice">Un indice</button><button id="a-suite" class="plein" hidden></button></div></div>
+<div><svg id="a-fig" class="plan" viewBox="-.05 -.05 3.1 3.1" role="group" aria-label="L’échiquier"></svg><div class="vus" id="a-vus"></div></div></div></div></section>
+<section class="band" id="q2"><div><h2>Question 2. Un échiquier plus grand</h2>
+<p class="regle">Il faut exactement une tour par ligne. On les place ligne après ligne.</p><div class="two" id="c-etapes"></div><div class="demo" id="c-demo" hidden><h3>Ce qu’on a démontré</h3>
+<div class="theo"><b>Factorielle</b>Il y a n! = n × (n − 1) × … × 2 × 1 façons de placer n tours sur un échiquier n × n.</div></div></div></section>
+<section id="q3"><div><h2>Question 3. Place les dames</h2>
+<div class="jeu"><div class="cote"><div class="bar serre" id="b-niv" role="group" aria-label="Taille de l’échiquier"></div><p class="mot" id="b-mot" role="status"></p><p class="gros" id="b-compte"></p><div class="bar serre"><button id="b-indice">Un indice</button><button id="b-zero">Recommencer</button></div></div><div><svg id="b-fig" class="plan" viewBox="0 0 4 4" role="group" aria-label="L’échiquier des dames"></svg><div class="vus" id="b-vus"></div></div></div>
+<div class="pb"><h2>Un problème ouvert</h2><p>Pour les tours, il y a une formule très simple : n!. Pour les dames, on connaît le nombre de solutions des petits échiquiers grâce aux ordinateurs : 2, 10, 4, 40, 92, 352… Mais personne ne connaît de formule exacte simple.</p></div></div></section>
+<section class="band" id="q4"><div><h2>Question 4. Des tours aux mots</h2>
+<p class="regle">Ranger des tours, c’est ranger des lettres. Il y a plus de 1 200 ans, un savant s’en est servi pour écrire un dictionnaire.</p><div class="two" id="k-etapes"></div></div></section>
+<section class="fin" id="gens"><div><h2>Des mots, des dames et des théorèmes</h2>
+<div class="paire trois"><div><h3 class="nom">Al-Khalil ibn Ahmad</h3>
+<p>Savant arabe du 8<sup>e</sup> siècle. Il vit à Bassora, dans l’Irak actuel. Il étudie la langue, la poésie et la musique.</p>
+<div class="theo f"><b>Écrire tous les mots</b>Pour faire le premier dictionnaire de l’arabe, il veut n’oublier aucun mot. Il forme donc toutes les combinaisons de lettres, puis il garde celles qui ont un sens.</div></div>
+<div><h3 class="nom">Max Bezzel</h3>
+<p>Allemand (1824-1871), auteur de problèmes d’échecs. En 1848, il demande dans un journal d’échecs comment placer 8 dames qui ne s’attaquent pas.</p>
+<div class="theo f"><b>La réponse (1850)</b>Franz Nauck publie les 92 solutions. Tu peux en trouver une à la question 3 !</div></div>
+<div><h3 class="nom">Candida Bowtell</h3>
+<p>Mathématicienne, enseignante-chercheuse à l’université de Birmingham, en Angleterre. En 2021, avec Peter Keevash, elle étudie les dames sur un échiquier où l’on sort à droite pour rentrer à gauche, comme dans certains jeux vidéo.</p>
+<div class="theo f"><b>Leur théorème (2021)</b>Sur cet échiquier n × n, si n n’est divisible ni par 2 ni par 3, le nombre de solutions est, quand n est très grand, environ <span class="u">(<span class="fr"><span>n</span><span>e³</span></span>)<sup>n</sup></span>. Sinon, il n’y en a aucune.</div><p>« Environ » a un sens précis : le nombre entre parenthèses est juste à un pourcentage près qui tend vers 0. La seconde phrase vient de Pólya, en 1918.</p></div></div>
+</div></section>
+<script src="decor/outils.js?v=2"></script><script src="decor/compter.js?v=1"></script><script src="decor/tours.js?v=1"></script></body></html>

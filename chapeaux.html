@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Les chapeaux mélangés — M. Turquet</title>
+<meta name="description" content="On mélange les chapeaux : quelle chance que personne ne reprenne le sien ? Essaie, simule, et vois apparaître un nombre célèbre.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- la page est claire : ni le navigateur ni une extension ne doit l'assombrir -->
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/tables.css?v=3"><link rel="stylesheet" href="decor/fractales.css?v=2"><link rel="stylesheet" href="decor/spiro.css?v=5"><link rel="stylesheet" href="decor/outils.css?v=1"><link rel="stylesheet" href="decor/compter.css?v=1"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section id="q1"><div><h1>Les chapeaux mélangés</h1>
+<p class="regle">À la sortie d’une fête, chacun prend un chapeau au hasard.</p>
+<h2>Question 1. Personne n’a le sien</h2>
+<div class="jeu"><div class="cote"><div class="bar" id="a-niv" role="group" aria-label="Niveau"></div><p class="gros" id="a-cons"></p><p class="mot" id="a-mot" role="status"></p><div class="bar serre"></div>
+<p class="gros" id="a-compte"></p><div class="bar serre"><button id="a-tous">Je les ai tous</button><button id="a-indice">Un indice</button><button id="a-suite" class="plein" hidden></button></div></div>
+<div><svg id="a-fig" class="plan large" viewBox="0 0 3 1.8" role="group" aria-label="Les personnes et leurs chapeaux"></svg><div class="vus" id="a-vus"></div></div></div></div></section>
+<section class="band" id="q2"><div><h2>Question 2. Et avec beaucoup de monde ?</h2>
+<p class="regle">La page mélange les chapeaux au hasard et compte les fois où personne n’a le sien.</p>
+<div class="jeu"><div class="cote"><div class="regl" data-id="b-n" data-nom="Personnes" data-min="2" data-max="30" data-pas="1" data-val="10"></div><div class="bar serre" id="b-jeu"><button data-k="1">1 mélange</button><button data-k="100">100</button><button data-k="10000" class="plein">10 000</button><button data-k="0">Effacer</button></div><p class="gros" id="b-res"></p><p class="mot" id="b-mot"></p></div><canvas id="b-plan" class="plan courbe" width="900" height="560" role="img" aria-label="La fréquence en fonction du nombre de mélanges"></canvas></div><div class="two" id="b-etapes"></div></div></section>
+<section id="q3"><div><h2>Question 3. Compte exactement</h2>
+<p class="regle">On veut retrouver les 9 façons pour 4 personnes, sans les chercher.</p><div class="two" id="c-etapes"></div>
+<div id="c-suite" hidden><h3 class="titre">Toujours le même calcul</h3><p class="regle">D(n) est le nombre de façons pour n personnes. Le même raisonnement donne <b>D(n) = (n − 1) × (D(n − 2) + D(n − 1))</b>. Complète.</p><div id="c-tab"></div></div><div class="demo" id="c-demo" hidden><h3>Un nombre célèbre</h3>
+<div class="theo"><b>Le nombre e</b>Quand n est grand, <span class="u"><span class="fr"><span>n!</span><span>D(n)</span></span></span> s’approche du nombre e ≈ 2,71828. La chance que personne n’ait son chapeau s’approche donc de <span class="u"><span class="fr"><span>1</span><span>e</span></span></span> ≈ 36,8 %.</div><p>C’est le même nombre e que celui de la fonction exponentielle, en Terminale !</p></div></div></section>
+<section class="band fin" id="gens"><div><h2>Du jeu de cartes au théorème</h2>
+<div class="paire"><div><h3 class="nom">Pierre Rémond de Montmort</h3>
+<p>Mathématicien français, né et mort à Paris (1678-1719). Il étudie les jeux de hasard. Le Suisse Nicolas Bernoulli lui écrit beaucoup, et résout aussi ce problème.</p>
+<div class="theo f"><b>Le jeu du treize (1708)</b>On retourne 13 cartes en disant « un, deux, trois… ». Si une carte porte le nombre annoncé, on gagne. Quelle est la chance de ne jamais tomber juste ?</div><p>Ce sont nos chapeaux : la carte 5 ne doit pas être à la place 5.</p></div>
+<div><h3 class="nom">Michelle Wachs</h3>
+<p>Mathématicienne américaine, professeure à l’université de Miami. En 1989, elle ne compte pas seulement les mélanges où rien n’est à sa place : elle les range en familles.</p>
+<div class="theo f"><b>Ranger les 9 façons</b>On écrit un mélange de 1, 2, 3, 4. Chaque fois qu’un nombre est plus petit que le précédent, on note la place où l’on descend. On ajoute ces places.</div><div class="defile"><table class="etapes"><tbody><tr><td>Somme</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td>Mélanges</td><td>1</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td></tr></tbody></table></div><p>Ira Gessel avait trouvé une formule pour ces nombres. Michelle Wachs la démontre en associant les mélanges un par un, comme on fait des paires.</p></div></div>
+</div></section>
+<script src="decor/outils.js?v=2"></script><script src="decor/compter.js?v=1"></script><script src="decor/chapeaux.js?v=1"></script></body></html>

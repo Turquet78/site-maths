@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Couper en triangles — M. Turquet</title>
+<meta name="description" content="De combien de façons peut-on couper un polygone en triangles ? Trouve-les toutes, puis transforme ton dessin en une frise de nombres.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- la page est claire : ni le navigateur ni une extension ne doit l'assombrir -->
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/tables.css?v=3"><link rel="stylesheet" href="decor/fractales.css?v=2"><link rel="stylesheet" href="decor/spiro.css?v=5"><link rel="stylesheet" href="decor/outils.css?v=1"><link rel="stylesheet" href="decor/compter.css?v=1"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section id="q1"><div><h1>Couper en triangles</h1>
+<p class="regle">On coupe un polygone en triangles, en reliant ses sommets.</p>
+<h2>Question 1. Trouve toutes les façons</h2>
+<div class="jeu"><div class="cote"><div class="bar" id="a-niv" role="group" aria-label="Niveau"></div><p class="gros" id="a-cons"></p><p class="mot" id="a-mot" role="status"></p><div class="bar serre"><button id="a-zero">Effacer</button></div>
+<p class="gros" id="a-compte"></p><div class="bar serre"><button id="a-tous">Je les ai tous</button><button id="a-indice">Un indice</button><button id="a-suite" class="plein" hidden></button></div></div>
+<div><svg id="a-fig" class="plan" viewBox="-1.22 -1.22 2.44 2.44" role="group" aria-label="Le polygone"></svg><div class="vus" id="a-vus"></div></div></div></div></section>
+<section class="band" id="q2"><div><h2>Question 2. Compte sans tout dessiner</h2>
+<p class="regle">Voici un polygone à 6 côtés. Dans chaque découpage, le côté rouge appartient à un triangle.</p>
+<div class="jeu"><div class="cote"><p class="mot" id="c-choix" role="status"></p></div><svg id="c-fig" class="plan" viewBox="-1.15 -1.15 2.3 2.3" role="group" aria-label="Le polygone et son côté rouge"></svg></div><div class="two" id="c-etapes"></div><div class="demo" id="c-demo" hidden><h3>Ce qu’on a démontré</h3>
+<ul><li>Le triangle posé sur le côté rouge sépare le polygone en deux polygones plus petits.</li><li>On multiplie les nombres de façons des deux morceaux, puis on ajoute tous les cas.</li></ul><div class="theo"><b>Les nombres de Catalan</b>1, 2, 5, 14, 42, 132, 429… Pour n + 2 côtés, le nombre de façons est <span class="u"><span class="fr"><span>1</span><span>n + 1</span></span></span> × <span class="bin"><span>2n</span><span>n</span></span></div></div></div></section>
+<section id="q3"><div><h2>Question 3. Du dessin à la frise</h2>
+<p class="regle">Un découpage cache une frise de nombres. Il faut d’abord compter les triangles autour de chaque sommet.</p>
+<div class="jeu"><div class="cote"><form id="f-form"><p class="phrase nums"></p><div class="bar"><button class="plein">Vérifier</button></div></form><p class="mot" id="f-mot" role="status"></p><div class="bar serre"><button id="f-neuf">Un autre polygone</button></div></div><svg id="f-fig" class="plan" viewBox="-1.35 -1.35 2.7 2.7" role="img" aria-label="Un polygone à 7 côtés coupé en triangles"></svg></div>
+<div class="defile"><svg id="f-frise" class="plan large" viewBox="0 0 19 6.6" role="img" aria-label="La frise de nombres" hidden></svg></div><p class="regle" id="f-regle" hidden>La deuxième ligne répète tes nombres. Ensuite, dans chaque losange comme le jaune : <b>gauche × droite − haut × bas = 1</b>.</p>
+<div class="two" id="f-etapes"></div></div></section>
+<section class="band fin" id="gens"><div><h2>Une suite qui voyage</h2>
+<div class="paire trois"><div><h3 class="nom">Minggatu</h3>
+<p>Astronome et mathématicien mongol (vers 1692-vers 1763). Il travaille à l’observatoire impérial de Pékin.</p>
+<div class="theo f"><b>Les nombres de Catalan, dès les années 1730</b>Ces nombres apparaissent dans ses calculs sur les cordes et les arcs de cercle, plus de cent ans avant Eugène Catalan.</div><p>Il ne savait sans doute pas qu’ils comptent aussi des découpages. On ne s’en est aperçu qu’en 1988.</p></div>
+<div><h3 class="nom">Leonhard Euler</h3>
+<p>Mathématicien suisse (1707-1783). En 1751, il écrit à son ami Goldbach qu’il a compté les découpages d’un polygone en triangles. Il devine une formule, mais il ne sait pas la démontrer.</p>
+<div class="theo f"><b>La relation de Segner (1758)</b>Johann Segner, né à Presbourg (aujourd’hui Bratislava), trouve la méthode de la question 2.</div></div>
+<div><h3 class="nom">Karin Baur</h3>
+<p>Mathématicienne suisse, professeure en Allemagne. Elle étudie les frises de nombres et les découpages de surfaces.</p>
+<div class="theo f"><b>Le théorème de Conway et Coxeter</b>Chaque découpage d’un polygone donne une frise de nombres entiers positifs, et toutes les frises qui se referment viennent d’un découpage.</div>
+<div class="theo f"><b>Baur, Parsons et Tschabold (2015)</b>Il existe aussi des frises qui ne se referment jamais. Elles viennent toutes d’une bande infinie coupée en triangles.</div></div></div>
+</div></section>
+<script src="decor/outils.js?v=2"></script><script src="decor/compter.js?v=1"></script><script src="decor/triangles.js?v=1"></script></body></html>
