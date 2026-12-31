@@ -19,3 +19,5 @@
 @media(max-width:800px){#gangbo .hist,#q2 .jeu,.avec{grid-template-columns:minmax(0,1fr)}.suite{font-size:1.2rem}}
 @media(max-width:480px){#c-form th,#c-form td{padding:6px 7px;font-size:1.1rem}#c-form input{width:70px}}
 @media(prefers-reduced-motion:reduce){#c-jeu .livre{transition:none}}
+/* photo de 200 px de large : agrandie, elle serait floue */
+.portrait.petit img{width:200px}
