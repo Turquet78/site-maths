@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
 <style>@view-transition{navigation:auto}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/escher.css?v=4"></head><body>
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/escher.css?v=5"></head><body>
 <header><a href="./">← Accueil</a></header>
 <section id="q1"><div><h1>Crée ton pavage</h1>
 <p class="regle">Le dessinateur Escher recouvrait des feuilles entières avec des poissons ou des oiseaux, sans trou et sans superposition. Voici un de ses secrets : on part d’un carré et on déforme ses bords.</p>
@@ -19,7 +19,7 @@
 <div id="b-defi" class="defi" hidden><svg id="b-cible" viewBox="0 0 600 300" role="img" aria-label="Le pavage à refaire"></svg><div><h3 id="b-titre"></h3>
 <p>Refais à peu près ce pavage. Seule la forme de la pièce compte. Cherche les points où quatre pièces se touchent : ce sont les coins du carré.</p>
 <p class="jauge"><label for="b-jauge">Ressemblance</label> <meter id="b-jauge" min="0" max="100" low="40" high="70" optimum="100" value="0"></meter> <b id="b-pc">0 %</b></p>
-<div class="bar"><button id="b-suite" class="plein" hidden>Défi suivant →</button><button id="b-aide" aria-pressed="false">Indice : voir le contour</button><button id="b-quitter">Quitter le défi</button></div></div></div>
+<div class="bar"><button id="b-aide" aria-pressed="false">Indice : voir le contour</button><button id="b-quitter">Quitter le défi</button><button id="b-suite" class="plein">Défi suivant →</button></div></div></div>
 <div class="atelier"><div><div class="bar" id="b-outil" role="group" aria-label="Outil"><button data-o="tirer" aria-pressed="true">Déformer</button><button data-o="crayon" aria-pressed="false">Crayon</button><button data-o="gomme" aria-pressed="false">Gomme</button><button data-o="oeil" aria-pressed="false">Œil</button></div>
 <svg id="b-piece" viewBox="-60 -60 220 220" role="group" aria-label="Ta pièce : touche un bord et tire"></svg>
 <p class="mot" id="b-mot" role="status"></p>
@@ -28,7 +28,9 @@
 <svg id="b-mur" viewBox="0 0 600 440" role="img" aria-label="Le plan recouvert par ta pièce"></svg>
 <div class="bar"><div id="b-pal" class="palettes" role="group" aria-label="Couleurs"></div><button id="b-image" class="plein">Enregistrer l’image</button></div></div></div>
 <h3 class="titre">Les défis</h3><p class="regle">Choisis un pavage et essaie de le refaire. Ils vont du plus facile au plus difficile. Il suffit d’arriver à 70 % de ressemblance.</p>
-<div id="b-defis"></div></div></section>
+<div id="b-defis"></div>
+<h3 class="titre">Les défis difficiles</h3><p class="regle">Ici, il faut placer beaucoup de points. Compte d’abord les pointes et les bosses de chaque bord.</p>
+<div id="b-durs"></div></div></section>
 <section id="q3"><div><h2>Question 3. L’aire de ta pièce</h2>
 <div class="jeu"><div class="cote"><p class="gros">Le carré de départ a une aire de <b>100 carreaux</b>. Quelle est l’aire de ta pièce ?</p>
 <form class="formule essai" id="c-form"><input type="text" inputmode="decimal" autocomplete="off" data-v="100" aria-label="aire de ta pièce, en carreaux"><span>carreaux</span><button>Vérifier</button></form>
@@ -55,4 +57,4 @@
 <div class="theo f"><b>Ce qu’elle a découvert</b>Quatre nouvelles familles de pentagones convexes qui recouvrent le plan. Des spécialistes avaient pourtant cru la liste complète !</div></div></div>
 <p class="regle">En 2017, le mathématicien français Michaël Rao a démontré, avec l’aide d’un ordinateur, qu’il existe exactement <b>15 familles</b> de pentagones convexes qui recouvrent le plan. Les quatre de Marjorie Rice en font partie.</p>
 <p class="regle">Et une pièce qui recouvre le plan <b>sans jamais se répéter</b> ? Elle existe : c’est <a href="chapeau.html">le chapeau</a>.</p></div></section>
-<script src="decor/escher.js?v=3"></script></body></html>
+<script src="decor/escher.js?v=4"></script></body></html>

@@ -36,7 +36,8 @@ const MOD={carre:{g:[],h:[],d:[],rond:true},
  vague:{g:[[20,30],[-20,70]],h:[[30,-20],[70,20]],d:[],rond:true}};
 const PAL=[['#9dbdf2','#f8dc7a'],['#8fd0a6','#f4b6cc'],['#f2a987','#cdb4ec'],['#ffffff','#c9d5ef']];
 /* les défis, du plus facile au plus difficile : refaire à peu près le pavage montré ; seule la forme de la pièce est comparée */
-const DEF=[{n:'Les flèches',g:[[26,50]],h:[],rond:false},{n:'Les ailes',g:[[26,50]],h:[[50,-26]],rond:true},{n:'Les vagues',g:[],h:[[25,-26],[75,26]],rond:true},{n:'Les fantômes',g:[[20,28],[-20,72]],h:[[50,-28]],rond:true}],BON=70,reussis=new Set;let df=-1,aide=false;
+const DEF=[{n:'Les flèches',g:[[26,50]],h:[],rond:false},{n:'Les ailes',g:[[26,50]],h:[[50,-26]],rond:true},{n:'Les vagues',g:[],h:[[25,-26],[75,26]],rond:true},{n:'Les fantômes',g:[[20,28],[-20,72]],h:[[50,-28]],rond:true},
+ {n:'Les éclairs',g:[[26,38],[-18,62]],h:[[38,18],[62,-22]],rond:false},{n:'Les canards',g:[[-6,24],[-32,32],[-4,50],[16,72]],h:[[28,-16],[52,8],[76,-18]],rond:true},{n:'Les dragons',g:[[24,20],[6,42],[32,60],[-16,80]],h:[[20,-24],[42,8],[62,-24],[82,4]],rond:false},{n:'Le puzzle',g:[[3,26],[34,18],[34,60],[3,52]],h:[[50,-3],[42,-34],[84,-34],[76,-3]],rond:true}],FACILES=4,BON=70,reussis=new Set;let df=-1,aide=false;
 const cop=x=>JSON.parse(JSON.stringify(x));let E=cop(MOD.carre),H=[],outil='tirer',sel=null,pal=0,main=null;
 const S=$('b-piece'),dire=(t,c)=>mot($('b-mot'),t,c),garder=()=>{H.push(cop(E));if(H.length>60)H.shift()};
 const AIDE={tirer:'Touche un bord et tire.',crayon:'Dessine sur la pièce : le dessin se répète partout.',gomme:'Passe sur un trait ou un œil pour l’effacer.',oeil:'Touche la pièce pour poser un œil.'};
@@ -63,18 +64,18 @@ const ecart=(A,B)=>{const b=plein(B);return 4*plein(A).reduce((n,v,i)=>n+(v!==b[
 /* 0 % : le carré non déformé ; 100 % : exactement le modèle ; g et h : ce qui reste faux sur chaque paire de bords */
 const ressemble=(E,D)=>{const e=x=>ecart({g:D.g,h:D.h,rond:D.rond,...x},D),base=e({g:[],h:[]});return{pc:Math.max(0,Math.round(100*(1-ecart(E,D)/base))),g:e({g:E.g,rond:E.rond})/base,h:e({h:E.h,rond:E.rond})/base}};
 const pave=(D,p,I,J)=>{const t=trace(D);let s='';for(let j=-1;j<J;j++)for(let i=-1;i<I;i++)s+=`<path transform="translate(${i*100} ${j*100+20})" d="${t}" fill="${PAL[p][(i+j)&1]}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;return s};
-const cartes=()=>{$('b-defis').innerHTML=DEF.map((D,i)=>`<button data-i="${i}" aria-pressed="${i===df}" class="${reussis.has(i)?'ok':''}"><svg viewBox="0 0 400 300" aria-hidden="true">${pave(D,i,5,4)}</svg>Défi ${i+1} : ${D.n}${reussis.has(i)?' ✓':''}</button>`).join('')};
+const cartes=()=>{const c=(D,i)=>`<button data-i="${i}" aria-pressed="${i===df}" class="${reussis.has(i)?'ok':''}"><svg viewBox="0 0 400 300" aria-hidden="true">${pave(D,i%PAL.length,5,4)}</svg>Défi ${i+1} : ${D.n}${reussis.has(i)?' ✓':''}</button>`,L=DEF.map(c);$('b-defis').innerHTML=L.slice(0,FACILES).join('');$('b-durs').innerHTML=L.slice(FACILES).join('')};
 function comparer(){if(df<0)return;const D=DEF[df],r=ressemble(E,D),ok=r.pc>=BON;$('b-jauge').value=r.pc;$('b-pc').textContent=r.pc+' %';
-  if(ok){reussis.add(df);cartes();$('b-suite').hidden=reussis.size===DEF.length;dire(reussis.size===DEF.length?'Bravo ! Tu as réussi tous les défis !':`Bravo ! Ton pavage ressemble à ${r.pc} % au modèle.`,'bien');return}
-  $('b-suite').hidden=true;const c=r.g>r.h?'g':'h',B=c==='g'?'Le bord gauche':'Le bord du haut',[a,b]=[c==='g'?'gauche':'du haut',D[c].length];
+  if(ok){reussis.add(df);cartes();$('b-suite').style.visibility=reussis.size===DEF.length?'hidden':'';dire(reussis.size===DEF.length?'Bravo ! Tu as réussi tous les défis !':`Bravo ! Ton pavage ressemble à ${r.pc} % au modèle.`,'bien');return}
+  $('b-suite').style.visibility='hidden';const c=r.g>r.h?'g':'h',B=c==='g'?'Le bord gauche':'Le bord du haut',[a,b]=[c==='g'?'gauche':'du haut',D[c].length];
   if(!E.g.length&&!E.h.length)dire('Touche un bord et tire.');
   else if(!b)dire(`${B} doit rester droit. Enlève ses points.`,'presque');
   else if(!E[c].length)dire(`Continue ! Déforme aussi le bord ${a}.`,'presque');
-  else if(E[c].length<b)dire(`Continue ! Il faut encore un point sur le bord ${a}.`,'presque');
+  else if(E[c].length<b)dire(`Continue ! Il faut ${b} points ou plus sur le bord ${a}.`,'presque');
   else dire(`Pas encore : regarde bien le bord ${a}. ${r[c]>.9?'Tire-le dans l’autre sens.':'Déplace ses points.'}`,'presque')}
 const lancer=i=>{df=i;aide=false;garder();const D=DEF[i];E={...cop(MOD.carre),rond:D.rond};sel=null;outil='tirer';$('b-outil').querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',k.dataset.o===outil));
-  $('b-defi').hidden=false;$('b-titre').textContent=`Défi ${i+1} : ${D.n}`;$('b-cible').innerHTML=pave(D,i,7,4);$('b-aide').setAttribute('aria-pressed',false);pal=i;teindre();cartes();tout();$('b-defi').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
-$('b-defis').onclick=e=>{const b=e.target.closest('button');if(b)lancer(+b.dataset.i)};
+  $('b-defi').hidden=false;$('b-titre').textContent=`Défi ${i+1} : ${D.n}`;$('b-cible').innerHTML=pave(D,i%PAL.length,7,4);$('b-aide').setAttribute('aria-pressed',false);pal=i%PAL.length;teindre();cartes();tout();$('b-defi').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+$('b-defis').onclick=$('b-durs').onclick=e=>{const b=e.target.closest('button');if(b)lancer(+b.dataset.i)};
 $('b-aide').onclick=()=>{aide=!aide;$('b-aide').setAttribute('aria-pressed',aide);voir()};
 $('b-suite').onclick=()=>{let i=df;do i=(i+1)%DEF.length;while(reussis.has(i)&&i!==df);lancer(i)};
 $('b-quitter').onclick=()=>{df=-1;aide=false;$('b-defi').hidden=true;cartes();voir();dire(AIDE[outil])};
