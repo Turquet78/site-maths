@@ -7,7 +7,10 @@
 .gliss{display:block;font-size:1.2rem}input[type=range]{width:100%;max-width:420px;height:44px;margin:0 0 6px;accent-color:var(--b);touch-action:pan-y}
 .compte td,.compte td:last-child{color:var(--ink);font-weight:400}.compte input{font:inherit;width:84px;height:44px;text-align:center;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}.compte input.ok{color:var(--b);border-color:var(--b);opacity:1}.compte input.bad{color:var(--r);border-color:var(--r)}form .mot{min-height:2.8em}
 #q2 .jeu{grid-template-columns:minmax(0,22rem) minmax(0,1fr)}#q3 .jeu,#q4 .jeu{grid-template-columns:minmax(0,24rem) minmax(0,1fr)}#q4 .etape{margin-top:8px}#d-pente button{min-width:64px;min-height:62px;font-size:1.25rem}#q3 .etape{background:#fff}#d-dit{min-height:2.8em}
-#mirzakhani .hist{grid-template-columns:minmax(0,46rem) minmax(0,23rem)}.boucle{max-width:24rem}
+#mirzakhani .hist{grid-template-columns:minmax(0,46rem) minmax(0,23rem)}#mirzakhani .portrait img{object-position:50% 30%}
+.video{max-width:17rem}.ecran{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000}.ecran button{display:block;position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:#000;cursor:pointer}
+#mirzakhani .ecran img{width:100%;height:100%;max-height:none;border-radius:0;object-position:50% 50%}.ecran iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lire{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:var(--r);display:grid;place-items:center;box-shadow:0 0 0 4px #fff}.portrait .lire svg{width:44px;height:44px;margin:0;fill:#fff}.ecran button:focus-visible{outline:4px solid var(--b);outline-offset:-4px}
 .tris{margin:0 0 14px}.tris figure{margin:0}.tris svg{max-height:240px}.tris .tapis{stroke-width:1.4}.tris text{font-family:'Patrick Hand',cursive;font-size:12px;text-anchor:middle;dominant-baseline:central;fill:var(--r)}.tris figcaption{font-size:1.15rem;margin-top:6px}
 /* la place du message est gardée : sans elle, la table bouge sous le doigt quand il s'efface */
 @media(max-width:800px){#v-mot{min-height:5.6em}#mirzakhani .hist,#q2 .jeu,#q3 .jeu,#q4 .jeu{grid-template-columns:minmax(0,1fr)}}
