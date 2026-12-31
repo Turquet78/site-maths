@@ -1,9 +1,9 @@
 /* outils communs à tortue.html et tournesol.html (Turquet, décembre 2026) */
-const $=i=>document.getElementById(i),mot=(e,t,c='')=>{e.innerHTML=t;e.className='mot '+c};
+const $=i=>document.getElementById(i),insec=t=>t.replace(/ ([?!:;»])(?=[\s<.,]|$)/g,'\u00a0$1').replace(/« /g,'«\u00a0'),mot=(e,t,c='')=>{e.innerHTML=insec(t);e.className='mot '+c};
 const calme=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,vers=i=>$(i).scrollIntoView({behavior:calme()?'auto':'smooth'});
 const pgcd=(a,b)=>b?pgcd(b,a%b):a,virg=x=>String(x).replace('.',','),INK='#1e2a4a';
 /* {a|b} : une fraction empilée */
-const M=t=>t.replace(/\{([^{}|]*)\|([^{}|]*)\}/g,(_,a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`);
+const M=t=>insec(t).replace(/\{([^{}|]*)\|([^{}|]*)\}/g,(_,a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`);
 document.querySelectorAll('.m').forEach(e=>{e.innerHTML=M(e.innerHTML)});
 const net=v=>virg(v.trim().replace(/[\s°]/g,''));
 const juger=I=>{for(const i of I){const v=net(i.value);i.classList.remove('ok','bad');if(v){const j=v===i.dataset.v;i.classList.add(j?'ok':'bad');i.disabled=j}}

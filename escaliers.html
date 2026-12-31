@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Les escaliers de carrés — M. Turquet</title>
+<meta name="description" content="Combien d’escaliers avec 5 carrés ? Et avec 7 ? Construis-les, bascule-les, trie-les, et découvre les trésors de Ramanujan.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- la page est claire : ni le navigateur ni une extension ne doit l'assombrir -->
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/tables.css?v=3"><link rel="stylesheet" href="decor/fractales.css?v=2"><link rel="stylesheet" href="decor/spiro.css?v=5"><link rel="stylesheet" href="decor/outils.css?v=1"><link rel="stylesheet" href="decor/compter.css?v=1"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section id="q1"><div><h1>Les escaliers de carrés</h1>
+<p class="regle">Un escalier, c’est une façon d’écrire un nombre comme une somme : 5 = 3 + 1 + 1.</p>
+<h2>Question 1. Trouve tous les escaliers</h2>
+<div class="jeu"><div class="cote"><div class="bar" id="a-niv" role="group" aria-label="Niveau"></div><p class="gros" id="a-cons"></p><p class="mot" id="a-mot" role="status"></p><div class="bar serre"><button id="a-zero">Effacer</button></div>
+<p class="gros" id="a-compte"></p><div class="bar serre"><button id="a-tous">Je les ai tous</button><button id="a-indice">Un indice</button><button id="a-suite" class="plein" hidden></button></div></div>
+<div><svg id="a-fig" class="plan" viewBox="-.2 -.2 4.4 4.4" role="group" aria-label="Ton escalier"></svg><div class="vus" id="a-vus"></div></div></div></div></section>
+<section class="band" id="q2"><div><h2>Question 2. Bascule l’escalier</h2>
+<p class="regle">On échange les lignes et les colonnes, comme si on retournait une feuille le long de sa diagonale.</p><div class="jeu"><div class="cote"><p class="gros" id="b-txt"></p><div class="bar serre"><button id="b-bascule" class="plein">Basculer</button><button id="b-autre">Un autre escalier</button></div></div><svg id="b-fig" class="plan" viewBox="-.3 -.3 7.6 7.6" role="img" aria-label="Un escalier de 9 carrés"></svg></div><div class="two" id="b-etapes"></div><div class="demo" id="b-demo" hidden><h3>Ce qu’on a démontré</h3>
+<div class="theo"><b>Le théorème du miroir</b>Il y a autant de façons d’écrire n avec k nombres que d’écrire n avec k comme plus grand nombre.</div></div></div></section>
+<section id="q3"><div><h2>Question 3. Et avec 7 carrés ?</h2>
+<p class="regle">Avec 1, 2, 3, 4, 5 et 6 carrés, on trouve 1, 2, 3, 5, 7 et 11 escaliers. Et avec 7 ?</p><div class="bar choix" id="c-choix"><button>12</button><button>13</button><button>15</button><button>17</button></div><p class="mot" id="c-pmot" role="status"></p>
+<div id="c-bloc" hidden><p class="phrase" id="c-tri"></p><p class="mot" id="c-mot" role="status"></p><div class="vus grand" id="c-vus"></div></div><div class="demo" id="c-demo" hidden><h3>Un théorème caché</h3>
+<div class="theo"><b>Le théorème d’Euler</b>Il y a autant de façons d’écrire n avec des nombres impairs que d’écrire n avec des nombres tous différents.</div></div></div></section>
+<section class="band" id="q4"><div><h2>Question 4. Le trésor de Ramanujan</h2>
+<p class="regle">Regarde les nombres de carrés 4, 9, 14 et 19. Ils finissent par 4 ou par 9.</p><div id="r-tab"></div></div></section>
+<section class="fin" id="gens"><div><h2>Les partitions</h2>
+<div class="paire trois"><div><h3 class="nom">Srinivasa Ramanujan</h3>
+<figure class="visage"><img src="decor/ramanujan.jpg" width="480" height="480" loading="lazy" alt="Portrait de Srinivasa Ramanujan, en costume et cravate"><figcaption>Portrait retouché, d’origine inconnue.</figcaption></figure>
+<p>Mathématicien indien (1887-1920). Il apprend presque tout seul, dans des livres, avant de partir travailler en Angleterre.</p>
+<div class="theo f"><b>Son théorème (1919)</b>Si un nombre finit par 4 ou par 9, alors son nombre d’escaliers est un multiple de 5.</div><p>Retrouve-le sur la page de <a href="somme-infinie.html">la somme infinie</a>.</p></div>
+<div><h3 class="nom">Sylvie Corteel</h3>
+<p>Mathématicienne française, chercheuse au CNRS. En 2004, avec Jeremy Lovejoy, elle étudie des escaliers où l’on peut décorer des marches.</p>
+<div class="theo f"><b>Les surpartitions</b>On écrit n comme une somme. Pour chaque nombre utilisé, on peut souligner sa première apparition. Pour 1, 2, 3 et 4, on trouve 2, 4, 8 et 14 façons. Encore une suite qui trompe : pas 16 !</div><p>Les 8 surpartitions de 3 : <span class="u">3</span>, <span class="u"><u>3</u></span>, <span class="u">2 + 1</span>, <span class="u"><u>2</u> + 1</span>, <span class="u">2 + <u>1</u></span>, <span class="u"><u>2</u> + <u>1</u></span>, <span class="u">1 + 1 + 1</span>, <span class="u"><u>1</u> + 1 + 1</span>.</p></div>
+<div><h3 class="nom">Augustine Munagi</h3>
+<p>Mathématicien. Il a travaillé à Lagos, au Nigeria, puis à Johannesburg, en Afrique du Sud, où il est professeur. Il étudie les partitions de nombres et de groupes.</p>
+<div class="theo f"><b>Un résultat qu’il a étudié (2005)</b>On range les nombres de 1 à n dans des groupes, sans jamais mettre ensemble deux nombres qui se suivent. Il y a autant de façons que pour ranger les nombres de 1 à n − 1 sans aucune règle.</div><p>Avec 1, 2, 3 : on trouve {1, 3} {2} et {1} {2} {3}, soit 2 façons. Avec 1, 2 sans règle : {1, 2} et {1} {2}, soit 2 aussi.</p></div></div>
+</div></section>
+<script src="decor/outils.js?v=2"></script><script src="decor/compter.js?v=1"></script><script src="decor/escaliers.js?v=1"></script></body></html>

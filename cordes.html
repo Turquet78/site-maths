@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Le disque coupé — M. Turquet</title>
+<meta name="description" content="Relie des points sur un cercle et compte les morceaux : 1, 2, 4, 8, 16… et ensuite ? Découvre pourquoi il faut se méfier des suites trop belles.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- la page est claire : ni le navigateur ni une extension ne doit l'assombrir -->
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/tables.css?v=3"><link rel="stylesheet" href="decor/fractales.css?v=2"><link rel="stylesheet" href="decor/spiro.css?v=5"><link rel="stylesheet" href="decor/outils.css?v=1"><link rel="stylesheet" href="decor/compter.css?v=1"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section id="q1"><div><h1>Le disque coupé</h1>
+<p class="regle">On place des points sur un cercle et on les relie tous. Les cordes coupent le disque en morceaux.</p>
+<h2>Question 1. Combien de morceaux ?</h2>
+<div class="jeu"><div class="cote"><div class="bar serre" id="a-niv" role="group" aria-label="Nombre de points"></div><p class="mot" id="a-mot" role="status"></p>
+<form id="a-form" class="bar"><label><span id="a-lab"></span> <input type="text" inputmode="numeric" autocomplete="off" aria-label="nombre de morceaux"></label><button class="plein">Vérifier</button></form>
+<div class="bar serre"><button id="a-tout">Tracer toutes les cordes</button><button id="a-suite" class="plein" hidden></button></div><p class="gros" id="a-compte"></p></div>
+<svg id="a-fig" class="plan" viewBox="-1.16 -1.16 2.32 2.32" role="group" aria-label="Le disque et ses points"></svg></div></div></section>
+<section class="band" id="q2"><div><h2>Question 2. Pourquoi 31, et pas 32 ?</h2>
+<p class="regle">Regarde les croisements, à l’intérieur du disque. Touche un point bleu.</p>
+<div class="jeu"><div class="cote"><p class="mot" id="c-mot" role="status"></p></div><svg id="c-fig" class="plan" viewBox="-1.12 -1.12 2.24 2.24" role="group" aria-label="Les 15 croisements"></svg></div>
+<div class="two" id="c-etapes"></div><div class="demo" id="c-demo" hidden><h3>Ce qu’on a démontré</h3>
+<ul><li>Au départ, il y a 1 morceau. Une corde qui croise k cordes traverse k + 1 morceaux : elle ajoute donc 1 morceau, plus 1 par croisement.</li><li>Une corde, c’est un choix de 2 points. Un croisement, c’est un choix de 4 points.</li></ul>
+<div class="theo"><b>La formule, avec n points</b>1 + <span class="bin"><span>n</span><span>2</span></span> + <span class="bin"><span>n</span><span>4</span></span> morceaux au maximum</div><p>« Au maximum », car il ne faut pas que trois cordes se croisent au même endroit. Avec 6 points espacés régulièrement, on n’obtient que 30 morceaux.</p></div></div></section>
+<section id="q3"><div><h2>Question 3. Coupe la pizza</h2>
+<p class="regle">Maintenant, tu choisis où passent les coupes. Appuie, tire, puis relâche.</p>
+<div class="jeu"><div class="cote"><div class="bar serre" id="b-niv" role="group" aria-label="Défi"></div><p class="gros" id="b-compte"></p><p class="mot" id="b-mot" role="status"></p><div class="bar serre"><button id="b-moins">Enlever la dernière</button><button id="b-zero">Recommencer</button></div></div><svg id="b-fig" class="plan tire" viewBox="-1.16 -1.16 2.32 2.32" role="img" aria-label="La pizza à couper"></svg></div>
+<div class="two" id="b-etapes"></div></div></section>
+<section class="band fin" id="gens"><div><h2>Couper le disque, l’espace, et même plus</h2>
+<div class="paire trois"><div><h3 class="nom">Leo Moser</h3>
+<p>Mathématicien canadien, né à Vienne en 1921 et mort en 1970. Il enseigne à l’université d’Alberta.</p>
+<div class="theo f"><b>Son avertissement (1949)</b>La suite 1, 2, 4, 8, 16 continue par 31. Quelques exemples ne prouvent rien.</div></div>
+<div><h3 class="nom">Alicia Boole Stott</h3>
+<p>Irlandaise, née à Cork en 1860 et morte en 1940. Elle n’est jamais allée à l’université. En jouant avec des petits cubes de bois, elle apprend à imaginer des objets en quatre dimensions, puis elle les coupe en tranches et construit ces tranches en carton.</p>
+<div class="theo f"><b>Six solides en dimension 4</b>En dimension 3, il existe 5 solides réguliers, comme le cube. Elle retrouve seule qu’en dimension 4, il en existe exactement 6. Ludwig Schläfli l’avait démontré avant elle, mais elle ne le savait pas.</div><p>En 1914, l’université de Groningue la nomme docteure.</p></div>
+<div><h3 class="nom">Federico Ardila</h3>
+<p>Mathématicien colombien, né à Bogotá en 1977. Il étudie le dénombrement et les « arrangements », c’est-à-dire les façons de couper l’espace avec des plans. Il a donné des cours suivis en même temps par des étudiants de Bogotá et de San Francisco.</p>
+<div class="theo f"><b>Un résultat de base sur les coupes</b>n droites coupent le plan en 1 + n + <span class="fr"><span>n(n − 1)</span><span>2</span></span> morceaux au maximum. C’est ta formule de la pizza.</div></div></div>
+</div></section>
+<script src="decor/outils.js?v=2"></script><script src="decor/compter.js?v=1"></script><script src="decor/cordes.js?v=1"></script></body></html>

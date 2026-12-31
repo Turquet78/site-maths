@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Les chemins dans la ville — M. Turquet</title>
+<meta name="description" content="Combien de chemins pour traverser une ville quadrillée ? Trouve-les, découvre le triangle arithmétique, puis colorie-le.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- la page est claire : ni le navigateur ni une extension ne doit l'assombrir -->
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/tables.css?v=3"><link rel="stylesheet" href="decor/fractales.css?v=2"><link rel="stylesheet" href="decor/spiro.css?v=5"><link rel="stylesheet" href="decor/outils.css?v=1"><link rel="stylesheet" href="decor/compter.css?v=1"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section id="q1"><div><h1>Les chemins dans la ville</h1>
+<p class="regle">Dans cette ville, toutes les rues sont droites et forment un quadrillage.</p>
+<h2>Question 1. Trouve tous les chemins</h2>
+<div class="jeu"><div class="cote"><div class="bar" id="a-niv" role="group" aria-label="Niveau"></div><p class="gros" id="a-cons"></p><p class="mot" id="a-mot" role="status"></p><div class="bar serre"><button id="a-zero">Repartir de A</button></div>
+<p class="gros" id="a-compte"></p><div class="bar serre"><button id="a-tous">Je les ai tous</button><button id="a-indice">Un indice</button><button id="a-suite" class="plein" hidden></button></div></div>
+<div><svg id="a-fig" class="plan" viewBox="-.5 -.5 3 3" role="group" aria-label="La ville"></svg><div class="vus" id="a-vus"></div></div></div></div></section>
+<section class="band" id="q2"><div><h2>Question 2. Compte sans tout dessiner</h2>
+<p class="regle">Dans chaque case, on écrit le nombre de chemins qui vont de A jusqu’à ce carrefour. Pour l’atteindre, on vient de la gauche ou d’en bas.</p>
+<div id="t-box"></div><div class="two" id="t-etapes"></div><div class="demo" id="t-demo" hidden><h3>Ce qu’on a démontré</h3>
+<ul><li>Un chemin est un mot avec d lettres D et h lettres H.</li><li>Il suffit de choisir la place des H parmi les d + h lettres.</li></ul><div class="theo"><b>Le nombre de chemins</b>Pour d rues à droite et h rues en haut : <span class="bin"><span>d + h</span><span>h</span></span></div></div></div></section>
+<section id="q3"><div><h2>Question 3. Colorie le triangle</h2>
+<p class="regle">Tourne le tableau : tu obtiens le triangle arithmétique. Chaque nombre est la somme des deux nombres au-dessus de lui. La ligne du haut porte le numéro 0.</p>
+<div class="jeu"><div class="cote"><div class="bar serre" id="b-m" role="group" aria-label="Colorier les multiples"><span>En jaune, les multiples de</span><button data-m="2">2</button><button data-m="3">3</button><button data-m="4">4</button><button data-m="5">5</button><button data-m="7">7</button></div><div class="regl" data-id="b-n" data-nom="Dernière ligne" data-min="7" data-max="127" data-pas="1" data-val="15" data-gros="8"></div><div class="bar serre"><button id="b-image">Enregistrer l’image</button></div><p class="mot" id="b-mot" role="status"></p><p class="regle">Avec les multiples de 2 et 127 lignes, tu dessines une fractale : le triangle de Sierpiński.</p></div><canvas id="b-plan" class="plan" width="900" height="900" role="img" aria-label="Le triangle arithmétique colorié"></canvas></div>
+<div class="two" id="b-etapes"></div></div></section>
+<section class="band fin" id="gens"><div><h2>Un triangle, beaucoup d’inventeurs</h2>
+<div class="paire"><div><h3 class="nom">Bien avant Pascal</h3><ul class="dates"><li><b>Inde</b><span>Pingala étudie les rythmes de la poésie, plusieurs siècles avant notre ère. Au 10<sup>e</sup> siècle, <b>Halayudha</b> explique son texte et décrit clairement le triangle.</span></li><li><b>Perse et Bagdad</b><span><b>Al-Karaji</b> (953-vers 1029) utilise le triangle pour développer (a + b)<sup>n</sup>. On le sait grâce à <b>al-Samawal</b>, qui le raconte plus tard.</span></li><li><b>Chine</b><span><b>Jia Xian</b> le construit au 11<sup>e</sup> siècle. Son livre est perdu, mais <b>Yang Hui</b> le recopie en 1261. En Chine, c’est « le triangle de Yang Hui ».</span></li><li><b>France</b><span><b>Blaise Pascal</b> écrit un traité sur ce triangle dans les années 1650 et s’en sert pour les probabilités.</span></li></ul></div>
+<div><h3 class="nom">Mary Celine Fasenmyer</h3>
+<p>Religieuse et mathématicienne américaine (1906-1996), appelée « sœur Celine ». Dans sa thèse, en 1945, elle invente une méthode automatique pour les sommes de ce genre de nombres. Trente ans plus tard, on comprend qu’un ordinateur peut l’appliquer pour démontrer des formules tout seul.</p>
+<div class="theo f"><b>Ce que donne sa méthode, sur un exemple</b>On ajoute tous les nombres de la ligne n. La méthode trouve la relation U(n + 1) = 2 U(n). Donc la somme de la ligne n est 2<sup>n</sup>.</div><p>Vérifie sur la ligne 4 : 1 + 4 + 6 + 4 + 1 = 16.</p></div></div>
+<p class="regle">Et si on interdit de repasser au même endroit, mais qu’on peut tourner partout ? C’est beaucoup plus difficile : va voir <a href="chemins.html">les chemins auto-évitants</a>.</p></div></section>
+<script src="decor/outils.js?v=2"></script><script src="decor/compter.js?v=1"></script><script src="decor/quadrillage.js?v=1"></script></body></html>
