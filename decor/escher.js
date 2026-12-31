@@ -35,9 +35,10 @@ const MOD={carre:{g:[],h:[],d:[],rond:true},
  chat:{g:[],h:[[10,-24],[32,-4],[68,-4],[90,-24]],d:[{o:[33,30]},{o:[67,30]},{t:[[46,44],[54,44],[50,49],[46,44]]},{t:[[50,49],[50,54],[44,58],[39,55]]},{t:[[50,54],[56,58],[61,55]]},{t:[[30,48],[12,44]]},{t:[[30,53],[12,55]]},{t:[[70,48],[88,44]]},{t:[[70,53],[88,55]]}],rond:false},
  vague:{g:[[20,30],[-20,70]],h:[[30,-20],[70,20]],d:[],rond:true}};
 const PAL=[['#9dbdf2','#f8dc7a'],['#8fd0a6','#f4b6cc'],['#f2a987','#cdb4ec'],['#ffffff','#c9d5ef']];
-/* les défis, du plus facile au plus difficile : refaire à peu près le pavage montré ; seule la forme de la pièce est comparée */
-const DEF=[{n:'Les flèches',g:[[26,50]],h:[],rond:false},{n:'Les ailes',g:[[26,50]],h:[[50,-26]],rond:true},{n:'Les vagues',g:[],h:[[25,-26],[75,26]],rond:true},{n:'Les fantômes',g:[[20,28],[-20,72]],h:[[50,-28]],rond:true},
- {n:'Les éclairs',g:[[26,38],[-18,62]],h:[[38,18],[62,-22]],rond:false},{n:'Les canards',g:[[-6,24],[-32,32],[-4,50],[16,72]],h:[[28,-16],[52,8],[76,-18]],rond:true},{n:'Les dragons',g:[[24,20],[6,42],[32,60],[-16,80]],h:[[20,-24],[42,8],[62,-24],[82,4]],rond:false},{n:'Le puzzle',g:[[3,26],[34,18],[34,60],[3,52]],h:[[50,-3],[42,-34],[84,-34],[76,-3]],rond:true}],FACILES=4,BON=70,reussis=new Set;let df=-1,aide=false;
+/* les défis, du plus facile au plus difficile : refaire à peu près le pavage montré ; la forme d'abord, puis les yeux et le trait numéro « trait » quand le modèle en a (q : ce qu'on demande) */
+const DEF=[{n:'Les flèches',g:[[26,50]],h:[],rond:false},{n:'Les ailes',g:[[26,50]],h:[[50,-26]],rond:true},{n:'Les vagues',g:[],h:[[25,-26],[75,26]],rond:true},{n:'Les fantômes',g:[[20,28],[-20,72]],h:[[50,-28]],rond:true,q:'les deux yeux',d:[{o:[50,12]},{o:[76,12]},{t:[[56,30],[63,36],[70,30]]}]},
+ {n:'Les éclairs',g:[[26,38],[-18,62]],h:[[38,18],[62,-22]],rond:false},{n:'Les monstres',g:[[0,30],[28,46],[0,62]],h:[[22,-26],[50,2],[78,-26]],rond:false,q:'les deux yeux et les dents',trait:2,nt:'les dents',d:[{o:[46,28]},{o:[76,28]},{t:[[38,50],[46,60],[54,50],[62,60],[70,50],[78,60],[86,50],[38,50]]}]},
+ {n:'Les canards',g:[[14,44]],h:[[15,-17],[36,8],[58,0],[60,-36],[90,-36],[88,-2]],rond:true,q:'l’œil et l’aile',trait:3,nt:'l’aile',d:[{o:[72,-22]},{t:[[92,-26],[80,-20],[93,-13]]},{t:[[80,-20],[95,-19]]},{t:[[28,34],[40,54],[62,54],[74,36],[52,40],[28,34]]},{t:[[42,46],[54,48],[62,45]]}]},{n:'Le puzzle',g:[[3,26],[34,18],[34,60],[3,52]],h:[[50,-3],[42,-34],[84,-34],[76,-3]],rond:true}],FACILES=4,BON=70,reussis=new Set;let df=-1,aide=false;
 const cop=x=>JSON.parse(JSON.stringify(x));let E=cop(MOD.carre),H=[],outil='tirer',sel=null,pal=0,main=null;
 const S=$('b-piece'),dire=(t,c)=>mot($('b-mot'),t,c),garder=()=>{H.push(cop(E));if(H.length>60)H.shift()};
 const AIDE={tirer:'Touche un bord et tire.',crayon:'Dessine sur la pièce : le dessin se répète partout.',gomme:'Passe sur un trait ou un œil pour l’effacer.',oeil:'Touche la pièce pour poser un œil.'};
@@ -54,7 +55,7 @@ function voir(){const t=trace(E),{G,H:h,D,B}=bords(E);$('tuile').firstChild.setA
   const gros=(P,c)=>`<path class="bord" data-c="${c}" d="${ligne(P)}" fill="none" stroke="#fff" stroke-opacity="0" stroke-width="26" stroke-linecap="butt"/>`;
   const pts=[['g',E.g],['h',E.h]].map(([c,L])=>L.map((p,i)=>{const v=sel&&sel.c===c&&sel.i===i,q=c==='g'?[p[0]+100,p[1]]:[p[0],p[1]+100];
     return[[p,0],[q,1]].map(([r,s])=>`<g class="pt" data-c="${c}" data-i="${i}" data-s="${s}"><circle cx="${f(r[0])}" cy="${f(r[1])}" r="13" fill="#fff" fill-opacity="0"/><circle cx="${f(r[0])}" cy="${f(r[1])}" r="${s?4:5.5}" fill="${v?'#d3202f':s?'#fff':'#1746c4'}" stroke="${v?'#d3202f':'#1746c4'}" stroke-width="1.8"/></g>`).join('')}).join('')).join('');
-  S.innerHTML=`<path d="${t}" fill="${PAL[pal][0]}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/><rect width="100" height="100" fill="none" stroke="#5b5870" stroke-dasharray="4 4" pointer-events="none"/><g pointer-events="none">${details(E)}</g>`+(df>=0&&aide?`<path d="${trace(DEF[df])}" fill="none" stroke="#d3202f" stroke-width="2.4" stroke-dasharray="7 5" pointer-events="none"/>`:'')+(outil==='tirer'?gros(h,'h0')+gros(B,'h1')+gros(G,'g0')+gros(D,'g1')+pts:'');
+  S.innerHTML=`<path d="${t}" fill="${PAL[pal][0]}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/><rect width="100" height="100" fill="none" stroke="#5b5870" stroke-dasharray="4 4" pointer-events="none"/><g pointer-events="none">${details(E)}</g>`+(df>=0&&aide?`<path d="${trace(DEF[df])}" fill="none" stroke="#d3202f" stroke-width="2.4" stroke-dasharray="7 5" pointer-events="none"/>`+(DEF[df].d||[]).map(d=>`<path d="${d.o?`M${d.o[0]-7} ${d.o[1]}a7 7 0 1 0 14 0a7 7 0 1 0 -14 0`:ligne(d.t)}" fill="none" stroke="#d3202f" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"/>`).join(''):'')+(outil==='tirer'?gros(h,'h0')+gros(B,'h1')+gros(G,'g0')+gros(D,'g1')+pts:'');
   $('b-annuler').disabled=!H.length;$('b-moins').disabled=!sel;$('b-forme').setAttribute('aria-pressed',E.rond);S.setAttribute('class',outil==='tirer'?'':outil)}
 const tout=()=>{voir();aire();carte();comparer()};
 /* deux pièces sur un quadrillage de pas 2 : l'aire qui n'est que dans l'une des deux */
@@ -63,18 +64,29 @@ const plein=E=>{RX.setTransform(1,0,0,1,0,0);RX.clearRect(0,0,120,120);RX.setTra
 const ecart=(A,B)=>{const b=plein(B);return 4*plein(A).reduce((n,v,i)=>n+(v!==b[i]),0)};
 /* 0 % : le carré non déformé ; 100 % : exactement le modèle ; g et h : ce qui reste faux sur chaque paire de bords */
 const ressemble=(E,D)=>{const e=x=>ecart({g:D.g,h:D.h,rond:D.rond,...x},D),base=e({g:[],h:[]});return{pc:Math.max(0,Math.round(100*(1-ecart(E,D)/base))),g:e({g:E.g,rond:E.rond})/base,h:e({h:E.h,rond:E.rond})/base}};
-const pave=(D,p,I,J)=>{const t=trace(D);let s='';for(let j=-1;j<J;j++)for(let i=-1;i<I;i++)s+=`<path transform="translate(${i*100} ${j*100+20})" d="${t}" fill="${PAL[p][(i+j)&1]}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;return s};
+/* l'écart entre deux points, à une pièce près : un œil posé chez la voisine compte aussi */
+const loin=(a,b)=>Math.hypot(...[0,1].map(i=>{const d=a[i]-b[i];return d-100*Math.round(d/100)}));
+const serrer=T=>T.flatMap((p,i)=>{const q=T[i+1];if(!q)return[p];const n=Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/3)||1;return Array.from({length:n},(_,k)=>[p[0]+(q[0]-p[0])*k/n,p[1]+(q[1]-p[1])*k/n])});
+/* ce qui manque encore dans le dessin, ou '' */
+const manque=(E,D)=>{if(!D.q)return'';const Y=D.d.filter(d=>d.o),V=E.d.filter(d=>d.o),n=Y.length;
+  if(V.length<n)return`La forme est bonne ! Prends l’outil « Œil » et pose ${n>1?'les deux yeux':'l’œil'}.`;if(V.length>n)return'Il y a trop d’yeux. Efface avec la gomme.';
+  if(Y.some(y=>!V.some(v=>loin(v.o,y.o)<13)))return n>1?'Les yeux ne sont pas à la bonne place. Efface avec la gomme, puis recommence.':'L’œil n’est pas à la bonne place. Efface-le avec la gomme, puis recommence.';
+  if(!D.trait)return'';const S=E.d.filter(d=>d.t).flatMap(d=>serrer(d.t)),part=(A,B,e)=>A.filter(a=>B.some(b=>loin(a,b)<e)).length/A.length;
+  if(!S.length)return`Prends le crayon et dessine ${D.nt}.`;if(part(serrer(D.d[D.trait].t),S,12)<.75)return`Continue au crayon : dessine ${D.nt} comme sur le modèle, au même endroit.`;
+  return part(S,D.d.filter(d=>d.t).flatMap(d=>serrer(d.t)),16)<.7?'Il y a des traits en trop. Efface-les avec la gomme.':''};
+const pave=(D,p,I,J)=>{const t=trace(D);let s='';for(let j=-1;j<J;j++)for(let i=-1;i<I;i++)s+=`<path transform="translate(${i*100} ${j*100+20})" d="${t}" fill="${PAL[p][(i+j)&1]}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+  if(D.d)for(let j=-1;j<J;j++)for(let i=-1;i<I;i++)s+=`<g transform="translate(${i*100} ${j*100+20})">${details(D)}</g>`;return s};
 const cartes=()=>{const c=(D,i)=>`<button data-i="${i}" aria-pressed="${i===df}" class="${reussis.has(i)?'ok':''}"><svg viewBox="0 0 400 300" aria-hidden="true">${pave(D,i%PAL.length,5,4)}</svg>Défi ${i+1} : ${D.n}${reussis.has(i)?' ✓':''}</button>`,L=DEF.map(c);$('b-defis').innerHTML=L.slice(0,FACILES).join('');$('b-durs').innerHTML=L.slice(FACILES).join('')};
-function comparer(){if(df<0)return;const D=DEF[df],r=ressemble(E,D),ok=r.pc>=BON;$('b-jauge').value=r.pc;$('b-pc').textContent=r.pc+' %';
+function comparer(){if(df<0)return;const D=DEF[df],r=ressemble(E,D),forme=r.pc>=BON,reste=forme?manque(E,D):'',ok=forme&&!reste;$('b-jauge').value=r.pc;$('b-pc').textContent=r.pc+' %';
   if(ok){reussis.add(df);cartes();$('b-suite').style.visibility=reussis.size===DEF.length?'hidden':'';dire(reussis.size===DEF.length?'Bravo ! Tu as réussi tous les défis !':`Bravo ! Ton pavage ressemble à ${r.pc} % au modèle.`,'bien');return}
-  $('b-suite').style.visibility='hidden';const c=r.g>r.h?'g':'h',B=c==='g'?'Le bord gauche':'Le bord du haut',[a,b]=[c==='g'?'gauche':'du haut',D[c].length];
+  $('b-suite').style.visibility='hidden';if(forme){dire(reste,'presque');return}const c=r.g>r.h?'g':'h',B=c==='g'?'Le bord gauche':'Le bord du haut',[a,b]=[c==='g'?'gauche':'du haut',D[c].length];
   if(!E.g.length&&!E.h.length)dire('Touche un bord et tire.');
   else if(!b)dire(`${B} doit rester droit. Enlève ses points.`,'presque');
   else if(!E[c].length)dire(`Continue ! Déforme aussi le bord ${a}.`,'presque');
   else if(E[c].length<b)dire(`Continue ! Il faut ${b} points ou plus sur le bord ${a}.`,'presque');
   else dire(`Pas encore : regarde bien le bord ${a}. ${r[c]>.9?'Tire-le dans l’autre sens.':'Déplace ses points.'}`,'presque')}
 const lancer=i=>{df=i;aide=false;garder();const D=DEF[i];E={...cop(MOD.carre),rond:D.rond};sel=null;outil='tirer';$('b-outil').querySelectorAll('button').forEach(k=>k.setAttribute('aria-pressed',k.dataset.o===outil));
-  $('b-defi').hidden=false;$('b-titre').textContent=`Défi ${i+1} : ${D.n}`;$('b-cible').innerHTML=pave(D,i%PAL.length,7,4);$('b-aide').setAttribute('aria-pressed',false);pal=i%PAL.length;teindre();cartes();tout();$('b-defi').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+  $('b-defi').hidden=false;$('b-titre').textContent=`Défi ${i+1} : ${D.n}`;$('b-cons').innerHTML=D.q?`Refais à peu près ce pavage. D’abord la forme, puis <b>${D.q}</b>.`:'Refais à peu près ce pavage. Seule la forme de la pièce compte.';$('b-cible').innerHTML=pave(D,i%PAL.length,7,4);$('b-aide').setAttribute('aria-pressed',false);pal=i%PAL.length;teindre();cartes();tout();$('b-defi').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
 $('b-defis').onclick=$('b-durs').onclick=e=>{const b=e.target.closest('button');if(b)lancer(+b.dataset.i)};
 $('b-aide').onclick=()=>{aide=!aide;$('b-aide').setAttribute('aria-pressed',aide);voir()};
 $('b-suite').onclick=()=>{let i=df;do i=(i+1)%DEF.length;while(reussis.has(i)&&i!==df);lancer(i)};
@@ -134,5 +146,5 @@ $('d-form').onsubmit=e=>{e.preventDefault();const r=juger(I);if(r==='faux')mot(m
   else{e.submitter?.remove();$('d-aide').hidden=true;mot(m,'Bravo ! Toutes les pièces du pavage s’obtiennent ainsi, avec deux nombres entiers.','bien');$('demo').hidden=false}}}
 cartes();teindre();dire(AIDE.tirer);tout();
 /* pour les vérifications */
-window.pavage={DEF,ressemble,trace,piece:()=>E,contour,croise,MOD,maj:x=>{E=x;tout()}};
+window.pavage={manque,DEF,ressemble,trace,piece:()=>E,contour,croise,MOD,maj:x=>{E=x;tout()}};
 }
