@@ -1,0 +1,12 @@
+/* algebre.html ; le reste vient de chemins, couleurs, recurrence, hanoi, chapeau et transport.css */
+.m{white-space:nowrap}.ex{display:inline-block;font-size:.8em;line-height:1;transform:translateY(-.95em);margin-left:.05em}.fort{font-weight:700}.pg{font-size:2em;line-height:1;vertical-align:-.12em;font-weight:300}
+#u-jeu{touch-action:none;max-width:860px;max-height:74vh}.carre{fill:#ffdf7e;stroke:var(--ink);stroke-width:1}.bande{fill:#a9c6fb;stroke:var(--ink);stroke-width:1}#u-jeu .bande.libre{cursor:grab}.bande.prise{stroke:var(--b);stroke-width:2}
+.vide{fill:rgba(200,40,40,.08);stroke:var(--r);stroke-width:1;stroke-dasharray:3 2.4}.cibl{fill:none;stroke:var(--b);stroke-width:1;stroke-dasharray:3 2.4}.plein3{fill:#f6b3a9;stroke:var(--ink);stroke-width:1}
+.fig .et{font:11px 'Patrick Hand',cursive;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}.fig .et.v{font-family:'Times New Roman',serif;font-style:italic}.fig .et tspan{font-family:'Times New Roman',serif;font-style:italic}.fig .et .d{font-family:'Patrick Hand',cursive;font-style:normal}.fig .et.rg{fill:var(--r);font-weight:700}.fig .barre{stroke:var(--ink);stroke-width:.8}
+#u-form{margin:0 0 12px;font-size:1.25rem}#u-form[hidden]{display:none}#u-form input,.compte input{font:inherit;width:72px;height:44px;text-align:center;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink)}#u-form .ok,.compte .ok{color:var(--b);border-color:var(--b);opacity:1}#u-form .bad,.compte .bad{color:var(--r);border-color:var(--r)}
+.compte td,.compte td:last-child{color:var(--ink);font-weight:400;padding:4px 10px}#t2-form .mot{min-height:2.8em}
+#q3 .jeu{grid-template-columns:minmax(0,24rem) minmax(0,1fr)}#q3 .etape{background:#fff}.choix button{padding-block:6px}.demo li{line-height:1.9}
+#khwarizmi .hist{grid-template-columns:minmax(0,46rem) minmax(0,23rem)}
+/* la place du message est gardée : sans elle, le dessin bouge sous le doigt quand il s'efface */
+@media(max-width:800px){#u-mot{min-height:4.2em}#khwarizmi .hist,#q3 .jeu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.compte th,.compte td{padding:4px 3px!important;font-size:1.05rem}.compte input{width:46px}}

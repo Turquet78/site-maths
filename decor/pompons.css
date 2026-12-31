@@ -18,3 +18,4 @@
 @media(max-width:480px){.egal{font-size:1.35rem!important;gap:5px}.egal input{width:54px}}
 .banna{float:right;width:15rem;margin:4px 0 14px 26px}#histoire .theo{clear:both}
 @media(max-width:800px){.banna{float:none;margin:4px 0 16px}}
+.soies{max-width:24rem;margin:14px 0}.soies svg{background:#fff;border:2px solid var(--bord);border-radius:14px;padding:8px}
