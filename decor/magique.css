@@ -13,3 +13,4 @@
 #histoire .hist{grid-template-columns:minmax(0,46rem) minmax(0,23rem)}.huit{max-width:28rem}.pb .avec{margin:0 0 14px}.brem .non{fill:#f7bd8a}
 @media(max-width:800px){#histoire .hist,#q2 .jeu{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){#d-form th,#d-form td{padding:6px 5px;font-size:1.1rem}#d-form input{width:62px}}
+.nourse{float:right;width:13rem;margin:4px 0 14px 26px}.ouvert .nourse~.theo{clear:both}@media(max-width:480px){.nourse{float:none;margin:4px 0 14px}}
