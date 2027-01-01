@@ -23,7 +23,8 @@ site sous les yeux des élèves (`.github/workflows/deploy.yml`).
 
 L'accueil n'a plus qu'une porte vers eux (décision de Turquet, janvier 2027).
 Un nouveau sujet s'ajoute dans `maths-etonnantes.html`, **jamais sur
-l'accueil** : une ligne `<li data-p="nom-de-la-page">`. Sa page a pour retour
-`← Maths étonnantes`, charge `decor/letchis.js` et met chaque question dans une
+l'accueil** : une ligne `<li data-p="nom-de-la-page">`, avec un
+dessin du problème, `decor/vignettes/nom-de-la-page.svg` (160 × 160). Sa page a
+pour retour `← Maths étonnantes`, charge `decor/letchis.js` et met chaque question dans une
 `<section id="…">`. Le premier message qui commence par « Bravo » dans une
 section rapporte un letchi : n'écrire « Bravo » que pour une vraie réussite.
