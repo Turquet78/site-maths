@@ -136,7 +136,7 @@ if(!location.hash.replace(/^#\/?/,"")){
   :is(.recif,.lagon) .valeurs{background:rgba(255,255,255,.93);border:0;border-radius:18px;padding:1.4rem 1.5rem 1.6rem;margin-top:.7rem}
   :is(.recif,.lagon) .cercles{border:0;margin-top:1.6rem;padding:1.4rem 1.5rem 0}
   :is(.recif,.lagon) footer{background:var(--barre)}
-  .recif :is(.hero h1,.hero .sub,.cercles h2,.etonnants,.cercles .bas p,.cercles label){color:#fff;text-shadow:0 1px 2px rgba(3,38,58,.95),0 0 6px rgba(3,48,72,.8),0 0 16px rgba(3,56,84,.7)}
+  .recif :is(.hero h1,.hero .sub,.cercles h2,.cercles .bas p,.cercles label){color:#fff;text-shadow:0 1px 2px rgba(3,38,58,.95),0 0 6px rgba(3,48,72,.8),0 0 16px rgba(3,56,84,.7)}
   .recif :is(.hero .sub,.cercles .bas p){font-weight:700;text-shadow:0 0 2px rgba(3,38,58,.9),0 1px 3px rgba(3,38,58,.85),0 0 9px rgba(3,56,84,.45)}
   .recif .cercles canvas{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9))}
   .lagon :is(.hero .sub,.cercles .bas p){color:#22304f}
@@ -147,13 +147,15 @@ if(!location.hash.replace(/^#\/?/,"")){
   .bulles i{position:absolute;bottom:12%;aspect-ratio:1;border-radius:50%;border:1.6px solid rgba(255,255,255,.9);animation:bulle linear infinite}@keyframes bulle{from{transform:none;opacity:0}10%{opacity:.9}to{transform:translate(8px,-90vh);opacity:0}}
   @media (prefers-reduced-motion:reduce){.rayon,.algue,.tortue,.nageoire,.bulles i{animation:none}.mer{transition:none}}
   /* Les algues (decor/algues.js), sous le dessin par des cercles, enracinées dans leur explication */
-  .etonnants{font:700 clamp(1.6rem,4vw,2.2rem)/1.2 var(--craie);text-align:center;text-wrap:balance;margin-top:1.8rem;padding:0 1rem}
   .algues{margin-top:.7rem}
   #algues{margin-top:-.5rem}   /* tout contre le dessin (Turquet, décembre 2026) */
   .algues canvas{display:block;width:calc(100% + 3rem);height:clamp(125px,16vw,160px);margin:0 -1.5rem -12px;pointer-events:none}
   .algues>div{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.5rem;background:rgba(255,255,255,.95);border-radius:18px;padding:1.1rem 1.5rem 1.2rem}
   .algues p{flex:1 1 24rem;min-width:0;font-size:1.2rem;line-height:1.4;text-wrap:pretty}
   .algues a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem 1rem;border-radius:12px;background:#b23c20;color:#fff;font:700 1.1rem var(--craie);text-decoration:none}
+  .algues .porte img{width:auto;height:84px;flex:none}
+  .algues .porte p{flex-basis:11rem}
+  .algues .porte b{font:700 1.5rem/1.3 var(--craie)}
   .algues a:hover{background:#97311a}
   .algues a:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
   /* L'énigme du jour (decor/enigmes.js) */
@@ -485,127 +487,10 @@ function vueAccueil(){
     </div>
     <section class="enigme" id="enigme" hidden></section>
     ${CERCLES}
-    <h2 class="etonnants">Des résultats mathématiques étonnants à découvrir&nbsp;!</h2>
     <section class="algues" id="algues">
       <canvas aria-hidden="true"></canvas>
-      <div><p>Ces algues représentent les <b>chemins auto-évitants</b> de longueur 3 : des chemins sur un quadrillage qui ne repassent jamais par le même point. Chaque algue passe de l’un à l’autre.</p>
-      <a href="chemins.html">En savoir plus →</a></div>
-    </section>
-
-    <section class="algues">
-      <div><p>Combien de couleurs faut-il pour colorier une carte ? Colorie, puis dessine la tienne pour essayer de battre le <b>théorème des quatre couleurs</b>.</p>
-      <a href="couleurs.html">Colorier →</a></div>
-    </section>
-
-    <section class="algues">
-      <div><p>Déplace la tour avec le moins de coups possible : les <b>tours de Hanoï</b> cachent une formule de récurrence, une idée pour le grand oral.</p>
-      <a href="hanoi.html">Jouer →</a></div>
-    </section>
-
-    <section class="algues">
-      <div><p>Le <b>chapeau</b> : une seule pièce qui recouvre tout le plan sans jamais se répéter. Assemble-la, puis cherche une répétition.</p>
-      <a href="chapeau.html">Assembler →</a></div>
-    </section>
-
-    <section class="algues">
-      <div><p>De combien de façons peut-on recouvrir un rectangle avec des <b>dominos</b> ? Trouve-les toutes, et découvre la suite de Fibonacci.</p>
-      <a href="dominos.html">Recouvrir →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Peut-on recouvrir un carré avec des carrés <b>tous de tailles différentes</b> ? Oui, mais il en faut au moins 21. Termine le puzzle.</p>
-      <a href="carres.html">Compléter →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>On ajoute 1, puis la moitié, puis la moitié de la moitié, sans jamais s’arrêter : que vaut cette <b>somme infinie</b> ? Range les morceaux, devine, puis démontre.</p>
-      <a href="somme-infinie.html">Découvrir →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Relie chaque nombre à son double sur un cercle : un cœur apparaît ! Crée tes figures avec les <b>tables en cercle</b>, puis explique-les.</p>
-      <a href="tables-en-cercle.html">Créer →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Déforme un carré pour en faire un poisson, un chat ou ce que tu veux : ta pièce recouvre tout le plan. Crée ton <b>pavage à la manière d’Escher</b>.</p>
-      <a href="pavage-escher.html">Dessiner →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Une règle toute simple, répétée encore et encore, fait pousser un sapin, une fougère ou un flocon. Crée tes <b>fractales</b>, puis découvre un flocon au périmètre infini.</p>
-      <a href="arbre-flocon.html">Faire pousser →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Une roue dentée tourne dans un anneau, et un stylo dessine une rosace. Crée les tiennes avec le <b>spirographe</b>, puis devine le nombre de pétales.</p>
-      <a href="spirographe.html">Tracer →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Quel tas de sable envoyer dans quel trou pour faire <b>le moins de chemin possible</b> ? Joue, puis découvre le théorème de Wilfrid Gangbo, mathématicien né au Bénin.</p>
-      <a href="transport.html">Transporter →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Avec 10 couleurs de soie, combien de <b>pompons</b> différents ? Un problème posé à Marrakech vers 1200. Compte-les, puis découvre la règle d’Ibn al-Banna.</p>
-      <a href="pompons.html">Compter →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Dans un <b>carré magique</b>, toutes les lignes ont la même somme. Complète-le, puis construis-en un grand, comme Muhammad al-Fullani, savant du Nigeria au XVIII<sup>e</sup> siècle.</p>
-      <a href="carre-magique.html">Construire →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Fais tourner une droite : elle dessine une <b>courbe qui se croise</b>. Trouve la formule de tous ses points, puis découvre Angela Tabiri, mathématicienne du Ghana.</p>
-      <a href="courbe-noeud.html">Tracer →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Pilote un <b>bateau dans le courant</b>. Pourquoi l’aller-retour est-il toujours plus long ? Démontre-le, puis découvre Fatma Moalla, mathématicienne tunisienne.</p>
-      <a href="courant.html">Naviguer →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Vise la cible avec des <b>rebonds</b>, puis déplie la table de billard. Découvre Maryam Mirzakhani, première femme à recevoir la médaille Fields.</p>
-      <a href="billard.html">Tirer →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Fais entrer <b>12 pièces</b> dans une boîte prévue pour 9. Découvre Maryna Viazovska, qui a trouvé comment ranger des boules en dimension 8.</p>
-      <a href="oranges.html">Ranger →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Coupe un rectangle et complète un <b>carré</b> pour résoudre une équation. Découvre al-Khwarizmi, le savant qui a donné son nom aux algorithmes.</p>
-      <a href="algebre.html">Compléter →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Compte les façons de <b>colorier</b> un graphe, et découvre June Huh, le poète coréen devenu mathématicien.</p>
-      <a href="coloriages.html">Colorier →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Avance, tourne, répète : programme une <b>tortue</b> qui dessine des étoiles, puis écris ton programme en Python. Découvre Cynthia Solomon, qui a créé un langage pour les enfants.</p>
-      <a href="tortue.html">Dessiner →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Quel angle remplit le mieux une fleur de <b>tournesol</b> ? Cherche-le, compte les spirales, puis découvre le théorème de Vera Sós.</p>
-      <a href="tournesol.html">Faire pousser →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>1, 2, 4, 8, 16… et ensuite ? <b>Coupe un disque</b> avec des cordes, compte les morceaux et découvre le piège de Leo Moser. Rencontre aussi Alicia Boole Stott, qui voyait en quatre dimensions.</p>
-      <a href="cordes.html">Couper →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Combien de chemins pour traverser une <b>ville quadrillée</b> ? Découvre un triangle connu en Inde, en Perse et en Chine bien avant Pascal, et colorie-le.</p>
-      <a href="quadrillage.html">Traverser →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>De combien de façons peut-on couper un polygone <b>en triangles</b> ? Trouve-les, puis transforme ton dessin en frise de nombres. Découvre Minggatu, le savant mongol, et Karin Baur.</p>
-      <a href="triangles.html">Découper →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Combien de <b>colliers</b> différents avec des perles de deux couleurs ? Crée-les, tourne-les, et découvre un théorème sur les nombres premiers avec Carla Savage et l’ingénieur Howard Redfield.</p>
-      <a href="colliers.html">Enfiler →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>On mélange les <b>chapeaux</b>. Quelle chance que personne ne reprenne le sien ? Essaie, simule des milliers de mélanges, et vois apparaître un nombre célèbre.</p>
-      <a href="chapeaux.html">Mélanger →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Place des <b>tours</b>, puis des <b>dames</b>, sans qu’elles s’attaquent. Découvre al-Khalil, qui voulait écrire tous les mots, et le théorème de Candida Bowtell.</p>
-      <a href="tours.html">Jouer →</a></div>
-    </section>
-    <section class="algues">
-      <div><p>Combien d’<b>escaliers</b> avec 5 carrés ? Construis-les, bascule-les, trie-les, et découvre les trésors de Ramanujan, Sylvie Corteel et Augustine Munagi.</p>
-      <a href="escaliers.html">Construire →</a></div>
+      <div class="porte"><img src="decor/letchi.webp" alt="" width="192" height="263"><p><b>Pars à la découverte de maths étonnantes !</b><br>Joue, relève des défis et gagne des letchis.</p>
+      <a href="maths-etonnantes.html">C’est parti →</a></div>
     </section>
     <section class="valeurs">
       <p class="eyebrow">Ma façon d'enseigner</p>

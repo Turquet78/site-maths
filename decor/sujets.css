@@ -1,0 +1,11 @@
+/* maths-etonnantes.html ; le reste vient de chemins.css */
+.haut{padding-block:8px 20px}.haut p{font-size:1.3rem}
+#panier{display:inline-flex;align-items:center;gap:.8rem;margin:0;padding:.5rem 1.2rem .5rem .9rem;border:2px solid #d3202f;border-radius:16px;font:700 1.3rem/1.3 'Kalam',cursive;color:#a3152a}#panier img{height:52px;width:auto;flex:none}
+.liste{background:linear-gradient(#e3f8fa,#eff2f9 420px);padding-top:0}
+#algues{display:block;width:100%;height:clamp(125px,16vw,160px);margin-bottom:-4px;pointer-events:none}
+#sujets{list-style:none;margin-block:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#sujets li{display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:#fff;border:2px solid var(--bord);border-radius:18px;padding:18px 22px}
+#sujets li:first-child{grid-column:1/-1}#sujets p{margin:0;font-size:1.25rem;line-height:1.4;text-wrap:pretty}
+.pied{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}.bouton:hover{background:#97311a}
+.l-total[hidden]{display:none}
+@media(max-width:700px){#sujets{grid-template-columns:minmax(0,1fr)}}
