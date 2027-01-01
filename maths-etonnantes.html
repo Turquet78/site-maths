@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr" data-letchis><head><meta charset="utf-8"><title>Maths étonnantes, défis et letchis — M. Turquet</title>
+<meta name="description" content="Des jeux et des défis pour découvrir des maths étonnantes : pavages, fractales, tours de Hanoï, billard, carrés magiques… Chaque question réussie rapporte un letchi.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- la page est claire : ni le navigateur ni une extension ne doit l'assombrir -->
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<style>@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/sujets.css?v=1"></head><body>
+<header><a href="./">← Accueil</a></header>
+<section class="haut"><div><h1>Découvre des maths étonnantes</h1>
+<p>Choisis un sujet, joue et relève les défis. <b>Chaque question réussie te rapporte un letchi.</b></p>
+<p id="panier"><img src="decor/letchi.webp" alt="" width="192" height="263"><span id="panier-mot">Ton panier est vide : gagne ton premier letchi !</span></p></div></section>
+<section class="liste"><canvas id="algues" aria-hidden="true"></canvas>
+<!-- Un sujet de plus : une ligne ici (data-p = le nom de sa page sans .html), et decor/letchis.js dans sa page. -->
+<ul id="sujets">
+<li data-p="chemins"><p>Ces algues représentent les <b>chemins auto-évitants</b> de longueur 3 : des chemins sur un quadrillage qui ne repassent jamais par le même point. Chaque algue passe de l’un à l’autre.</p>
+<div class="pied"><a class="bouton" href="chemins.html">En savoir plus →</a><span class="l-total" hidden></span></div></li>
+<li data-p="couleurs"><p>Combien de couleurs faut-il pour colorier une carte ? Colorie, puis dessine la tienne pour essayer de battre le <b>théorème des quatre couleurs</b>.</p>
+<div class="pied"><a class="bouton" href="couleurs.html">Colorier →</a><span class="l-total" hidden></span></div></li>
+<li data-p="hanoi"><p>Déplace la tour avec le moins de coups possible : les <b>tours de Hanoï</b> cachent une formule de récurrence, une idée pour le grand oral.</p>
+<div class="pied"><a class="bouton" href="hanoi.html">Jouer →</a><span class="l-total" hidden></span></div></li>
+<li data-p="chapeau"><p>Le <b>chapeau</b> : une seule pièce qui recouvre tout le plan sans jamais se répéter. Assemble-la, puis cherche une répétition.</p>
+<div class="pied"><a class="bouton" href="chapeau.html">Assembler →</a><span class="l-total" hidden></span></div></li>
+<li data-p="dominos"><p>De combien de façons peut-on recouvrir un rectangle avec des <b>dominos</b> ? Trouve-les toutes, et découvre la suite de Fibonacci.</p>
+<div class="pied"><a class="bouton" href="dominos.html">Recouvrir →</a><span class="l-total" hidden></span></div></li>
+<li data-p="carres"><p>Peut-on recouvrir un carré avec des carrés <b>tous de tailles différentes</b> ? Oui, mais il en faut au moins 21. Termine le puzzle.</p>
+<div class="pied"><a class="bouton" href="carres.html">Compléter →</a><span class="l-total" hidden></span></div></li>
+<li data-p="somme-infinie"><p>On ajoute 1, puis la moitié, puis la moitié de la moitié, sans jamais s’arrêter : que vaut cette <b>somme infinie</b> ? Range les morceaux, devine, puis démontre.</p>
+<div class="pied"><a class="bouton" href="somme-infinie.html">Découvrir →</a><span class="l-total" hidden></span></div></li>
+<li data-p="tables-en-cercle"><p>Relie chaque nombre à son double sur un cercle : un cœur apparaît ! Crée tes figures avec les <b>tables en cercle</b>, puis explique-les.</p>
+<div class="pied"><a class="bouton" href="tables-en-cercle.html">Créer →</a><span class="l-total" hidden></span></div></li>
+<li data-p="pavage-escher"><p>Déforme un carré pour en faire un poisson, un chat ou ce que tu veux : ta pièce recouvre tout le plan. Crée ton <b>pavage à la manière d’Escher</b>.</p>
+<div class="pied"><a class="bouton" href="pavage-escher.html">Dessiner →</a><span class="l-total" hidden></span></div></li>
+<li data-p="arbre-flocon"><p>Une règle toute simple, répétée encore et encore, fait pousser un sapin, une fougère ou un flocon. Crée tes <b>fractales</b>, puis découvre un flocon au périmètre infini.</p>
+<div class="pied"><a class="bouton" href="arbre-flocon.html">Faire pousser →</a><span class="l-total" hidden></span></div></li>
+<li data-p="spirographe"><p>Une roue dentée tourne dans un anneau, et un stylo dessine une rosace. Crée les tiennes avec le <b>spirographe</b>, puis devine le nombre de pétales.</p>
+<div class="pied"><a class="bouton" href="spirographe.html">Tracer →</a><span class="l-total" hidden></span></div></li>
+<li data-p="transport"><p>Quel tas de sable envoyer dans quel trou pour faire <b>le moins de chemin possible</b> ? Joue, puis découvre le théorème de Wilfrid Gangbo, mathématicien né au Bénin.</p>
+<div class="pied"><a class="bouton" href="transport.html">Transporter →</a><span class="l-total" hidden></span></div></li>
+<li data-p="pompons"><p>Avec 10 couleurs de soie, combien de <b>pompons</b> différents ? Un problème posé à Marrakech vers 1200. Compte-les, puis découvre la règle d’Ibn al-Banna.</p>
+<div class="pied"><a class="bouton" href="pompons.html">Compter →</a><span class="l-total" hidden></span></div></li>
+<li data-p="carre-magique"><p>Dans un <b>carré magique</b>, toutes les lignes ont la même somme. Complète-le, puis construis-en un grand, comme Muhammad al-Fullani, savant du Nigeria au XVIII<sup>e</sup> siècle.</p>
+<div class="pied"><a class="bouton" href="carre-magique.html">Construire →</a><span class="l-total" hidden></span></div></li>
+<li data-p="courbe-noeud"><p>Fais tourner une droite : elle dessine une <b>courbe qui se croise</b>. Trouve la formule de tous ses points, puis découvre Angela Tabiri, mathématicienne du Ghana.</p>
+<div class="pied"><a class="bouton" href="courbe-noeud.html">Tracer →</a><span class="l-total" hidden></span></div></li>
+<li data-p="courant"><p>Pilote un <b>bateau dans le courant</b>. Pourquoi l’aller-retour est-il toujours plus long ? Démontre-le, puis découvre Fatma Moalla, mathématicienne tunisienne.</p>
+<div class="pied"><a class="bouton" href="courant.html">Naviguer →</a><span class="l-total" hidden></span></div></li>
+<li data-p="billard"><p>Vise la cible avec des <b>rebonds</b>, puis déplie la table de billard. Découvre Maryam Mirzakhani, première femme à recevoir la médaille Fields.</p>
+<div class="pied"><a class="bouton" href="billard.html">Tirer →</a><span class="l-total" hidden></span></div></li>
+<li data-p="oranges"><p>Fais entrer <b>12 pièces</b> dans une boîte prévue pour 9. Découvre Maryna Viazovska, qui a trouvé comment ranger des boules en dimension 8.</p>
+<div class="pied"><a class="bouton" href="oranges.html">Ranger →</a><span class="l-total" hidden></span></div></li>
+<li data-p="algebre"><p>Coupe un rectangle et complète un <b>carré</b> pour résoudre une équation. Découvre al-Khwarizmi, le savant qui a donné son nom aux algorithmes.</p>
+<div class="pied"><a class="bouton" href="algebre.html">Compléter →</a><span class="l-total" hidden></span></div></li>
+<li data-p="coloriages"><p>Compte les façons de <b>colorier</b> un graphe, et découvre June Huh, le poète coréen devenu mathématicien.</p>
+<div class="pied"><a class="bouton" href="coloriages.html">Colorier →</a><span class="l-total" hidden></span></div></li>
+<li data-p="tortue"><p>Avance, tourne, répète : programme une <b>tortue</b> qui dessine des étoiles, puis écris ton programme en Python. Découvre Cynthia Solomon, qui a créé un langage pour les enfants.</p>
+<div class="pied"><a class="bouton" href="tortue.html">Dessiner →</a><span class="l-total" hidden></span></div></li>
+<li data-p="tournesol"><p>Quel angle remplit le mieux une fleur de <b>tournesol</b> ? Cherche-le, compte les spirales, puis découvre le théorème de Vera Sós.</p>
+<div class="pied"><a class="bouton" href="tournesol.html">Faire pousser →</a><span class="l-total" hidden></span></div></li>
+<li data-p="cordes"><p>1, 2, 4, 8, 16… et ensuite ? <b>Coupe un disque</b> avec des cordes, compte les morceaux et découvre le piège de Leo Moser. Rencontre aussi Alicia Boole Stott, qui voyait en quatre dimensions.</p>
+<div class="pied"><a class="bouton" href="cordes.html">Couper →</a><span class="l-total" hidden></span></div></li>
+<li data-p="quadrillage"><p>Combien de chemins pour traverser une <b>ville quadrillée</b> ? Découvre un triangle connu en Inde, en Perse et en Chine bien avant Pascal, et colorie-le.</p>
+<div class="pied"><a class="bouton" href="quadrillage.html">Traverser →</a><span class="l-total" hidden></span></div></li>
+<li data-p="triangles"><p>De combien de façons peut-on couper un polygone <b>en triangles</b> ? Trouve-les, puis transforme ton dessin en frise de nombres. Découvre Minggatu, le savant mongol, et Karin Baur.</p>
+<div class="pied"><a class="bouton" href="triangles.html">Découper →</a><span class="l-total" hidden></span></div></li>
+<li data-p="colliers"><p>Combien de <b>colliers</b> différents avec des perles de deux couleurs ? Crée-les, tourne-les, et découvre un théorème sur les nombres premiers avec Carla Savage et l’ingénieur Howard Redfield.</p>
+<div class="pied"><a class="bouton" href="colliers.html">Enfiler →</a><span class="l-total" hidden></span></div></li>
+<li data-p="chapeaux"><p>On mélange les <b>chapeaux</b>. Quelle chance que personne ne reprenne le sien ? Essaie, simule des milliers de mélanges, et vois apparaître un nombre célèbre.</p>
+<div class="pied"><a class="bouton" href="chapeaux.html">Mélanger →</a><span class="l-total" hidden></span></div></li>
+<li data-p="tours"><p>Place des <b>tours</b>, puis des <b>dames</b>, sans qu’elles s’attaquent. Découvre al-Khalil, qui voulait écrire tous les mots, et le théorème de Candida Bowtell.</p>
+<div class="pied"><a class="bouton" href="tours.html">Jouer →</a><span class="l-total" hidden></span></div></li>
+<li data-p="escaliers"><p>Combien d’<b>escaliers</b> avec 5 carrés ? Construis-les, bascule-les, trie-les, et découvre les trésors de Ramanujan, Sylvie Corteel et Augustine Munagi.</p>
+<div class="pied"><a class="bouton" href="escaliers.html">Construire →</a><span class="l-total" hidden></span></div></li>
+</ul></section>
+<script src="decor/letchis.js?v=1"></script><script src="decor/algues.js"></script>
+<script>
+const compter=()=>{const n=LETCHIS.combien();if(n)document.getElementById('panier-mot').textContent=`Ton panier : ${LETCHIS.mots(n)}.`;
+  document.querySelectorAll('#sujets li').forEach(l=>{const k=LETCHIS.combien(l.dataset.p),e=l.querySelector('.l-total');e.hidden=!k;if(k)e.innerHTML=LETCHIS.image+`<span>${LETCHIS.mots(k)}</span>`})};
+compter();addEventListener('pageshow',compter);ALGUES.ouvrir(document.getElementById('algues'));
+</script></body></html>

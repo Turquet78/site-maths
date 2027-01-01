@@ -18,3 +18,12 @@ site sous les yeux des élèves (`.github/workflows/deploy.yml`).
   l'ouverture de la PR se lancent aussi chacun dans leur propre commande.
 - Si la fusion est refusée ou reste sans réponse, Claude ne cherche pas un
   autre chemin : il dit que la PR est prête et attend l'accord de Turquet.
+
+## Les sujets de maths étonnantes
+
+L'accueil n'a plus qu'une porte vers eux (décision de Turquet, janvier 2027).
+Un nouveau sujet s'ajoute dans `maths-etonnantes.html`, **jamais sur
+l'accueil** : une ligne `<li data-p="nom-de-la-page">`. Sa page a pour retour
+`← Maths étonnantes`, charge `decor/letchis.js` et met chaque question dans une
+`<section id="…">`. Le premier message qui commence par « Bravo » dans une
+section rapporte un letchi : n'écrire « Bravo » que pour une vraie réussite.
