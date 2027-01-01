@@ -1,21 +1,28 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Les colliers de perles — M. Turquet</title>
-<meta name="description" content="Combien de colliers différents avec des perles de deux couleurs ? Crée-les, tourne-les, et découvre un théorème sur les nombres premiers.">
+<meta name="description" content="Combien de colliers différents avec des perles de deux couleurs ? Fais-les tourner, compte-les, et découvre un théorème sur les nombres premiers.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- la page est claire : ni le navigateur ni une extension ne doit l'assombrir -->
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
 <style>@view-transition{navigation:auto}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/tables.css?v=3"><link rel="stylesheet" href="decor/fractales.css?v=2"><link rel="stylesheet" href="decor/spiro.css?v=5"><link rel="stylesheet" href="decor/outils.css?v=1"><link rel="stylesheet" href="decor/compter.css?v=1"></head><body>
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="decor/chemins.css?v=4"><link rel="stylesheet" href="decor/couleurs.css?v=2"><link rel="stylesheet" href="decor/recurrence.css?v=2"><link rel="stylesheet" href="decor/hanoi.css?v=2"><link rel="stylesheet" href="decor/chapeau.css?v=2"><link rel="stylesheet" href="decor/tables.css?v=3"><link rel="stylesheet" href="decor/fractales.css?v=2"><link rel="stylesheet" href="decor/spiro.css?v=5"><link rel="stylesheet" href="decor/outils.css?v=1"><link rel="stylesheet" href="decor/compter.css?v=1"><link rel="stylesheet" href="decor/colliers.css?v=1"></head><body>
 <header><a href="maths-etonnantes.html">← Maths étonnantes</a></header>
 <section id="q1"><div><h1>Les colliers de perles</h1>
-<p class="regle">On fabrique des colliers avec des perles bleues et des perles orange.</p>
-<h2>Question 1. Trouve tous les colliers</h2>
-<div class="jeu"><div class="cote"><div class="bar" id="a-niv" role="group" aria-label="Niveau"></div><p class="gros" id="a-cons"></p><p class="mot" id="a-mot" role="status"></p><div class="bar serre"><button id="a-plus" class="plein">Ajouter ce collier</button></div>
-<p class="gros" id="a-compte"></p><div class="bar serre"><button id="a-tous">Je les ai tous</button><button id="a-indice">Un indice</button><button id="a-suite" class="plein" hidden></button></div></div>
-<div><svg id="a-fig" class="plan" viewBox="-1.08 -1.08 2.16 2.16" role="group" aria-label="Ton collier"></svg><div class="vus" id="a-vus"></div></div></div></div></section>
+<p class="regle">On fabrique des colliers avec des perles rouges et des perles bleues.</p>
+<h2 id="q1t">Question 1. Fais tourner les colliers</h2>
+<div class="bar" id="a-niv" role="group" aria-label="Nombre de perles"><button data-n="3">3 perles</button><button data-n="4">4 perles</button></div>
+<div id="jeu" class="atelier"><div><p id="a-etape"></p><p id="a-cons"></p>
+<div class="bar"><button id="a-tour" class="plein">Tourne d’une perle ↻</button></div>
+<form id="a-form" hidden><label for="a-rep">Combien de dessins différents ?</label><div class="bar"><input id="a-rep" type="text" inputmode="numeric" autocomplete="off"><button class="plein">Vérifier</button></div></form>
+<p class="mot" id="a-mot" role="status"></p><div class="bar"><button id="a-suite" class="plein" hidden></button></div></div>
+<svg id="a-fig" viewBox="-1.08 -1.08 2.16 2.16" role="img" aria-label="Le collier à faire tourner"></svg>
+<div><h3>Dessins obtenus</h3><div class="vus" id="a-vus"></div></div></div>
+<div id="r-box" class="rang" hidden><h3>Tous les dessins gardés</h3><ul id="r-l"></ul></div>
+<div id="bilan" hidden><div class="two" id="b-etapes"></div><div class="demo" id="b-fin" hidden><h3>Ce qu’on a trouvé</h3><div class="theo" id="b-txt"></div><div class="bar"><button id="b-suite" class="plein">Avec 4 perles →</button></div></div></div>
+<div class="bar"><button id="a-zero">Recommencer</button></div></div></section>
 <section class="band" id="q2"><div><h2>Question 2. Et avec 6 perles ?</h2>
-<p class="regle">Tu as trouvé 4 colliers de 3 perles, 6 colliers de 4 perles et 8 colliers de 5 perles.</p><form id="p-form"><p class="phrase">Pour 6 perles, je prévois <input type="text" inputmode="numeric" autocomplete="off" aria-label="ta prévision"> colliers.</p><div class="bar"><button class="plein">Voir la réponse</button></div></form><p class="mot" id="p-mot" role="status"></p><div class="vus" id="p-vus"></div></div></section>
+<p class="regle">Tu as trouvé 4 colliers de 3 perles et 6 colliers de 4 perles. Avec 5 perles, il y en a 8 : on le démontre à la question 3.</p><form id="p-form"><p class="phrase">Pour 6 perles, je prévois <input type="text" inputmode="numeric" autocomplete="off" aria-label="ta prévision"> colliers.</p><div class="bar"><button class="plein">Voir la réponse</button></div></form><p class="mot" id="p-mot" role="status"></p><div class="vus" id="p-vus"></div></div></section>
 <section id="q3"><div><h2>Question 3. Compte les colliers de 5 perles</h2>
 <p class="regle">On ne peut pas toujours tout dessiner. Tourne ce collier et regarde combien de dessins différents il donne.</p>
 <div class="jeu"><div class="cote"><div class="bar serre"><button id="c-tour" class="plein">Tourne d’une perle</button><button id="c-autre">Un autre collier</button></div><p class="mot" id="c-mot" role="status"></p><div class="vus" id="c-vus"></div></div><svg id="c-fig" class="plan" viewBox="-1.08 -1.08 2.16 2.16" role="img" aria-label="Un collier de 5 perles"></svg></div><div class="two" id="c-etapes"></div><div class="demo" id="c-demo" hidden><h3>Ce qu’on a démontré</h3>
@@ -38,4 +45,4 @@
 <p>Mathématicienne et informaticienne américaine, professeure en Caroline du Nord. Avec Jerrold Griggs et Charles Killian, elle se demande quels diagrammes de Venn restent les mêmes quand on les tourne.</p><svg class="mini" viewBox="-1.2 -1.25 2.4 2.2" role="img" aria-label="Trois cercles qui se croisent, disposés en tournant d’un tiers de tour"><circle cx="0" cy="-0.42" r=".72" fill="#1746c4" fill-opacity=".22" stroke="#1746c4" stroke-width=".04"/><circle cx="0.37" cy="0.21" r=".72" fill="#d3202f" fill-opacity=".22" stroke="#d3202f" stroke-width=".04"/><circle cx="-0.37" cy="0.21" r=".72" fill="#2e8b4a" fill-opacity=".22" stroke="#2e8b4a" stroke-width=".04"/></svg>
 <div class="theo f"><b>Leur théorème (2004)</b>Pour chaque nombre premier n, il existe un diagramme de n ensembles qui ne change pas quand on le tourne de <span class="u"><span class="fr"><span>1</span><span>n</span></span></span> de tour.</div><p>David Henderson avait montré que c’est impossible si n n’est pas premier. L’idée est celle de la question 3 : les morceaux se groupent par n.</p></div></div>
 </div></section>
-<script src="decor/outils.js?v=2"></script><script src="decor/compter.js?v=1"></script><script src="decor/colliers.js?v=1"></script><script src="decor/letchis.js?v=1"></script></body></html>
+<script src="decor/outils.js?v=2"></script><script src="decor/compter.js?v=1"></script><script src="decor/colliers.js?v=2"></script><script src="decor/letchis.js?v=1"></script></body></html>
