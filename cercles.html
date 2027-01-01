@@ -55,7 +55,7 @@
   #mot.gagne{color:#125c48;font-weight:700}
   .note,.simple{color:var(--douce);text-align:center;text-wrap:balance;line-height:1.25}
   @media (max-width:559px){
-    header{gap:.6rem;padding:.4rem .7rem}
+    header{flex-wrap:wrap;gap:.2rem .8rem;padding:.3rem .7rem} header h1{flex:1 1 100%} header .l-total{margin-left:auto}
     #defi{grid-template:'m r' 'm i' 't t'/auto minmax(0,1fr);width:calc(100% - 1.4rem);padding:.4rem .6rem}
     #modele{width:96px} #indice{justify-self:center} #mot{min-height:2.5em;line-height:1.25;margin:.2rem 0 0}
     /* le nom au-dessus de − et +, les trois réglages sur une rangée : la place va au dessin */
@@ -141,7 +141,7 @@ const calme=matchMedia('(prefers-reduced-motion:reduce)');
 const N=2400, DUREE=9000, MAXC=8, RMAX=20, VMAX=20;
 const NEUFS=[[10,1],[5,4],[3,-5],[2,9],[2,-11],[1,14],[1,-16],[1,19]];   /* rayon et vitesse d'un cercle qu'on ajoute */
 const cercles=[{r:10,v:1}];
-let defi=-1, attente=0, choisi=0, pas=0, trace=[], essai=0, enPause=calme.matches, dernier=0, vueR=16;
+let defi=-1, aide=0, attente=0, choisi=0, pas=0, trace=[], essai=0, enPause=calme.matches, dernier=0, vueR=16;
 
 /* Méthode simplifiée : tous les cercles partent de la droite (angle de départ 0), donc toute figure est
    symétrique par rapport à l'horizontale. C'est dit à l'écran (.simple). */
@@ -158,7 +158,7 @@ function toutTracer(){trace=[];for(let i=Math.ceil(pas-N);i<=pas;i++)trace.push(
 /* Un réglage a changé : le feutre repart sur un trait neuf, l'ancien pâlit et s'efface
    derrière lui. En pause, la nouvelle courbe se montre tout de suite, entière. */
 function change(){essai++;if(enPause)toutTracer();else trace.push(point(pas));ecrire();
-  clearTimeout(attente);if(defi>=0){dire(consigne());attente=setTimeout(juger,500)}}
+  clearTimeout(attente);if(defi>=0){dire(aide?DEFIS[defi].i:consigne());attente=setTimeout(juger,500)}}
 
 const nb=v=>String(v).replace('-','−');
 function ecrire(){
@@ -236,7 +236,9 @@ function dire(t,gagne){$('mot').textContent=t;$('mot').classList.toggle('gagne',
 function titrer(){$('titre').textContent=`Défi ${defi+1}/${DEFIS.length}`+(faits.includes(DEFIS[defi].nom)?' ✓':'');$('avant').disabled=!defi;$('apres').disabled=defi===DEFIS.length-1}
 function juger(){
   const D=DEFIS[defi],{k,ecart}=comparer(enCercles(D.m),cercles),loin=ecart>(D.p||PROCHE);
-  if(loin&&!(D.aussi||[]).some(m=>comparer(enCercles(m),cercles).ecart<=PROCHE))return;
+  if(loin&&!(D.aussi||[]).some(m=>comparer(enCercles(m),cercles).ecart<=PROCHE)){
+    const[c,d]=cercles;if(cercles.length===2&&c.r===d.r&&c.v===-d.v)dire('Le trait est tout plat, car les deux cercles ont le même rayon. Rends le cercle 2 plus petit.');
+    return}
   const a=Math.abs(k),r=nb(k.toFixed(1)).replace('.',',');
   if(!faits.includes(DEFIS[defi].nom)){faits.push(DEFIS[defi].nom);try{localStorage.setItem('cercles-defis',JSON.stringify(faits))}catch(e){}}
   titrer();
@@ -244,7 +246,7 @@ function juger(){
     +(DEFIS.every(d=>faits.includes(d.nom))?' Tu as réussi tous les défis !':''),true);
 }
 function recommencer(cs){cercles.splice(0,cercles.length,...cs);choisi=cercles.length-1;trace=[];change()}
-function ouvrirDefi(i){defi=i;const d=DEFIS[i],f=figure(enCercles(d.m),1200),R=Math.max(...f.map(p=>Math.hypot(...p)));
+function ouvrirDefi(i){defi=i;aider(0);const d=DEFIS[i],f=figure(enCercles(d.m),1200),R=Math.max(...f.map(p=>Math.hypot(...p)));
   $('modele').firstElementChild.setAttribute('d','M'+f.map(([x,y])=>(x/R).toFixed(3)+' '+(-y/R).toFixed(3)).join('L')+'Z');
   titrer();recommencer(enCercles(d.m.slice(0,d.d)))}
 let libre=null;
@@ -252,7 +254,19 @@ $('mode').onclick=()=>{const on=defi<0;$('defi').hidden=!on;$('mode').setAttribu
   if(on){libre=cercles.map(c=>({...c}));const i=DEFIS.findIndex(d=>!faits.includes(d.nom));ouvrirDefi(Math.max(0,i))}
   else{defi=-1;recommencer(libre)}};
 $('avant').onclick=()=>ouvrirDefi(defi-1);$('apres').onclick=()=>ouvrirDefi(defi+1);
-$('indice').onclick=()=>dire(DEFIS[defi].i);
+/* Premier appui : l'idée. Ensuite : ce qui ne va pas dans les réglages de l'élève, un cercle à la fois,
+   jusqu'à la réussite (Turquet, janvier 2027 : bloqué au défi 1 sur un trait tout plat). */
+function diagnostic(){const m=DEFIS[defi].m,C=cercles,k=C[0].v/m[0][1];
+  if(C.length!==m.length)return`Il faut ${m.length} cercles. Appuie sur ${C.length<m.length?'+':'−'} à côté de « ${C.length} cercle${C.length>1?'s':''} ».`;
+  if(!m.every(([,v])=>Number.isInteger(v*k)&&Math.abs(v*k)<=VMAX))return`Choisis le cercle 1 et remets sa vitesse à ${m[0][1]}.`;
+  let i=C.findIndex((c,j)=>c.v!==m[j][1]*k);
+  if(i>0)return`Choisis le cercle ${i+1} : sa vitesse ne va pas. Essaie ${nb(m[i][1]*k)}.`;
+  const e=C[0].r/m[0][0],bon=j=>Math.round(m[j][0]*e);
+  if(!m.every((_,j)=>bon(j)>=1&&bon(j)<=RMAX&&Math.abs(bon(j)-m[j][0]*e)<.26))return`Les vitesses sont bonnes. Choisis le cercle 1 et mets son rayon à ${m[0][0]}.`;
+  i=C.findIndex((c,j)=>c.r!==bon(j));
+  return i<0?'Regarde bien : c’est la bonne figure.':`Les vitesses sont bonnes. Mais le cercle ${i+1} est trop ${C[i].r>bon(i)?'grand':'petit'}. Essaie le rayon ${bon(i)}.`}
+function aider(n){aide=n;$('indice').textContent=n?'Encore un indice':'Indice'}
+$('indice').onclick=()=>{if($('mot').classList.contains('gagne'))return;clearTimeout(attente);dire(aide?diagnostic():DEFIS[defi].i);aider(aide+1)};
 
 const FEUTRE=[['M1 63L6 51L13 58Z','#1e2a4a'],['M6 51L14 41L23 50L13 58Z','#fff'],['M14 41L46 9Q51 4 56 9Q61 14 56 19L23 50Z','#b23c20']].map(([d,k])=>[new Path2D(d),k]);
 const cv=$('scene'),g=cv.getContext('2d');
